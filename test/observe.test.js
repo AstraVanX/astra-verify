@@ -118,6 +118,18 @@ for (const name of names) {
       assert.equal(r.status, 'inconclusive')
       assert.ok(r.issues.includes('too-few-frames'))
     })
+    test('sparse samples remain inconclusive even with the correct final text', async () => {
+      // Only the synthetic page uses this deliberately slow animation clock.
+      await page.evaluate(() => {
+        const raf = window.requestAnimationFrame.bind(window)
+        window.requestAnimationFrame = callback => setTimeout(() => raf(callback), 90)
+        window.cancelAnimationFrame = id => clearTimeout(id)
+      })
+      const r = await observeSwitch(page, { ...options, maxGapMs: 50, minFrames: 1 }, () => select('fixed'))
+      assert.equal(r.status, 'inconclusive')
+      assert.ok(r.result.matches)
+      assert.ok(r.issues.includes('sampling-gap'))
+    })
     test('wrong text and stale visible text do not pass', async () => {
       const r = await observeSwitch(page, { ...options, trace: false }, async () => {})
       assert.ok(r.problems.includes('wrong-result'))

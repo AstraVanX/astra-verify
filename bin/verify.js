@@ -27,6 +27,10 @@ async function demonstration(browser) {
           setTimeout(() => { line.style.transform = '' }, 180)
         }
       }, scenario === 'jump')
+      // Let the synthetic page reach a clickable state before starting the
+      // measurement. A trial does not fire the handler. The real click, start
+      // to finish, must still meet the normal sampling requirements.
+      await page.locator('button').click({ trial: true, timeout: 5000 })
       reports[scenario] = await observeSwitch(page, {
         anchor: '#line', result: '#result', expectedText: 'Two cups', settleMs: 450,
       }, () => page.locator('button').click({ timeout: 5000 }))
@@ -78,7 +82,14 @@ async function run() {
       const { peak, end } = tracks.anchor.y
       console.log(`${name.padEnd(5)} | peak ${peak} px | end ${end} px | ${frames} frames | ${status}`)
     }
-    console.log(report.ok ? 'Both controls behaved as expected.' : 'Unexpected control result. See --json.')
+    if (report.ok) console.log('Both controls behaved as expected.')
+    else {
+      console.error('Unexpected control result.')
+      for (const name of ['jump', 'fixed']) {
+        const { issues, problems, maxGapMs } = report[name]
+        console.error(name, { issues, problems, maxGapMs })
+      }
+    }
   }
   return report.ok ? 0 : 1
 }

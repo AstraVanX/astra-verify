@@ -26,6 +26,6 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps "$ENGINE"
       - run: node tools/build-demo.mjs --check
-      - run: node bin/verify.js demo --browser "$ENGINE"
+      - run: node bin/verify.js demo --browser "$ENGINE" --json
       - run: npm test
       - run: npm pack --dry-run --ignore-scripts
