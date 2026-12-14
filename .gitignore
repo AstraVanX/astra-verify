@@ -1,0 +1,10 @@
+node_modules/
+*.tgz
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+/demo.html

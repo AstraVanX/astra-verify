@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<!-- LICENSE -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Astra Verify · The missing jump</title>
+<style>
+/* STYLE */
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 44 32" fill="none"><path d="M2 25H13V7H28V25H42" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="7" r="5" fill="#bf4428"/></svg>Astra Verify</div>
+<button type="button" id="locale">中文</button>
+</header>
+<div class="hero">
+<h1><span data-zh="画面回到了原处，">Back to zero.</span><br><em data-zh="中途跳了多远？">What moved?</em></h1>
+<p data-zh="盯住翠鸟这一行。先复现故障，再试试修复版。两次结束的位置相同，曲线记录了中途的差别。">Keep an eye on the kingfisher. Run the bug, then try the fix. Both finish in the same place. The trace shows what happened in between.</p>
+</div>
+<section class="lab" aria-label="Astra Verify">
+<div class="paper">
+<div class="row"><span class="eyebrow" data-zh="水鸟观察册">Field notes</span>
+<select id="mode" aria-label="Demo mode">
+<option value="jump" data-zh="纵向回跳">Vertical jump</option>
+<option value="side" data-zh="横向移动">Sideways shift</option>
+<option value="late" data-zh="延迟跳动">Late jump</option>
+<option value="hidden" data-zh="透明结果">Invisible result</option>
+</select></div>
+<div class="viewport">
+<div id="field"><div id="sheet">
+<div class="entry"><span>01</span><b data-zh="白鹭">Little egret</b></div>
+<div class="entry" id="bird"><span>02</span><b data-zh="普通翠鸟">Kingfisher</b>
+<svg aria-hidden="true" class="bird" viewBox="0 0 92 80">
+<path d="M14 70Q45 63 80 70" fill="none" stroke="#6b5833" stroke-width="3" stroke-linecap="round"/>
+<path d="M45 61L44 67M55 60L54 67" stroke="#b73b21" stroke-width="3"/>
+<path d="M7 66L24 44 40 46 22 66Z" fill="#19546a"/>
+<path d="M19 54Q18 38 40 23C38 2 66 6 68 24Q77 61 52 64Z" fill="#13757a"/>
+<path d="M43 37L63 28Q75 64 48 64L33 55Z" fill="#dc6430"/>
+<path d="M39 36L61 25 65 39 52 43Z" fill="#fff4d7"/>
+<path d="M16 59Q22 32 52 31Q48 52 16 59" fill="#164e5b"/>
+<path d="M20 53Q32 31 49 32M33 47L41 43M22 54L31 49" stroke="#5cc3b9" stroke-width="2.4" fill="none"/>
+<path d="M63 22L90 27 62 30Z" fill="#18302e"/>
+<path d="M41 19Q46 10 58 14" fill="none" stroke="#60b5a2" stroke-width="2.5"/>
+<circle cx="56" cy="22" r="4.6" fill="#122f30"/><circle cx="57" cy="21" r="1.4" fill="white"/>
+</svg></div>
+<div class="entry"><span>03</span><b data-zh="池鹭">Pond heron</b></div>
+<div class="entry"><span>04</span><b data-zh="黑翅长脚鹬">Black-winged stilt</b></div>
+<div class="entry"><span>05</span><b data-zh="白琵鹭">Spoonbill</b></div>
+<div class="entry"><span>06</span><b data-zh="灰雁">Greylag goose</b></div>
+</div></div><span class="marker" aria-hidden="true"></span>
+</div>
+<p id="result" data-zh="正在阅读第 02 行">Reading row 02</p>
+<div class="actions">
+<button type="button" id="run"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2L18 10L4 18Z"/></svg><span data-zh="复现故障">Run the bug</span></button>
+<button type="button" id="fix"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10L8 15 17 5" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg><span data-zh="试试修复版">Try the fix</span></button>
+</div>
+</div>
+<div class="scope">
+<div class="mast"><span class="eyebrow" data-zh="位移记录">Motion trace</span><span id="state"></span></div>
+<div class="stats">
+<div class="metric"><small data-zh="最大偏移">Peak shift</small><div><strong id="peak">–</strong><span class="unit">px</span></div></div>
+<div class="metric"><small data-zh="最终偏移">Final shift</small><div><strong id="end">–</strong><span class="unit">px</span></div></div>
+</div>
+<div class="grid">
+<svg id="plot" aria-hidden="true" viewBox="0 0 500 120" preserveAspectRatio="none">
+<path id="curve" d="M0 120H500" fill="none" stroke="#b9efad" stroke-width="3" vector-effect="non-scaling-stroke"/>
+<path id="guide" stroke="#fff4d7" stroke-dasharray="3 4" fill="none" vector-effect="non-scaling-stroke"/>
+<circle id="dot" cx="0" cy="120" r="4" fill="#fee096" visibility="hidden"/>
+</svg>
+</div>
+<div class="axis"><span>0 ms</span><span id="count"></span><span id="elapsed">900 ms</span></div>
+<div class="tape"><input id="cursor" type="range" min="0" max="1" value="0" disabled aria-label="Inspect a sample"><span id="point"></span></div>
+<p id="finding" role="status"></p>
+</div>
+</section>
+<footer><span data-zh="数据只在本页处理">Measured in this tab</span><span data-zh="单位为 CSS 像素 · 逐帧回调取样">CSS pixels · animation frame samples</span></footer>
+</main>
+<script>
+'use strict'
+/* BEHAVIOR */
+</script>
+</body>
+</html>

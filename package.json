@@ -1,0 +1,52 @@
+{
+  "name": "@astravanx/astra-verify",
+  "version": "0.1.0",
+  "description": "Catch a jump that settles before the final assertion. Small Playwright checks for movement, outcomes and offline delivery.",
+  "license": "MIT",
+  "author": "AstraVanX",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AstraVanX/astra-verify.git"
+  },
+  "homepage": "https://github.com/AstraVanX/astra-verify",
+  "bugs": {
+    "url": "https://github.com/AstraVanX/astra-verify/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "bin",
+    "docs/index.html",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "astra-verify": "./bin/verify.js"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "demo": "node bin/verify.js demo",
+    "offline": "node bin/verify.js offline docs/index.html"
+  },
+  "devDependencies": {
+    "playwright": "1.62.0"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.50.0 <2"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

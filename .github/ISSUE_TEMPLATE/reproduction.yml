@@ -1,0 +1,33 @@
+name: Reproducible problem / 问题复现
+description: Share a small example using fictional data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please omit private paths, chat history, cookies, credentials, customer pages
+        and production URLs. 请用虚构示例，避免提交私人路径、会话与客户资料。
+  - type: input
+    id: versions
+    attributes:
+      label: Version and environment / 版本和环境
+      description: Tool version, OS, Node, Playwright and browser engine.
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Minimal example and steps / 最小样例与步骤
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed results / 预期和实测
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Follow-up / 复测
+      options:
+        - label: I can try a proposed fix. 我愿意试一下修复版。

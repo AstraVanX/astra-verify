@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 AstraVanX
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Astra Verify · The missing jump</title>
+<style>
+:root{--paper:#f6f5ee;--ink:#1d2f2c;--warm:#b8351e;--mint:#b9efad;--line:#bdc5bb;--sub:#52645e;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 system-ui,"Segoe UI","Microsoft YaHei",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #197aea;outline-offset:4px}
+button:disabled,select:disabled{opacity:.64;cursor:wait}
+main{width:min(1120px,90vw);margin:0 auto}
+header,footer,.row,.brand,.actions,.mast,.stats,.metric{display:flex;align-items:center}
+header,footer,.row,.mast,.stats{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;font-size:20px;letter-spacing:-.6px;gap:11px}
+.brand svg{width:39px;height:30px}
+#locale{padding:7px 13px;border:1px solid #98a99e;border-radius:30px;font-size:14px;background:transparent}
+#locale:hover{background:white}
+.hero{display:grid;grid-template-columns:1.38fr 1fr;align-items:center;gap:4.6%;padding:42px 0 38px}
+h1{font:500 clamp(46px,5.6vw,79px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0}
+em{color:var(--warm);font-weight:normal}
+.hero p{font-size:clamp(16px,1.35vw,19px);margin:0;max-width:440px;color:#40524b}
+.lab{display:grid;grid-template-columns:1.03fr 1.12fr;align-items:stretch;border:1px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 #243b330d}
+.paper{background:#fffefa;padding:26px 30px 30px;min-width:0}
+.scope{background:#18302e;color:#fafff3;padding:26px 30px;min-width:0;display:flex;flex-direction:column}
+.eyebrow,.entry span,footer,.axis,#count,.unit,.tape{font-family:var(--mono);font-size:12px;line-height:1.45;letter-spacing:.05em}
+.eyebrow{text-transform:uppercase;font-weight:600;letter-spacing:.09em}
+.scope .eyebrow{color:var(--mint)}
+#state{font-size:14px;color:#dcebe5;min-height:24px}
+.row select{max-width:62%;padding:8px 24px 8px 10px;background:#f1f3ec;border:1px solid #c4cfc4;border-radius:8px;font-size:14px}
+.viewport{position:relative;margin:22px 0 24px;border-block:1px solid #c5d0c6}
+#field{height:210px;overflow:hidden;overflow-anchor:none;scroll-behavior:auto}
+#sheet{position:relative}
+.entry{height:70px;display:grid;align-items:center;grid-template-columns:36px 1fr 44px;gap:4px;border-bottom:1px solid #dce3db;padding:0 15px 0 8px;color:#596b62}
+.entry:last-child{border-bottom:0}
+.entry b{font:normal 22px/1.1 Georgia,"Times New Roman",serif;color:#253e35}
+#bird{background:#edf7d9;position:relative;border-color:#abc397}
+#bird b{color:#15372b;font-weight:700}
+.bird{width:63px;height:56px;position:absolute;right:8px;top:6px}
+#bird span{color:#285638}
+.marker{position:absolute;left:-12px;top:97px;width:0;height:0;border:8px solid transparent;border-left:10px solid var(--warm)}
+#result{margin:0 0 17px;min-height:25px;color:var(--sub);font-size:15px}
+.actions{gap:10px}
+.actions button{border-radius:12px;padding:13px 14px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:9px;min-height:49px;flex:1;border:1px solid var(--ink)}
+#run{background:var(--ink);color:white}
+#run:hover{background:#33534b}
+#fix:hover{background:#e8f4e3}
+.actions svg{width:16px;height:16px;flex-shrink:0}
+.stats{margin:26px 0 20px;gap:18px}
+.metric{flex:1;align-items:flex-start;flex-direction:column}
+.metric+.metric{border-left:1px solid #45605a;padding-left:8%}
+.metric small{font-size:14px;color:#bfcec4}
+.metric strong{font:500 clamp(40px,5.1vw,65px)/1.13 var(--mono);letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+#peak{color:var(--mint)}
+.unit{font-size:15px;letter-spacing:0;color:#c4d5cb;margin-left:8px}
+.grid{position:relative;flex:1;min-height:115px;background-image:linear-gradient(to bottom,#6e988743 1px,transparent 1px),linear-gradient(to right,#6e98872e 1px,transparent 1px);background-size:10% 25%;border-bottom:1px solid #68877a;border-right:1px solid #48695d}
+#plot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.axis{margin-top:7px;color:#adc5ba;display:flex;justify-content:space-between}
+.tape{display:flex;align-items:center;gap:12px;margin-top:12px;color:#c4dbcc}
+#cursor{width:100%;flex:1;min-width:60px;accent-color:#bbefab}
+#point{min-width:109px;text-align:right}
+#finding{min-height:48px;margin:16px 0 0;color:#eef6e8;font-size:15px}
+footer{padding:24px 0 28px;color:var(--sub);gap:18px}
+footer span:last-child{text-align:right}
+:lang(zh-CN) h1{font:650 clamp(40px,4.6vw,66px)/1.17 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:-.035em}
+:lang(zh-CN) h1 em{font-style:normal;font-weight:650}
+:lang(zh-CN) .entry b{font:600 18px/1.4 system-ui,"Microsoft YaHei",sans-serif}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;gap:14px;padding:30px 0}.hero p{max-width:600px}
+ .lab{grid-template-columns:1fr}.scope,.paper{padding:22px 25px}.grid{height:140px;flex:auto}
+ .entry{padding-inline:10px}.metric strong{font-size:48px}
+ .stats{margin:18px 0}#finding{min-height:46px}header{height:64px}
+}
+@media(max-width:480px){
+ main{width:92vw}h1{font-size:clamp(35px,10vw,45px)}.hero{padding:24px 4px}
+ .hero p{font-size:15px}.scope,.paper{padding:18px}.lab{border-radius:16px}
+ .actions button{font-size:14px;padding-inline:8px;gap:6px}.row select{font-size:14px;padding-right:8px}
+ .eyebrow{font-size:11px}.entry{grid-template-columns:28px 1fr 38px}.entry b{font-size:19px}
+ .bird{width:47px}.marker{left:-9px}.viewport{margin:16px 0}
+ .stats{gap:6px}.metric strong{font-size:40px}.metric+.metric{padding-left:6%}
+ .unit{font-size:12px}footer,.axis{font-size:11px}footer{align-items:flex-start}
+ #state,#result{font-size:13px}#finding{font-size:14px}
+ :lang(zh-CN) h1{font-size:clamp(32px,9vw,39px)}
+}
+@media(max-width:350px){.actions svg{display:none}.metric strong{font-size:34px}.row{gap:5px}.actions button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 44 32" fill="none"><path d="M2 25H13V7H28V25H42" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="7" r="5" fill="#bf4428"/></svg>Astra Verify</div>
+<button type="button" id="locale">中文</button>
+</header>
+<div class="hero">
+<h1><span data-zh="画面回到了原处，">Back to zero.</span><br><em data-zh="中途跳了多远？">What moved?</em></h1>
+<p data-zh="盯住翠鸟这一行。先复现故障，再试试修复版。两次结束的位置相同，曲线记录了中途的差别。">Keep an eye on the kingfisher. Run the bug, then try the fix. Both finish in the same place. The trace shows what happened in between.</p>
+</div>
+<section class="lab" aria-label="Astra Verify">
+<div class="paper">
+<div class="row"><span class="eyebrow" data-zh="水鸟观察册">Field notes</span>
+<select id="mode" aria-label="Demo mode">
+<option value="jump" data-zh="纵向回跳">Vertical jump</option>
+<option value="side" data-zh="横向移动">Sideways shift</option>
+<option value="late" data-zh="延迟跳动">Late jump</option>
+<option value="hidden" data-zh="透明结果">Invisible result</option>
+</select></div>
+<div class="viewport">
+<div id="field"><div id="sheet">
+<div class="entry"><span>01</span><b data-zh="白鹭">Little egret</b></div>
+<div class="entry" id="bird"><span>02</span><b data-zh="普通翠鸟">Kingfisher</b>
+<svg aria-hidden="true" class="bird" viewBox="0 0 92 80">
+<path d="M14 70Q45 63 80 70" fill="none" stroke="#6b5833" stroke-width="3" stroke-linecap="round"/>
+<path d="M45 61L44 67M55 60L54 67" stroke="#b73b21" stroke-width="3"/>
+<path d="M7 66L24 44 40 46 22 66Z" fill="#19546a"/>
+<path d="M19 54Q18 38 40 23C38 2 66 6 68 24Q77 61 52 64Z" fill="#13757a"/>
+<path d="M43 37L63 28Q75 64 48 64L33 55Z" fill="#dc6430"/>
+<path d="M39 36L61 25 65 39 52 43Z" fill="#fff4d7"/>
+<path d="M16 59Q22 32 52 31Q48 52 16 59" fill="#164e5b"/>
+<path d="M20 53Q32 31 49 32M33 47L41 43M22 54L31 49" stroke="#5cc3b9" stroke-width="2.4" fill="none"/>
+<path d="M63 22L90 27 62 30Z" fill="#18302e"/>
+<path d="M41 19Q46 10 58 14" fill="none" stroke="#60b5a2" stroke-width="2.5"/>
+<circle cx="56" cy="22" r="4.6" fill="#122f30"/><circle cx="57" cy="21" r="1.4" fill="white"/>
+</svg></div>
+<div class="entry"><span>03</span><b data-zh="池鹭">Pond heron</b></div>
+<div class="entry"><span>04</span><b data-zh="黑翅长脚鹬">Black-winged stilt</b></div>
+<div class="entry"><span>05</span><b data-zh="白琵鹭">Spoonbill</b></div>
+<div class="entry"><span>06</span><b data-zh="灰雁">Greylag goose</b></div>
+</div></div><span class="marker" aria-hidden="true"></span>
+</div>
+<p id="result" data-zh="正在阅读第 02 行">Reading row 02</p>
+<div class="actions">
+<button type="button" id="run"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2L18 10L4 18Z"/></svg><span data-zh="复现故障">Run the bug</span></button>
+<button type="button" id="fix"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10L8 15 17 5" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/></svg><span data-zh="试试修复版">Try the fix</span></button>
+</div>
+</div>
+<div class="scope">
+<div class="mast"><span class="eyebrow" data-zh="位移记录">Motion trace</span><span id="state"></span></div>
+<div class="stats">
+<div class="metric"><small data-zh="最大偏移">Peak shift</small><div><strong id="peak">–</strong><span class="unit">px</span></div></div>
+<div class="metric"><small data-zh="最终偏移">Final shift</small><div><strong id="end">–</strong><span class="unit">px</span></div></div>
+</div>
+<div class="grid">
+<svg id="plot" aria-hidden="true" viewBox="0 0 500 120" preserveAspectRatio="none">
+<path id="curve" d="M0 120H500" fill="none" stroke="#b9efad" stroke-width="3" vector-effect="non-scaling-stroke"/>
+<path id="guide" stroke="#fff4d7" stroke-dasharray="3 4" fill="none" vector-effect="non-scaling-stroke"/>
+<circle id="dot" cx="0" cy="120" r="4" fill="#fee096" visibility="hidden"/>
+</svg>
+</div>
+<div class="axis"><span>0 ms</span><span id="count"></span><span id="elapsed">900 ms</span></div>
+<div class="tape"><input id="cursor" type="range" min="0" max="1" value="0" disabled aria-label="Inspect a sample"><span id="point"></span></div>
+<p id="finding" role="status"></p>
+</div>
+</section>
+<footer><span data-zh="数据只在本页处理">Measured in this tab</span><span data-zh="单位为 CSS 像素 · 逐帧回调取样">CSS pixels · animation frame samples</span></footer>
+</main>
+<script>
+'use strict'
+// Self-contained for Playwright serialization and the downloadable lab.
+function startMonitor({ anchor, container, result, expectedText, trace }) {
+  const unique = selector => {
+    const nodes = document.querySelectorAll(selector)
+    return nodes.length === 1 ? nodes[0] : null
+  }
+  const marker = unique(anchor)
+  const scroller = container ? unique(container) : null
+  if (!marker) throw new Error('Anchor must resolve to one element')
+  if (container && (!scroller || !scroller.contains(marker) || marker === scroller)) {
+    throw new Error('Container must resolve to one ancestor of the anchor')
+  }
+  const normalize = text => String(text).trim().replace(/\s+/g, ' ')
+  function shown(node) {
+    if (!node || !node.isConnected) return false
+    const rect = node.getBoundingClientRect()
+    let left = Math.max(rect.left, 0)
+    let right = Math.min(rect.right, innerWidth)
+    let top = Math.max(rect.top, 0)
+    let bottom = Math.min(rect.bottom, innerHeight)
+    for (let p = node; p; p = p.parentElement) {
+      const style = getComputedStyle(p)
+      if (Number(style.opacity) === 0 || style.visibility !== 'visible' ||
+          style.display === 'none' || style.contentVisibility === 'hidden') return false
+      if (p === node || (style.overflowX === 'visible' && style.overflowY === 'visible')) continue
+      const r = p.getBoundingClientRect()
+      if (style.overflowX !== 'visible') {
+        left = Math.max(left, r.left + p.clientLeft)
+        right = Math.min(right, r.left + p.clientLeft + p.clientWidth)
+      }
+      if (style.overflowY !== 'visible') {
+        top = Math.max(top, r.top + p.clientTop)
+        bottom = Math.min(bottom, r.top + p.clientTop + p.clientHeight)
+      }
+    }
+    return right > left && bottom > top
+  }
+
+  if (!shown(marker)) throw new Error('The reading anchor must start in view')
+  const textOf = node => normalize(node?.innerText ?? node?.textContent ?? '')
+  const matches = node => Boolean(node) && textOf(node) === normalize(expectedText)
+  const initial = unique(result)
+  const initiallyMatched = matches(initial) && shown(initial)
+  const axis = () => ({ peak: 0, atMs: 0, end: 0 })
+  const track = () => ({ x: axis(), y: axis() })
+  const tracks = { anchor: track(), page: track() }
+  if (scroller) tracks.container = track()
+  const offsets = () => {
+    const box = marker.getBoundingClientRect()
+    const values = { anchor: [box.left, box.top], page: [scrollX, scrollY] }
+    if (scroller) values.container = [scroller.scrollLeft, scroller.scrollTop]
+    return values
+  }
+  const origin = offsets()
+  const t0 = performance.now()
+  let last = 0
+  let maxGapMs = 0
+  let frames = 0
+  let raf
+  let stopped = false
+  const issues = new Set()
+  const samples = []
+  const visibility = () => {
+    if (document.hidden) issues.add('hidden-page')
+  }
+  document.addEventListener('visibilitychange', visibility)
+  visibility()
+  function sample(kind) {
+    const t = performance.now() - t0
+    maxGapMs = Math.max(maxGapMs, t - last)
+    last = t
+    if (kind === 'frame') frames++
+    if (unique(anchor) !== marker || !marker.isConnected) {
+      issues.add('anchor-replaced')
+      return
+    }
+    if (scroller && (unique(container) !== scroller || !scroller.contains(marker))) {
+      issues.add('container-replaced')
+      return
+    }
+    const values = offsets()
+    const point = { ms: t }
+    for (const [name, position] of Object.entries(values)) {
+      const delta = position.map((v, i) => v - origin[name][i])
+      for (const [i, key] of ['x', 'y'].entries()) {
+        const stat = tracks[name][key]
+        stat.end = delta[i]
+        if (Math.abs(delta[i]) > stat.peak) {
+          stat.peak = Math.abs(delta[i])
+          stat.atMs = t
+        }
+      }
+      point[name] = delta
+    }
+    if (trace && samples.length < 5000) samples.push(point)
+    else if (trace) issues.add('trace-limit')
+  }
+  function frame() {
+    if (stopped) return
+    sample('frame')
+    raf = requestAnimationFrame(frame)
+  }
+  function stop() {
+    stopped = true
+    cancelAnimationFrame(raf)
+    document.removeEventListener('visibilitychange', visibility)
+  }
+  sample('start')
+  raf = requestAnimationFrame(frame)
+  return {
+    stop,
+    finish() {
+      stop()
+      sample('end')
+      const nodes = document.querySelectorAll(result)
+      const final = nodes.length === 1 ? nodes[0] : null
+      return {
+        tracks, frames, maxGapMs, elapsedMs: last, issues: [...issues],
+        result: { count: nodes.length, visible: shown(final), matches: matches(final), initiallyMatched },
+        anchorVisible: shown(marker),
+        ...(trace ? { samples } : {}),
+      }
+    },
+  }
+}
+const byId = id => document.getElementById(id)
+const langButton = byId('locale')
+const choice = byId('mode')
+const run = byId('run')
+const fix = byId('fix')
+const cursor = byId('cursor')
+const field = byId('field')
+const result = byId('result')
+const sheet = byId('sheet')
+const nodes = [...document.querySelectorAll('[data-zh]')]
+nodes.forEach(el => { el.dataset.en = el.textContent })
+let zh = navigator.language.toLowerCase().startsWith('zh')
+let points = []
+let active = false
+let last = null
+const say = (en, cn) => zh ? cn : en
+const put = (id, text) => { byId(id).textContent = text }
+function translate() {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en'
+  langButton.textContent = zh ? 'English' : '中文'
+  nodes.forEach(el => { el.textContent = zh ? el.dataset.zh : el.dataset.en })
+  choice.setAttribute('aria-label', say('Select a fault','选择要复现的故障'))
+  cursor.setAttribute('aria-label',say('Inspect a sample','查看单帧取样'))
+  document.title = say('Astra Verify · The missing jump','Astra Verify · 消失的跳动')
+  if (last) {
+    result.textContent = say('Saved row 02', '已保存第 02 行')
+    describe(last)
+  } else reset()
+}
+function reset() {
+  last = null
+  result.style.opacity = ''
+  result.textContent = say('Reading row 02','正在阅读第 02 行')
+  put('peak','–')
+  put('end','–')
+  put('state',say('Ready','准备就绪'))
+  put('count','')
+  put('point','')
+  put('elapsed','900 ms')
+  put('finding',say('Run either version to record the position of row 02.','任选一个版本，记录第 02 行在切换过程中的位置。'))
+  byId('curve').setAttribute('d','M0 120H500')
+  byId('guide').setAttribute('d','')
+  byId('dot').setAttribute('visibility','hidden')
+  cursor.disabled = true
+  cursor.value = '0'
+}
+function inspect() {
+  const p = points[Number(cursor.value)]
+  if (!p) return
+  byId('guide').setAttribute('d', 'M' + p.x + ' 0 V120')
+  byId('dot').setAttribute('cx',p.x)
+  byId('dot').setAttribute('cy',p.y)
+  byId('dot').setAttribute('visibility','visible')
+  put('point', Math.round(p.ms) + ' ms · ' + p.value + ' px')
+  cursor.setAttribute('aria-valuetext', byId('point').textContent)
+}
+function describe(state) {
+  const { frames, result: ending, issues, maxGapMs, tracks, fixed, side } = state
+  const peak = side ? tracks.anchor.x.peak : tracks.anchor.y.peak
+  put('count',frames + say(' frames',' 帧'))
+  if (issues.length || frames < 4 || maxGapMs > 170 || (!fixed && choice.value !== 'hidden' && !peak)) {
+    put('state',say('Inconclusive','取样不足'))
+    put('finding',say('Some samples were missed. Keep this tab in view and repeat the run.','未采到足够的画面，请保持当前页面可见并重试。'))
+  } else if (!ending.visible || !ending.matches) {
+    put('state',say('Result hidden','结果不可见'))
+    put('finding',say('The text changed, but it is transparent. A position check alone would pass.','文字变了，却是全透明的。只检查位置就会漏掉这个问题。'))
+  } else if (peak > 3) {
+    put('state',say('Jump detected','发现跳动'))
+    put('finding',say('Row 02 moved ' + peak + ' px and returned. Drag the slider to inspect each sample.','第 02 行移动了 ' + peak + ' 像素又回到原处。拖动滑块可以查看每一帧。'))
+  } else {
+    put('state',say('Stable','位置稳定'))
+    put('finding',say('Row 02 stayed in place. The new text is visible.','第 02 行留在原处，更新后的文字也能看到。'))
+  }
+}
+function draw(data) {
+  const key = data.side ? 'x' : 'y'
+  const { peak, end } = data.tracks.anchor[key]
+  const max = Math.max(peak, 20)
+  put('peak',Math.round(peak))
+  put('end',Math.round(Math.abs(end)))
+  put('elapsed',Math.round(data.elapsedMs) + ' ms')
+  points = data.samples.map(sample => {
+    const value = Math.abs(sample.anchor[data.side ? 0 : 1])
+    return { ms:sample.ms, x:500 * sample.ms / data.elapsedMs, y:120 - 108 * value / max, value:Math.round(value) }
+  })
+  byId('curve').setAttribute('d',points.map((p,i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' '))
+  cursor.max = String(points.length - 1)
+  cursor.disabled = false
+  cursor.value = String(peak ? Math.max(0,points.findIndex(p => p.value === Math.round(peak))) : points.length - 1)
+  inspect()
+  describe(data)
+}
+const pause = ms => new Promise(resolve => setTimeout(resolve,ms))
+async function replay(fixed) {
+  if (active) return
+  active = true
+  reset()
+  const controls = [run,fix,choice,langButton]
+  controls.forEach(el => { el.disabled = true })
+  const side = choice.value === 'side'
+  const hidden = choice.value === 'hidden'
+  const wait = choice.value === 'late' ? 525 : 140
+  let observer
+  try {
+    const box = byId('bird').getBoundingClientRect()
+    if (box.bottom > innerHeight || box.top < 0 || result.getBoundingClientRect().bottom > innerHeight) {
+      byId('bird').scrollIntoView({ block:'center',behavior:'instant' })
+      await pause(70)
+    }
+    const expectedText = say('Saved row 02','已保存第 02 行')
+    observer = startMonitor({ anchor:'#bird',container:'#field',result:'#result',expectedText,trace:true })
+    put('state',say('Recording','记录中'))
+    put('finding',say('Watching row 02…','正在观察第 02 行…'))
+    result.textContent = expectedText
+    await pause(wait)
+    if (!fixed) {
+      if (hidden) result.style.opacity = '0'
+      else if (side) sheet.style.transform = 'translateX(90px)'
+      else field.scrollTop = 210
+    }
+    await pause(205)
+    field.scrollTop = 0
+    sheet.style.transform = ''
+    await pause(900 - wait - 205)
+    last = { ...observer.finish(), fixed, side }
+    draw(last)
+  } catch {
+    put('state',say('Inconclusive','取样不足'))
+    put('finding',say('Bring the reading row and result into view, then run again.','请让第 02 行和保存结果进入视野后重试。'))
+  } finally {
+    observer?.stop()
+    sheet.style.transform = ''
+    field.scrollTop = 0
+    active = false
+    controls.forEach(el => { el.disabled = false })
+  }
+}
+langButton.onclick = () => { zh = !zh; translate() }
+choice.onchange = reset
+run.onclick = () => replay(false)
+fix.onclick = () => replay(true)
+cursor.oninput = inspect
+translate()
+</script>
+</body>
+</html>
