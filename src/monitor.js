@@ -19,6 +19,8 @@ export function startMonitor({ anchor, container, result, expectedText, trace })
     let top = Math.max(rect.top, 0)
     let bottom = Math.min(rect.bottom, innerHeight)
     for (let p = node; p; p = p.parentElement) {
+      if (p !== node && p.tagName === 'DETAILS' && !p.open &&
+          !p.querySelector(':scope > summary')?.contains(node)) return false
       const style = getComputedStyle(p)
       if (Number(style.opacity) === 0 || style.visibility !== 'visible' ||
           style.display === 'none' || style.contentVisibility === 'hidden') return false

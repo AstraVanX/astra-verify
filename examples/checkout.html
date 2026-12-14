@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Example · Three intentional problems</title>
+<style>
+body { max-width: 36rem; margin: 8vh auto; padding: 0 1rem; color: #193831; font: 18px/1.5 system-ui,sans-serif }
+h1 { font: bold 2rem Georgia,serif }
+a { color: #974027 }
+select { width: 110px; font: 16px system-ui,sans-serif; padding: 8px }
+p { margin-block: 1.5rem }
+</style>
+</head>
+<body>
+<main>
+<h1>Tea for two</h1>
+<p>This example leaves three issues for the inspector to find. It does not send any data.</p>
+<!-- An option clips, the details link has no target, and the email link has no address. -->
+<label for="cup">Size</label>
+<select id="cup"><option>Small</option><option>Large pot for a party of four with two extra cups</option></select>
+<p><a href="#delivery">Read the delivery terms</a></p>
+<p><a href="mailto:">Ask about your order</a></p>
+</main>
+</body>
+</html>

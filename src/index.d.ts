@@ -59,9 +59,40 @@ export function checkOffline(browser: Browser, html: string, options?: {
   ready?: string
   settleMs?: number
   exercise?: (page: Page) => unknown | Promise<unknown>
+  afterSettle?: (page: Page) => unknown | Promise<unknown>
+  viewport?: { width: number, height: number }
+  reducedMotion?: 'reduce' | 'no-preference'
 }): Promise<OfflineReport>
 export function compareDelivery(expected: Uint8Array, received: Uint8Array, options?: {
   status?: number
   expectedType?: string
   contentType?: string
 }): { ok: boolean, problems: string[], expectedHash: string, receivedHash: string }
+
+export interface InspectionFinding {
+  id: string
+  signal: string
+  severity: 'error' | 'review'
+  /** 1-based DOM ordinal, or zero for an observation about the document. */
+  element: number
+  evidence: Record<string, number | boolean>
+}
+export interface PageInspection {
+  viewport: { width: number, height: number, dpr: number }
+  elements: number
+  truncated: boolean
+  findings: InspectionFinding[]
+}
+export interface SiteInspection {
+  kind: 'astra-inspection'
+  schema: 1
+  version: string
+  needsReview: boolean
+  views: (PageInspection & { offline: OfflineReport })[]
+}
+export function inspectPage(page: Page): Promise<PageInspection>
+export function inspectHTML(browser: Browser, html: string, options?: {
+  viewports?: { width: number, height: number }[]
+  settleMs?: number
+  reducedMotion?: 'reduce' | 'no-preference'
+}): Promise<SiteInspection>

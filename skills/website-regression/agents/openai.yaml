@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Regression"
+  short_description: "Turn a website symptom into practical regression checks"
+  default_prompt: "Use $website-regression to find the most relevant checks and review this page using the actual visitor path."

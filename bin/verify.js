@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 import { readFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
-import { checkOffline, compareDelivery, observeSwitch } from '../src/index.js'
+import { checkOffline, compareDelivery, observeSwitch, inspectHTML } from '../src/index.js'
 
 const help = `Usage
   astra-verify demo [--browser chromium|firefox|webkit] [--json]
   astra-verify offline FILE.html [--ready CSS] [--browser NAME] [--json]
   astra-verify compare ORIGINAL RECEIVED [--json]
+  astra-verify inspect FILE.html [--browser NAME] [--json] [--reduce]
 
-Use offline only with trusted HTML. It executes page scripts.
+Use offline and inspect only with trusted HTML. Both execute page scripts.
 Exit codes: 0 as expected, 1 check failed, 2 input or environment error.`
 
 async function demonstration(browser) {
@@ -47,17 +48,17 @@ async function demonstration(browser) {
 async function run() {
   const { values, positionals: [command, ...args] } = parseArgs({
     allowPositionals: true,
-    options: { json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    options: { reduce: { type: 'boolean' }, json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
       ready: { type: 'string' }, browser: { type: 'string' } },
   })
   if (values.help || !command) {
     console.log(help)
     return command || values.help ? 0 : 2
   }
-  const count = { demo: 0, offline: 1, compare: 2 }
+  const count = { demo: 0, offline: 1, compare: 2, inspect: 1 }
   const engine = values.browser ?? 'chromium'
   if (!Object.hasOwn(count, command) || args.length !== count[command] ||
-    (command !== 'offline' && values.ready !== undefined) || (command === 'compare' && values.browser) ||
+    (command !== 'inspect' && values.reduce) || (command !== 'offline' && values.ready !== undefined) || (command === 'compare' && values.browser) ||
     !['chromium', 'firefox', 'webkit'].includes(engine)) {
     console.error(help)
     return 2
@@ -69,11 +70,29 @@ async function run() {
     const pw = await import('playwright')
     const browser = await pw[engine].launch()
     try {
-      report = command === 'demo' ? await demonstration(browser) :
-        await checkOffline(browser, await readFile(args[0], 'utf8'), { ready: values.ready })
+      if (command === 'demo') report = await demonstration(browser)
+      else {
+        const html = await readFile(args[0], 'utf8')
+        if (command === 'inspect') {
+          report = await inspectHTML(browser, html, { reducedMotion: values.reduce ? 'reduce' : 'no-preference' })
+        } else report = await checkOffline(browser, html, { ready: values.ready })
+      }
     } finally {
       await browser.close()
     }
+  }
+  if (command === 'inspect') {
+    if (values.json) console.log(JSON.stringify(report, null, 2))
+    else {
+      for (const view of report.views) {
+        const { width, height } = view.viewport
+        console.log(`${width} x ${height} | ${view.findings.length} signals | offline ${view.offline.ok ? 'clear' : 'review'}`)
+        for (const f of view.findings) console.log(`  ${f.id} ${f.signal} · DOM ${f.element} · ${f.severity}`)
+        if (view.truncated) console.log('  More than 500 page findings. Review a smaller page state.')
+      }
+      console.log('These are partial signals. Run the relevant visitor paths before sign-off.')
+    }
+    return report.needsReview ? 1 : 0
   }
   if (values.json || command !== 'demo') console.log(JSON.stringify(report, null, 2))
   else {

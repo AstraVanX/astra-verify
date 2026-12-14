@@ -1,6 +1,26 @@
 # Astra Verify
 
-**点击后跳了 210 像素，又回到 0。只看最后一眼，测不出来。**
+**网站哪里出问题了？用自己的话搜索，看怎样才能复现。**
+
+[打开网站检查库](https://astravanx.github.io/astra-verify/checks.html) · [下载离线检查库](https://github.com/AstraVanX/astra-verify/releases/latest/download/checks.html) · [下载独立 Skill](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip) · [English](README.md)
+
+有些菜单点边缘能打开，点中间的小图标却一闪就关。有些相册单独点一张完全正常，连续换两张才会把旧图显示出来。检查库把每一种情况写成可以重走的操作，告诉你要看什么。
+
+| 手边有什么 | 从哪里开始 |
+| --- | --- |
+| 一句用户反馈 | 搜「点菜单没反应」「旧图覆盖新图」或「页面乱跳」 |
+| 准备交付的网站 | 选择首次上线、现有站改版、门店、表单、相册、动效、手机或离线交付清单 |
+| 自己制作的单文件网页 | 在本机检查两种宽度，把报告导进检查库 |
+| Playwright 测试 | 测量动作过程，或把已打开的菜单、表单交给检查器查看 |
+| Codex 项目 | 安装 [website-regression](skills/website-regression/SKILL.md)，描述真实访问路径 |
+
+**11 类共 414 条检查，30 种浏览器信号。** 检查项还包括动手操作、真机验证、视觉判断、事实核对和交付取证。没有发现自动信号时，这些环节仍需按实际范围验证。
+
+想先体验一次，可以打开[虚构订单页的样例报告](https://astravanx.github.io/astra-verify/checks.html#sample)。找到三处问题，试着标记、导出清单。退出样例时会清除练习标记。
+
+打开 [AV-373](https://astravanx.github.io/astra-verify/checks.html#AV-373) 试试。分别点菜单图标和按钮内边距。如果按钮在点击时换掉了旧图标，外部点击监听器可能把刚才点到的旧节点误判成外部区域。可以看[故障和修复对照](test/recipes.test.js)，再去真机检查关闭、重开、跳转和返回。
+
+## 翠鸟为什么跳了 210 像素，最终位移却是 0
 
 用户读到一半，点了另一项。新内容显示正确，最终位置也一样。
 整个过程里，原来读的那一行却消失了一瞬。用 Playwright 同时记录阅读位置、整页滚动和内部滚动容器，就能看见这段变化。
@@ -25,10 +45,58 @@ npm run demo
 故障版峰值 210 像素，结束为 0。修复版两项都为 0。
 命令需要同时抓到故障并放行修复版才会成功。
 
+## 从自动检查到人工复测
+
+先按上面步骤准备运行环境。在仓库根目录单独运行下面一条。这个[虚构订单页](examples/checkout.html)故意留了三个问题，所以正常情况下会返回退出码 **1**。
+
+```sh
+node bin/verify.js inspect examples/checkout.html --json > inspection.json
+```
+
+打开[检查库](https://astravanx.github.io/astra-verify/checks.html)，点击“导入文件”或“粘贴报告”。
+你会看到 AV-012、AV-079、AV-372，分别对应空的联系地址、失效的页内链接和放不下的长选项。
+桌面和窄屏发现的同一问题会合到一条。展开能看到宽高及 DOM 顺序号。
+亲自复测后选择结果，再导出 Markdown 清单。导出包含当前筛选下的全部页。
+标记只保留在当前页面，刷新前先导出。报告在浏览器本地处理，大小上限为 8 MiB。
+
+**只在可信 HTML 上运行。** `inspect` 和 `offline` 都会真正执行页面脚本。
+默认检查 1280 × 800、390 × 844 两种视口。可加 `--reduce` 测简化动态，或用
+`--browser webkit`、`--browser firefox` 换内核。退出码 0 表示所测状态中没有发现信号，
+1 表示发现需复核项目、检查结果被截断或离线异常，2 表示参数或运行环境有问题。
+
+```js
+import { inspectPage } from '@astravanx/astra-verify'
+
+await page.getByRole('button', { name: '菜单' }).click()
+const current = await inspectPage(page)
+console.log(current.findings)
+```
+
+`inspectPage` 只看当前主文档，不主动导航、点击或进入子框架、影子树。
+报告不含页面正文、网址和选择器。DOM 序号从 1 开始，0 代表文档级观察。页面重绘后序号可能改变。
+有些溢出、图像复用或字符属于有意设计，请结合当前状态复查。提交反馈前请另行检查日志和自己添加的文字。
+
+## 把检查库带进 Codex
+
+检查 [Skill 压缩包](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip) 的内容，
+把完整文件夹放在可信项目下，入口应为 `.agents/skills/website-regression/SKILL.md`。
+已有同名技能时请保留原件。可以说「用 `$website-regression` 查查为什么菜单点一下就关，按真实路径复测」。
+从源码运行清单只需 Python 3.10 以上和标准库。
+
+```sh
+python skills/website-regression/scripts/guide.py "点菜单没反应" --lang zh --limit 5
+python skills/website-regression/scripts/guide.py --plan gallery --lang zh --format markdown
+python skills/website-regression/scripts/guide.py --report inspection.json --lang zh
+python skills/website-regression/scripts/guide.py --list --lang zh
+```
+
+`--all` 列出所有匹配，`--id AV-344` 定位一项，`--signals` 只看有浏览器检测信号的检查。
+搜索会按短语、中文相邻字和近义词排序。找不到时可换更短的对象与动作。生成的清单初始都标为未执行。
+
 ## 接到已有 Playwright 测试
 
 ```sh
-npm install --save-dev https://github.com/AstraVanX/astra-verify/releases/download/v0.1.0/astravanx-astra-verify-0.1.0.tgz
+npm install --save-dev https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/astravanx-astra-verify-0.2.0.tgz
 ```
 
 ```js
@@ -76,7 +144,10 @@ console.log(report.tracks.anchor.y)
 npx playwright install chromium firefox webkit
 npm test
 node tools/build-demo.mjs --check
+node tools/build-checks.mjs --check
+python -m unittest discover -s test -p "test_*.py"
+python tools/package_skill.py
 ```
 
-设环境变量 `ENGINE` 可单独运行一个内核。修改观测逻辑或模板后，运行 `node tools/build-demo.mjs` 重建演示。
+设环境变量 `ENGINE` 可单独运行一个内核。修改观测逻辑或模板后，运行 `node tools/build-demo.mjs` 重建演示。修改检查库或其模板后运行 `node tools/build-checks.mjs`。
 [英文说明与完整参数](README.md) · [提交复现](CONTRIBUTING.md) · [MIT 许可](LICENSE) · [Astra Skills](https://github.com/AstraVanX/astra-skills)

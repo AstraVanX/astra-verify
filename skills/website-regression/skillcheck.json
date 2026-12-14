@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "required": {
+    "LICENSE": "Distribute the license",
+    "assets/catalog.json": "Search the bilingual checks and select a starting plan",
+    "agents/openai.yaml": "Describe the entry point",
+    "scripts/guide.py": "Build local review plans",
+    "references/evidence.md": "Match evidence to the type of check"
+  }
+}

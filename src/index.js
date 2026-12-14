@@ -2,6 +2,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { startMonitor } from './monitor.js'
 export { checkOffline } from './offline.js'
 export { compareDelivery } from './delivery.js'
+export { inspectPage, inspectHTML } from './inspect.js'
 
 function settings(options) {
   const defaults = {

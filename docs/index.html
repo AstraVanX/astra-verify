@@ -27,6 +27,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%231d3531%22%2F%3E%3Cpath%20d%3D%22M5%2032H15V14H32V32H43%22%20stroke%3D%22%23b9efad%22%20fill%3D%22none%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2214%22%20r%3D%225.5%22%20fill%3D%22%23f98c62%22%2F%3E%3C%2Fsvg%3E">
 <title>Astra Verify · The missing jump</title>
 <style>
 :root{--paper:#f6f5ee;--ink:#1d2f2c;--warm:#b8351e;--mint:#b9efad;--line:#bdc5bb;--sub:#52645e;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
@@ -44,6 +45,9 @@ header{height:76px;border-bottom:1px solid var(--line)}
 .brand svg{width:39px;height:30px}
 #locale{padding:7px 13px;border:1px solid #98a99e;border-radius:30px;font-size:14px;background:transparent}
 #locale:hover{background:white}
+.links{display:flex;align-items:center;gap:18px}
+.links a{color:var(--ink);text-underline-offset:4px;font-size:14px;font-weight:600}
+@media(max-width:420px){.links{gap:9px}.links a{font-size:13px}header .brand{font-size:16px;gap:6px}header .brand svg{width:30px}header #locale{padding:6px 9px;font-size:13px}}
 .hero{display:grid;grid-template-columns:1.38fr 1fr;align-items:center;gap:4.6%;padding:42px 0 38px}
 h1{font:500 clamp(46px,5.6vw,79px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0}
 em{color:var(--warm);font-weight:normal}
@@ -117,7 +121,7 @@ footer span:last-child{text-align:right}
 <main>
 <header>
 <div class="brand"><svg aria-hidden="true" viewBox="0 0 44 32" fill="none"><path d="M2 25H13V7H28V25H42" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="7" r="5" fill="#bf4428"/></svg>Astra Verify</div>
-<button type="button" id="locale">中文</button>
+<div class="links"><a id="guideLink" href="./checks.html" data-zh="检查库">All checks</a><button type="button" id="locale">中文</button></div>
 </header>
 <div class="hero">
 <h1><span data-zh="画面回到了原处，">Back to zero.</span><br><em data-zh="中途跳了多远？">What moved?</em></h1>
@@ -204,6 +208,8 @@ function startMonitor({ anchor, container, result, expectedText, trace }) {
     let top = Math.max(rect.top, 0)
     let bottom = Math.min(rect.bottom, innerHeight)
     for (let p = node; p; p = p.parentElement) {
+      if (p !== node && p.tagName === 'DETAILS' && !p.open &&
+          !p.querySelector(':scope > summary')?.contains(node)) return false
       const style = getComputedStyle(p)
       if (Number(style.opacity) === 0 || style.visibility !== 'visible' ||
           style.display === 'none' || style.contentVisibility === 'hidden') return false
@@ -310,6 +316,7 @@ function startMonitor({ anchor, container, result, expectedText, trace }) {
 }
 const byId = id => document.getElementById(id)
 const langButton = byId('locale')
+if (location.protocol === 'file:') byId('guideLink').href = 'https://astravanx.github.io/astra-verify/checks.html'
 const choice = byId('mode')
 const run = byId('run')
 const fix = byId('fix')

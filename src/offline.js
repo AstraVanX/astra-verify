@@ -4,12 +4,13 @@ const address = 'https://document.invalid/index.html'
 
 /** Exercise trusted, self-contained HTML in a fresh offline browser context. */
 export async function checkOffline(browser, html, options = {}) {
-  const { exercise, settleMs = 300, ready } = options
+  const { exercise, settleMs = 300, ready, viewport, reducedMotion, afterSettle } = options
   if (typeof html !== 'string' || !html.trim()) throw new TypeError('Supply non-empty HTML')
   if (!Number.isFinite(settleMs) || settleMs < 0 || settleMs > 60000) throw new RangeError('Invalid settleMs')
   if (ready !== undefined && (typeof ready !== 'string' || !ready.trim())) throw new TypeError('Invalid selector')
   if (exercise !== undefined && typeof exercise !== 'function') throw new TypeError('Invalid exercise')
-  const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false })
+  if (afterSettle !== undefined && typeof afterSettle !== 'function') throw new TypeError('Invalid afterSettle')
+  const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false, viewport, reducedMotion })
   const blocked = {}
   let pageErrors = 0
   let popups = 0
@@ -52,6 +53,7 @@ export async function checkOffline(browser, html, options = {}) {
     await page.setContent(html, { waitUntil: 'load' })
     if (exercise) await exercise(page)
     await delay(settleMs)
+    if (afterSettle) await afterSettle(page)
     const state = await page.evaluate(selector => {
       const nodes = selector ? document.querySelectorAll(selector) : []
       const node = selector ? (nodes.length === 1 ? nodes[0] : null) : document.body

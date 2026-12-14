@@ -1,7 +1,7 @@
 {
   "name": "@astravanx/astra-verify",
-  "version": "0.1.0",
-  "description": "Catch a jump that settles before the final assertion. Small Playwright checks for movement, outcomes and offline delivery.",
+  "version": "0.2.0",
+  "description": "Bilingual website regression guide with Playwright checks for interaction, motion, layout and offline delivery.",
   "license": "MIT",
   "author": "AstraVanX",
   "type": "module",
@@ -27,6 +27,9 @@
     "src",
     "bin",
     "docs/index.html",
+    "docs/checks.html",
+    "examples/checkout.html",
+    "skills/website-regression",
     "README.zh-CN.md",
     "LICENSE"
   ],

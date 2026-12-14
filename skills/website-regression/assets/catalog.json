@@ -1,0 +1,6180 @@
+{
+  "schema": 1,
+  "version": "0.2.0",
+  "topics": {
+    "brief": [
+      "Brief & templates",
+      "需求与母版"
+    ],
+    "content": [
+      "Facts & copy",
+      "事实与文案"
+    ],
+    "layout": [
+      "Layout & type",
+      "构图与排版"
+    ],
+    "assets": [
+      "Images & 3D assets",
+      "图像与三维素材"
+    ],
+    "motion": [
+      "Motion & sound",
+      "动效与声音"
+    ],
+    "navigation": [
+      "Navigation & clicks",
+      "点击与导航"
+    ],
+    "forms": [
+      "Forms & exports",
+      "表单与导出"
+    ],
+    "mobile": [
+      "Mobile & accessibility",
+      "手机与无障碍"
+    ],
+    "loading": [
+      "Loading & recovery",
+      "加载与恢复"
+    ],
+    "delivery": [
+      "Release & offline",
+      "发布与离线"
+    ],
+    "evidence": [
+      "Test evidence",
+      "验收证据"
+    ]
+  },
+  "methods": {
+    "brief": [
+      "Check source",
+      "查依据"
+    ],
+    "visual": [
+      "Visual review",
+      "看画面"
+    ],
+    "flow": [
+      "Try the flow",
+      "走流程"
+    ],
+    "device": [
+      "Device check",
+      "用设备"
+    ],
+    "delivery": [
+      "Verify delivery",
+      "验交付"
+    ],
+    "measure": [
+      "Measure",
+      "量数据"
+    ]
+  },
+  "checks": [
+    {
+      "id": "AV-001",
+      "topic": "delivery",
+      "method": "brief",
+      "zh": [
+        "上线准备越过发布范围",
+        "对照当次授权和变更记录，仅做预检时远端项目、域名与配置应保持原状。"
+      ],
+      "en": [
+        "Preparation changes production",
+        "Compare the authorized task with the change log. A preparation-only run must leave remote projects, domains and settings unchanged."
+      ]
+    },
+    {
+      "id": "AV-002",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "域名绑定失败被猜成限额",
+        "核对同一项目的绑定记录、证书和明确错误。没有额度证据时保留未知原因。"
+      ],
+      "en": [
+        "Domain failure attributed to quota",
+        "Compare the binding record, certificate and exact error for the same project. Require evidence before attributing a quota limit."
+      ]
+    },
+    {
+      "id": "AV-003",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "平台附加资源混入故障统计",
+        "对照本地预览和正式页面，区分站点依赖与平台插入请求，实际走完主流程。"
+      ],
+      "en": [
+        "Injected resource confuses diagnosis",
+        "Compare preview and live requests. Separate application dependencies from host additions and exercise the core path."
+      ]
+    },
+    {
+      "id": "AV-004",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "没有访客就不更新",
+        "在无访客触发的测试环境等一个预定周期，核对采集、发布和最终文件各自时间。"
+      ],
+      "en": [
+        "Refresh depends on visitor traffic",
+        "Observe a scheduled cycle without a visitor trigger in a test environment. Compare collection, publication and delivered timestamps."
+      ]
+    },
+    {
+      "id": "AV-005",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "轮询太密消耗额度",
+        "按站点对照请求频率、变化次数与消耗记录，检查无变化时是否仍反复重建。"
+      ],
+      "en": [
+        "Polling exhausts the budget",
+        "Compare poll rate, observed changes and metered usage per site. Check for rebuilds when inputs remain unchanged."
+      ]
+    },
+    {
+      "id": "AV-006",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "缺页跳到别的网站",
+        "在自有站点试不存在的路径，核状态码、缺页归属和回首页链接，排除跨站串页。"
+      ],
+      "en": [
+        "Missing page falls through to another site",
+        "Try a missing route on each owned site. Verify status, site identity and Home destination without cross-site fallback."
+      ]
+    },
+    {
+      "id": "AV-007",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "同步成功但内容落后",
+        "按项目标识串起源版本、快照、发布文件和真实域名，再对关键文件算摘要。"
+      ],
+      "en": [
+        "Sync reports success on old content",
+        "Match project identity across source, snapshot, release and domain. Compare digests of the delivered files."
+      ]
+    },
+    {
+      "id": "AV-008",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "大包中断后无法续传",
+        "在测试副本中断传输，核对旧版仍可用，恢复后逐件对清单并排查重复调度。"
+      ],
+      "en": [
+        "Interrupted package cannot resume",
+        "Interrupt a test copy. Keep the last release usable, resume from saved progress and check files and redundant schedules."
+      ]
+    },
+    {
+      "id": "AV-009",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "初始化覆盖用户选择",
+        "慢载时立刻选择非首项，等后台初始化完成后核对字幕、画面和选择。键盘再试。"
+      ],
+      "en": [
+        "Initialization overwrites selection",
+        "Pick a later item during a slow start. After initialization, verify caption, picture and selection. Repeat with keys."
+      ],
+      "recipe": 6
+    },
+    {
+      "id": "AV-010",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "看示例图改掉了草稿",
+        "选服务并编辑草稿，再切换几组图片，下载后核对原选择与手动文字。"
+      ],
+      "en": [
+        "Browsing examples changes a draft",
+        "Select a service, edit a draft and browse several images. Verify the selection and edits in the downloaded file."
+      ]
+    },
+    {
+      "id": "AV-011",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "前后照片像滤镜变化",
+        "用同机位对齐特征点、反射和差异区域，正常速度观察过渡，放大确认实质变化。"
+      ],
+      "en": [
+        "Inconsistent before and after",
+        "Align landmarks, reflections and the changed area from one viewpoint. Replay at normal speed and inspect the real difference."
+      ]
+    },
+    {
+      "id": "AV-012",
+      "topic": "forms",
+      "method": "device",
+      "zh": [
+        "首屏找不到联系方式",
+        "分别在手机和桌面从首屏直达有效联系资料，区分示例值与真实入口。"
+      ],
+      "en": [
+        "Contact path missing on entry",
+        "Reach valid contact information directly from the first view on mobile and desktop. Distinguish examples from live links."
+      ],
+      "signal": "empty-contact",
+      "hints": "找不到电话 联系不上 click to call"
+    },
+    {
+      "id": "AV-013",
+      "topic": "delivery",
+      "method": "brief",
+      "zh": [
+        "发布登记和实际出口不符",
+        "将唯一项目、维护者、保存版本、正式域和线上关键文件逐项配对。"
+      ],
+      "en": [
+        "Release register points to the wrong route",
+        "Match each project to its owner, saved revision, live domain and served assets before using the register."
+      ]
+    },
+    {
+      "id": "AV-014",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "能读版本却不能同步源码",
+        "在允许的目标核对文件、保存记录和原地址读回，区分本地副本、分支预览与正式站点。"
+      ],
+      "en": [
+        "Version access mistaken for source sync",
+        "Compare files, save receipts and original URL for the intended target. Distinguish a checkout, branch preview and live site."
+      ]
+    },
+    {
+      "id": "AV-015",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "进度条只有视觉没有语义",
+        "用辅助技术读取进度条的角色、名称和数值，推进一步后核对变化。"
+      ],
+      "en": [
+        "Progress has no accessible value",
+        "Read the progress role, name and value with assistive technology. Advance one step and verify the update."
+      ],
+      "signal": "progress-name",
+      "hints": "读屏 进度 assistive technology"
+    },
+    {
+      "id": "AV-016",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "可见标签与朗读名称不一致",
+        "在稳定画面检查对比度，对照可访问树和可见文案，分辨装饰编号和实际名称。"
+      ],
+      "en": [
+        "Visible and spoken labels disagree",
+        "Inspect contrast at rest. Compare the accessible name with visible copy and account for decorative numbers."
+      ],
+      "signal": "control-name",
+      "hints": "文字看不清 对比度 accessible name"
+    },
+    {
+      "id": "AV-017",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "高对比模式下图标消失",
+        "分别在明暗高对比环境打开菜单，再用退出键关闭，核对图标和焦点。"
+      ],
+      "en": [
+        "Menu icon disappears in high contrast",
+        "Open and dismiss the menu with light and dark high-contrast settings. Check icon visibility and focus."
+      ]
+    },
+    {
+      "id": "AV-018",
+      "topic": "loading",
+      "method": "device",
+      "zh": [
+        "冷开坏图后重试被挡",
+        "在宽窄布局分别让第一张图失败，点真实重试按钮，检查最终可见节点完成解码。"
+      ],
+      "en": [
+        "Image retry is unreachable on first load",
+        "Fail the first image at narrow and wide sizes. Tap the actual retry control and verify the displayed image decodes."
+      ]
+    },
+    {
+      "id": "AV-019",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "多语言路径打包失败",
+        "使用带空格、中文和表情的合成文件名往返打包，检查清单、字节与入口解析。"
+      ],
+      "en": [
+        "Unicode path lost in packaging",
+        "Round-trip synthetic names with spaces, CJK and emoji. Verify inventory, bytes and entry resolution."
+      ],
+      "hints": "中文路径 emoji file name"
+    },
+    {
+      "id": "AV-020",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "所有权可读却无法发布",
+        "分别核对当前角色、目标项目和发布回执。原地址读回前不标记上线成功。"
+      ],
+      "en": [
+        "Read access mistaken for publish rights",
+        "Check role, target and publication receipt independently. Verify the original address before declaring success."
+      ]
+    },
+    {
+      "id": "AV-021",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "连接中断被误判为内容变化",
+        "分开记录连接失败与成功响应，只有拿到完整字节后才对照内容摘要。"
+      ],
+      "en": [
+        "Transport failure reported as drift",
+        "Record connection failures separately from successful responses. Compare digests only after receiving complete bytes."
+      ]
+    },
+    {
+      "id": "AV-022",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "离线包漏掉相对资源",
+        "单独拿出交付件断网打开，检查图片、图标、响应式候选源和关键按钮的真实结果。"
+      ],
+      "en": [
+        "Offline copy misses relative assets",
+        "Isolate the delivery and open it offline. Check pictures, icons, responsive sources and actual button outcomes."
+      ],
+      "signal": "offline-dependency",
+      "hints": "离线图片消失 离线图片不显示 断网坏图 missing offline assets 单文件网页打不开 离线打开只剩文字 missing offline images"
+    },
+    {
+      "id": "AV-023",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "手机拒绝访问被误归因",
+        "固定同一设备、浏览器和网址，记录实际网络环境与响应码。先排除测试路线差异。"
+      ],
+      "en": [
+        "Access denial blamed on the site",
+        "Hold device, browser and URL constant. Record the network context and status code before attributing the refusal."
+      ]
+    },
+    {
+      "id": "AV-024",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "相册和文件选择行为不同",
+        "用测试图片分别走相册与文件入口，核对权限状态、解码、移除重选和实际下载。"
+      ],
+      "en": [
+        "Photo and file pickers diverge",
+        "Use a test image through both photo and document pickers. Check permissions, decoding, removal, reselection and download."
+      ],
+      "hints": "传不了照片 相册上传 mobile upload"
+    },
+    {
+      "id": "AV-025",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "键盘出现但不能输入",
+        "在目标应用内点字段，实际输入并回读，检查键盘高度与收起后视口恢复。"
+      ],
+      "en": [
+        "Keyboard present but unusable",
+        "Focus a field inside the target app. Type and read back the value. Check usable keyboard height and viewport recovery."
+      ],
+      "hints": "键盘挡住输入框 输入法打不开 mobile keyboard"
+    },
+    {
+      "id": "AV-026",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "共享设备状态在测试中改变",
+        "开始和结束时核实名义设备、前台应用和网络，出现并发操作就把该段标为待重测。"
+      ],
+      "en": [
+        "Shared device changes mid-test",
+        "Verify device, active app and network at both ends of the run. Mark interrupted observations for retest."
+      ]
+    },
+    {
+      "id": "AV-027",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "复制成功被当成迁移完成",
+        "核对两端文件摘要、可打开性、旧引用和剩余空间。分别记录复制、切换与退役状态。"
+      ],
+      "en": [
+        "Copy mistaken for completed migration",
+        "Verify hashes, access, old references and free space. Track copying, cutover and retirement separately."
+      ]
+    },
+    {
+      "id": "AV-028",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "长案例到底后翻页错位",
+        "读到长案例底部，再前后翻几次。核对选中项、可见正文和滚动位置始终对应。"
+      ],
+      "en": [
+        "Paging from the bottom loses context",
+        "Read to the bottom, page forward and back several times, and match selection, body and reading position."
+      ]
+    },
+    {
+      "id": "AV-029",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "跳转途中刷新停在半路",
+        "在自动定位中刷新一次，手动到达后再刷新一次，比较恢复目标和历史状态。"
+      ],
+      "en": [
+        "Refresh interrupts navigation",
+        "Reload during automatic navigation and again after manual arrival. Compare restored destinations and history state."
+      ],
+      "hints": "刷新后跳到中间 scroll restoration"
+    },
+    {
+      "id": "AV-030",
+      "topic": "navigation",
+      "method": "device",
+      "zh": [
+        "菜单缺少外部关闭路径",
+        "触屏分别试外点、选项、再次打开，再用键盘试退出，确认没有残留遮挡。"
+      ],
+      "en": [
+        "Menu cannot dismiss from outside",
+        "Try an outside tap, item selection, reopening and keyboard dismissal. Check for a leftover overlay."
+      ],
+      "recipe": 3,
+      "hints": "菜单关不掉 cannot close menu"
+    },
+    {
+      "id": "AV-031",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "弹窗滚动带动背景",
+        "打开弹窗后在内部滚到边界，背景位置应保持；关闭后原页应立刻能滚动。"
+      ],
+      "en": [
+        "Modal scroll leaks to the page",
+        "Scroll to the end inside the modal. Check that the page stays put and scrolls again immediately after dismissal."
+      ],
+      "recipe": 2,
+      "hints": "弹窗背景滚动 body scroll lock"
+    },
+    {
+      "id": "AV-032",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "后退恢复旧草稿",
+        "编辑后经过预览、后退、刷新与清空，逐步比对页面值和实际下载文本。"
+      ],
+      "en": [
+        "Back navigation restores stale data",
+        "Edit, preview, go back, reload and clear. Compare visible values and downloaded text after each transition."
+      ]
+    },
+    {
+      "id": "AV-033",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "滚动提示被遮住",
+        "在首屏最短高度检查提示四周有余量，点它旁边的操作，确认没有透明层挡住。"
+      ],
+      "en": [
+        "Hidden scroll cue",
+        "Use the shortest target viewport. Check the entire cue and click its neighboring controls through any decorative layers."
+      ]
+    },
+    {
+      "id": "AV-034",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "遮罩与懒加载互等",
+        "逐步核对请求、解码、遮罩移除和可见像素，再查脚本不可用与减动态路径。"
+      ],
+      "en": [
+        "Mask and lazy load deadlock",
+        "Trace request, decoding, mask removal and visible pixels. Try unavailable scripts and reduced motion separately."
+      ]
+    },
+    {
+      "id": "AV-035",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "装饰层拦住开关",
+        "在文字和开关重叠处实点，核对命中对象与状态变化，在简化动态下复查。"
+      ],
+      "en": [
+        "Decoration intercepts the toggle",
+        "Click at the overlap of lettering and switch. Verify the hit target and actual state, including reduced motion."
+      ],
+      "signal": "covered-target",
+      "hints": "按钮被挡住 遮挡按钮 点不动 overlay"
+    },
+    {
+      "id": "AV-036",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "下载成功但显示解码失败",
+        "对照请求结果和屏上节点的解码，用失败、重试和切换检查图片、标题和选中态。"
+      ],
+      "en": [
+        "Downloaded image fails on the visible node",
+        "Compare request completion with decoding on the displayed node. Fail, retry and switch while checking image, title and selection."
+      ],
+      "signal": "broken-image",
+      "recipe": 5,
+      "hints": "坏图 图片不显示 broken image"
+    },
+    {
+      "id": "AV-037",
+      "topic": "forms",
+      "method": "device",
+      "zh": [
+        "日期控件退化后绕过限制",
+        "核对浏览器实际输入类型，分别输入过去、今天和格式错误的日期，检查下一步能否正确拦截。"
+      ],
+      "en": [
+        "Date fallback skips validation",
+        "Check the effective input type. Try past, current and malformed dates and verify the next step enforces the rule."
+      ]
+    },
+    {
+      "id": "AV-038",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "过渡状态触发误报",
+        "比对绘制边缘、文档实际滚动与稳定帧，区分装饰溢出、备用字形和真正截断。"
+      ],
+      "en": [
+        "A transition triggers a false alarm",
+        "Compare painted edges, real document scrolling and settled frames. Separate decorative overflow and fallback fonts from clipping."
+      ]
+    },
+    {
+      "id": "AV-039",
+      "topic": "evidence",
+      "method": "visual",
+      "zh": [
+        "装饰重复被判正文重复",
+        "对可疑元素逐一确认用途，检查真正的文字能否读到、操作是否可达。"
+      ],
+      "en": [
+        "Decorations counted as duplicate content",
+        "Identify the purpose of each flagged element. Check the readability and reachability of actual content."
+      ]
+    },
+    {
+      "id": "AV-040",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "把平台请求当作表单提交",
+        "在合成环境对照请求发起者、目的地、载荷类型和点击时间，排除无关平台通信。"
+      ],
+      "en": [
+        "Background traffic mistaken for a submission",
+        "With synthetic data, match initiator, destination, payload type and timing to the click. Exclude unrelated platform traffic."
+      ]
+    },
+    {
+      "id": "AV-041",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "脚本点击与真实点击不同",
+        "记录命中矩形和事件顺序，再用真实输入复验，区分脚本调用和用户可完成的操作。"
+      ],
+      "en": [
+        "Scripted event differs from a real click",
+        "Record hit regions and event sequence. Repeat with realistic input and compare it with direct script invocation."
+      ]
+    },
+    {
+      "id": "AV-042",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "测试本身假定错误",
+        "按组件约定核对前置选择和目标，独立重跑，区分首个故障与后续连带失败。"
+      ],
+      "en": [
+        "Test assumes the wrong behavior",
+        "Check the component contract and prerequisites. Rerun independently to distinguish first failure from cascading errors."
+      ]
+    },
+    {
+      "id": "AV-043",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "标签切换中途整屏回跳",
+        "从按下到正文出现持续量页面、按钮和标题位移，再核对选中态、图片与焦点。"
+      ],
+      "en": [
+        "Transient jump during a tab change",
+        "Measure page, button and heading offsets from press to new content. Check selection, image and focus too."
+      ],
+      "recipe": 1,
+      "hints": "切换跳动 整页跳动 点一下页面乱跳 tab jumps"
+    },
+    {
+      "id": "AV-044",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "标签需要反复横滑才能选到",
+        "逐个轻点首尾选项，再横滑图片，比较当前标签、图片、正文和可见范围。"
+      ],
+      "en": [
+        "Tabs require repeated swiping",
+        "Tap the first and last choices, then swipe the gallery. Compare the visible tab, image, copy and active state."
+      ],
+      "hints": "点了没反应 标签切换 mobile tabs"
+    },
+    {
+      "id": "AV-045",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "轻点和两种滑动混淆",
+        "从同一起点分别轻点、横拖、纵划，记录页面位移、选择变化与误触。"
+      ],
+      "en": [
+        "Tap and swipe conflict",
+        "Tap, drag horizontally and scroll vertically from one point. Compare page movement, selection and accidental clicks."
+      ],
+      "hints": "拖动误触 touch conflict"
+    },
+    {
+      "id": "AV-046",
+      "topic": "motion",
+      "method": "device",
+      "zh": [
+        "首次进入听不见声音",
+        "真机冷开并做首次授权、静音、恢复和停止，分别检查指示状态和实际扬声器输出。"
+      ],
+      "en": [
+        "First visit has no audible sound",
+        "On a real device, test first permission, mute, resume and stop. Compare the indicator with audible speaker output."
+      ],
+      "hints": "手机没声音 静音 no sound"
+    },
+    {
+      "id": "AV-047",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "展开时吃掉快速点击",
+        "在首帧和展开途中分别点目标，再用键盘走一遍，核对命中与焦点顺序。"
+      ],
+      "en": [
+        "Opening transition swallows clicks",
+        "Click at the first frame and midway through opening. Check target identity and repeat by keyboard."
+      ]
+    },
+    {
+      "id": "AV-048",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "问答和入场分别引发位移",
+        "在桌面和两个窄屏宽度分别触发入场与展开，独立记录标题、焦点和滚动坐标。"
+      ],
+      "en": [
+        "Accordion and entrance shifts overlap",
+        "Isolate the entrance from the accordion on desktop and two narrow widths. Record heading, focus and scroll separately."
+      ]
+    },
+    {
+      "id": "AV-049",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "浮动组件盖住正文",
+        "短屏和长屏滚过整段，核对文字能完整阅读且浮层本身仍可操作。"
+      ],
+      "en": [
+        "Floating widget covers paragraphs",
+        "Scroll the entire passage on short and tall screens. Check text readability and the widget's own controls."
+      ]
+    },
+    {
+      "id": "AV-050",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "短横屏菜单出界",
+        "旋转至短横屏展开菜单，试退出回焦和选项跳转，目标章节要可读可达。"
+      ],
+      "en": [
+        "Landscape menu escapes the viewport",
+        "Open the menu in short landscape. Test dismissal, focus return and navigation to a readable section."
+      ]
+    },
+    {
+      "id": "AV-051",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "首图冷载太慢",
+        "固定带宽和往返延迟，多次新开，分别记录大图可见时间和整页体验数据。"
+      ],
+      "en": [
+        "Slow cold hero image",
+        "Repeat cold loads at fixed bandwidth and latency. Separate hero visibility timing from page-level performance measurements."
+      ]
+    },
+    {
+      "id": "AV-052",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "慢图拖住所有操作",
+        "在加载等待中尝试导航与返回，记录首个可用画面及过久等待后的恢复入口。"
+      ],
+      "en": [
+        "Slow image blocks the page",
+        "Try navigation and Back while an image is pending. Record the first useful view and recovery after prolonged waiting."
+      ]
+    },
+    {
+      "id": "AV-053",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "发布重试卡在同一提交",
+        "核对失败构建标识、后续记录和原网址内容，确认其他维护者是否已推进版本。"
+      ],
+      "en": [
+        "Release retry sticks to a failed revision",
+        "Match the failed build to later activity and the original URL. Check whether another maintainer has already advanced the version."
+      ]
+    },
+    {
+      "id": "AV-054",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "访客看不懂服务范围",
+        "让新访客说出服务方、适合的对象、地点和咨询前要准备的材料，再核对表单。"
+      ],
+      "en": [
+        "Unclear service scope",
+        "Ask a new visitor who provides what, where and for whom. Match the requested preparation to the actual form."
+      ]
+    },
+    {
+      "id": "AV-055",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "把可用流程误判为缺失",
+        "先按真实入口完成一次模拟办理并打开下载件，再判断哪些定制服务仍无路径。"
+      ],
+      "en": [
+        "Working service flow overlooked",
+        "Run a complete sample and read the downloaded artifact. Identify which specialized routes still need work."
+      ]
+    },
+    {
+      "id": "AV-056",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "把预约平台当成官网",
+        "从公开入口走到预约与联系页，核实域名主体和能办的业务，区分第三方平台。"
+      ],
+      "en": [
+        "Booking page mistaken for a website",
+        "Follow the booking and contact paths. Identify who controls each destination and what the visitor can do there."
+      ]
+    },
+    {
+      "id": "AV-057",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "模板覆盖了当期要求",
+        "对照本轮范围与模板默认值，确认内容量和体验按当前目标调整。"
+      ],
+      "en": [
+        "Template overrides the brief",
+        "Compare the current brief with template defaults. Check that content depth follows this project."
+      ]
+    },
+    {
+      "id": "AV-058",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "升级时丢了招牌动作",
+        "并排走完原版和新版，从首个触点到结尾，标出消失的动作或停顿。"
+      ],
+      "en": [
+        "Signature interaction lost",
+        "Walk both versions from first interaction to ending. Flag missing beats, pauses and outcomes."
+      ]
+    },
+    {
+      "id": "AV-059",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "改错了母版",
+        "核对已选版本、编辑源与发布回执，三者能指向同一份实物再比较改动。"
+      ],
+      "en": [
+        "Wrong starting revision",
+        "Match the accepted revision, editable source and release receipt before comparing changes."
+      ]
+    },
+    {
+      "id": "AV-060",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "把旧问题归给新规则",
+        "把反馈时间、规则生效时间、实际加载和对应版本排在同一条时间线上。"
+      ],
+      "en": [
+        "Old issue blamed on a recent change",
+        "Place feedback, policy activation, actual loading and artifact revisions on one timeline before assigning a cause."
+      ]
+    },
+    {
+      "id": "AV-061",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "初次切换不跟手",
+        "冷开逐项首选再快速切换，检查触点、动作画面与当前文字同步。"
+      ],
+      "en": [
+        "First choice lags the visual",
+        "Make each first selection cold, then switch rapidly. Match the active control, motion and current copy."
+      ]
+    },
+    {
+      "id": "AV-062",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "纹理损伤照片和文字",
+        "按三档实际尺寸对照有无纹理的版本，检查照片颗粒、文字边缘和底色关系。"
+      ],
+      "en": [
+        "Texture obscures detail",
+        "Compare textured and plain renders at three real sizes. Inspect grain, letter edges and paper color."
+      ]
+    },
+    {
+      "id": "AV-063",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "冷开横向留白且开关丢失",
+        "重启后测横向滚动范围，用键盘切页与开关动效，核对当前页和草稿保留。"
+      ],
+      "en": [
+        "Cold start leaves horizontal blank space",
+        "Measure horizontal travel after a cold start. Switch pages and motion settings by keyboard. Recheck the active draft."
+      ]
+    },
+    {
+      "id": "AV-064",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "背景重复破坏光照",
+        "改变宽高比，观察墙面和地面是否出现重复亮斑或规律接缝。"
+      ],
+      "en": [
+        "Visible seams in a lit background",
+        "Vary the aspect ratio. Look for repeated highlights or regular seams in continuous lighting."
+      ]
+    },
+    {
+      "id": "AV-065",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "重叠控件挡住末项下载",
+        "逐个点选重叠标签，在最长清单内键盘走到下载并核对实际所得文件。"
+      ],
+      "en": [
+        "Overlapping controls block a download",
+        "Click every overlapping tab. Reach Download by keyboard in the longest list and inspect the resulting file."
+      ]
+    },
+    {
+      "id": "AV-066",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "边缘入口和主体相互挤压",
+        "在短屏打开控件的全部状态，核对边缘联系方式可点、产品焦点无遮挡。"
+      ],
+      "en": [
+        "Controls cover the subject",
+        "Expand every control in a short viewport. Keep the edge contact action usable and the product visible."
+      ]
+    },
+    {
+      "id": "AV-067",
+      "topic": "content",
+      "method": "visual",
+      "zh": [
+        "配角商品抢了主体",
+        "核对道具和当地真实包装，分别看原图与裁切，业务现场应仍是视觉重点。"
+      ],
+      "en": [
+        "Prop becomes the main advertisement",
+        "Check props against local packaging and inspect every crop. Keep the service scene as the focal point."
+      ]
+    },
+    {
+      "id": "AV-068",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "设备没有可读结果",
+        "在成品大小放大工作画面，设备状态、可见结果和文案描述应指向同一阶段。"
+      ],
+      "en": [
+        "Blank equipment display",
+        "Inspect the equipment display in the final crop. Its state and readable output should match the step described."
+      ]
+    },
+    {
+      "id": "AV-069",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "门店照片失去辨识度",
+        "将店招、制服与场地和有来源的照片对照，再在实际展示尺寸检查细节。"
+      ],
+      "en": [
+        "Store identity lost in an image",
+        "Compare signs, clothing and surroundings with sourced photographs. Inspect fine detail at the displayed size."
+      ]
+    },
+    {
+      "id": "AV-070",
+      "topic": "brief",
+      "method": "flow",
+      "zh": [
+        "只保留了参考画面",
+        "逐个触发参考中的分支，检查机位衔接、角色出入场及页尾操作是否完整。"
+      ],
+      "en": [
+        "Sequence reduced to a still",
+        "Trigger each approved branch. Compare framing, entrances, exits and footer actions with the moving reference."
+      ]
+    },
+    {
+      "id": "AV-071",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "制作身份写错",
+        "将实际登录身份和项目约定对照，检查交接说明各处写法一致，不复制账户信息。"
+      ],
+      "en": [
+        "Wrong production identity",
+        "Compare the active workspace with the intended one. Check handoff instructions for conflicting account labels."
+      ]
+    },
+    {
+      "id": "AV-072",
+      "topic": "evidence",
+      "method": "visual",
+      "zh": [
+        "功能通过被当成视觉完成",
+        "从首屏走到页脚，对照选定画面复看裁切、密度和动静状态，标出未获确认部分。"
+      ],
+      "en": [
+        "Functional pass masks visual gaps",
+        "Walk the full page. Compare crops, density and motion with the chosen visual reference. Identify what remains unapproved."
+      ]
+    },
+    {
+      "id": "AV-073",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "授权误读导致素材丢失",
+        "按素材和交付对象分别核准许可，确认可用的已选照片和识别元素仍在。"
+      ],
+      "en": [
+        "Approved assets removed",
+        "Check permission per asset and audience. Verify that cleared photos and identifying details survived the edit."
+      ]
+    },
+    {
+      "id": "AV-074",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "更新后评分段消失",
+        "对照有日期的公开评分依据，实际滚到该段，核对数值、可见性与入场效果。"
+      ],
+      "en": [
+        "Review section disappears",
+        "Scroll to the section. Check figures against a dated public reference and verify visibility and entrance behavior."
+      ]
+    },
+    {
+      "id": "AV-075",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "选项和图像指向不一致",
+        "依次选中所有项目，逐项核对指示灯、名称、标线和图片焦点在窄屏上也一致。"
+      ],
+      "en": [
+        "Selection and callout disagree",
+        "Step through every option. Match label, indicator, callout and photo detail on narrow screens too."
+      ]
+    },
+    {
+      "id": "AV-076",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "合影剪掉人物",
+        "逐张核对缩略图、相邻图、全图、序号和图注，检查所有必要人物都在画面内。"
+      ],
+      "en": [
+        "Group portrait clips faces",
+        "Compare each thumbnail with neighbors, full view, number and caption. Keep all intended faces in frame."
+      ]
+    },
+    {
+      "id": "AV-077",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "鼠标移开就停播",
+        "进入和离开画面各区域，检查进度能继续、链接仍可点，并复测简化动态和加载失败。"
+      ],
+      "en": [
+        "Playback stalls on pointer exit",
+        "Move across the scene and out again. Verify playback and links, then try reduced motion and failed media."
+      ],
+      "signal": "reduced-loop"
+    },
+    {
+      "id": "AV-078",
+      "topic": "navigation",
+      "method": "device",
+      "zh": [
+        "横滑后首次关闭被吞",
+        "真机快速横滑后立即点关闭，重复多次，核对第一下命中和回焦对象。"
+      ],
+      "en": [
+        "First close tap after a swipe is lost",
+        "Swipe rapidly on a device and immediately tap Close. Repeat and verify first-tap delivery and focus return."
+      ],
+      "recipe": 2,
+      "hints": "滑完关不掉 swipe close"
+    },
+    {
+      "id": "AV-079",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "侧边目录缺章节",
+        "把导航逐项对到实际章节，检查末段、焦点、可访问名称和页脚点击边界。"
+      ],
+      "en": [
+        "Section navigation is incomplete",
+        "Match navigation items to sections, including the ending. Check focus, accessible names and footer target edges."
+      ],
+      "signal": "fragment-target"
+    },
+    {
+      "id": "AV-080",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "平板断点图片挡住按钮",
+        "在平板断点两边实点每个按钮，确认选中态、内容和后续链接都对应。"
+      ],
+      "en": [
+        "Tablet image overlaps an action",
+        "Click every button either side of the tablet breakpoint. Match the selection, content and onward link."
+      ]
+    },
+    {
+      "id": "AV-081",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "背景迟到导致标题跳动",
+        "分别在本地和发布版本追踪字体、标题位置及海报到视频的过渡，比较首屏稳定时间。"
+      ],
+      "en": [
+        "Late background moves the heading",
+        "In local and delivered builds, track fonts, heading position and poster handoff. Compare time to a stable opening."
+      ],
+      "hints": "首屏跳动 layout shift"
+    },
+    {
+      "id": "AV-082",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "光照不随地形变化",
+        "固定机位播放光照变化，核对受光面、背光处、反射和阴影方向能互相解释。"
+      ],
+      "en": [
+        "Lighting ignores terrain",
+        "Watch light change from a fixed camera. Match lit surfaces, recesses, reflections and shadow direction."
+      ]
+    },
+    {
+      "id": "AV-083",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "首尾相接但中段抽动",
+        "按实际尺寸连看两轮，特别检查中段纹理的风向、遮罩边缘和突跳。"
+      ],
+      "en": [
+        "Loop stutters mid-cycle",
+        "Watch two complete cycles at delivery size. Inspect motion direction, mask edges and jumps halfway through."
+      ],
+      "hints": "动画卡顿 动画一顿一顿 loop stutter"
+    },
+    {
+      "id": "AV-084",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "切镜后天气和时间变了",
+        "对齐多个机位的时间，比较内外亮度和天空细节，再等到自然循环接缝。"
+      ],
+      "en": [
+        "Weather changes across cameras",
+        "Align time across views. Compare outdoor and indoor lighting and sky details through a full loop."
+      ]
+    },
+    {
+      "id": "AV-085",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "遮罩带动静物",
+        "在原始像素下对照前后帧，窗框、螺钉和栏杆等静物边界应固定。"
+      ],
+      "en": [
+        "Moving mask drags fixed objects",
+        "Compare frames at native resolution. Check that fixed edges such as frames and rails remain stationary."
+      ]
+    },
+    {
+      "id": "AV-086",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "从封面切到视频时跳镜",
+        "连续看封面、首帧和开头动作，核对人物比例、地平线与视觉焦点。"
+      ],
+      "en": [
+        "Poster cuts to a different camera",
+        "Compare poster, first frame and opening motion. Check subject scale, horizon and focal point."
+      ]
+    },
+    {
+      "id": "AV-087",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "运动物体漂移或消失",
+        "逐帧跟踪刚体上的两个固定点与地面接触位置，检查遮挡前后大小和运动连续。"
+      ],
+      "en": [
+        "Moving object drifts or vanishes",
+        "Track two fixed landmarks and ground contact across frames. Check size and continuity through occlusion."
+      ]
+    },
+    {
+      "id": "AV-088",
+      "topic": "assets",
+      "method": "measure",
+      "zh": [
+        "大画布掩盖低清图层",
+        "逐层比较源尺寸和实际铺放像素，在远近景、灯箱及关键帧检查细节。"
+      ],
+      "en": [
+        "Large canvas hides soft layers",
+        "Compare each layer’s source resolution with rendered pixels. Inspect detail at distance, close-up, in the lightbox and during motion."
+      ],
+      "signal": "soft-image"
+    },
+    {
+      "id": "AV-089",
+      "topic": "assets",
+      "method": "device",
+      "zh": [
+        "近看既慢又糊",
+        "真机冷开大图，记录可看清细节的时间和渲染尺寸，核对放大图仍是同一张原图。"
+      ],
+      "en": [
+        "Slow or soft zoom",
+        "Open a large image cold on a device. Time usable detail and verify the enlarged view uses the same original."
+      ]
+    },
+    {
+      "id": "AV-090",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "网络恢复后只能看封面",
+        "让媒体失败再恢复，重试后观察播放时间与连续画面，确认真的在播放。"
+      ],
+      "en": [
+        "Media never resumes after recovery",
+        "Fail media and restore availability. After retry, verify advancing playback time and changing frames beyond the poster."
+      ]
+    },
+    {
+      "id": "AV-091",
+      "topic": "motion",
+      "method": "delivery",
+      "zh": [
+        "线上长循环提前重播",
+        "在正式交付地址正常播放越过接缝，对照媒体请求与播放头，区分正常循环和意外回跳。"
+      ],
+      "en": [
+        "Hosted loop restarts early",
+        "Play past the seam on the delivery URL. Compare requests with the playhead to distinguish a loop from an early seek."
+      ],
+      "hints": "视频跳回开头 playback restarts 视频循环不流畅 循环卡顿"
+    },
+    {
+      "id": "AV-092",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "翻页时旧字透出",
+        "慢放翻页，核对装订点、纸背和遮挡，再确认勾选项、焦点与导出内容一致。"
+      ],
+      "en": [
+        "Page turn reveals old text",
+        "Scrub the page turn. Check the hinge and opaque back, then compare selection, focus and export."
+      ]
+    },
+    {
+      "id": "AV-093",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "封面和播放裁切不同",
+        "对照海报、首帧和操作关键帧，主要动作与必要环境线索都应可见。"
+      ],
+      "en": [
+        "Poster and video crop differ",
+        "Compare poster, first frame and action frame. Keep both the gesture and its context in view."
+      ]
+    },
+    {
+      "id": "AV-094",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "大段内嵌媒体拖慢解析",
+        "断网冷开，测可操作时间、首次播放、循环与查看器，核对嵌入文件完整性和外部请求。"
+      ],
+      "en": [
+        "Inline media delays the document",
+        "Open offline and time interaction, playback, looping and the viewer. Check embedded file integrity and external requests."
+      ]
+    },
+    {
+      "id": "AV-095",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "报告写了未执行的检查",
+        "每项通过结论都应能找到运行记录、目标版本和环境，缺证据的项目标作未测。"
+      ],
+      "en": [
+        "Report claims unrun checks",
+        "Trace each pass to an actual run, build and environment. Mark missing evidence as untested."
+      ],
+      "hints": "证据不足 能算通过吗 未测 evidence passed untested plan sign-off"
+    },
+    {
+      "id": "AV-096",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "设备中断却记为通过",
+        "记录警告或熄屏前最后一个可验证动作。设备恢复后重走剩余路径，模拟视口单列。"
+      ],
+      "en": [
+        "Interrupted device test reported as passed",
+        "Record the last verified action before a warning or screen lock. Retest on the device and label simulations separately."
+      ]
+    },
+    {
+      "id": "AV-097",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "静帧转动态出现双影",
+        "比较静态、过渡和落定帧，检查动区边缘；移开指针后确认效果照常完成。"
+      ],
+      "en": [
+        "Still-to-motion ghosting",
+        "Compare still, transition and settled frames. Inspect mask edges and completion after the pointer leaves."
+      ]
+    },
+    {
+      "id": "AV-098",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "移开指针后选中效果回退",
+        "首次加载逐张触发再移开，检查每张图独立保留约定状态，并记录首次可用时间。"
+      ],
+      "en": [
+        "Revealed state is lost",
+        "Trigger images individually on a cold visit. Check independent persistence after exit and time to first response."
+      ]
+    },
+    {
+      "id": "AV-099",
+      "topic": "motion",
+      "method": "device",
+      "zh": [
+        "高屏漏掉结尾动作",
+        "在高、矮两台设备从开场走到落幕，确认边缘角色的进入、停留和退出都可见。"
+      ],
+      "en": [
+        "Tall screen skips the ending",
+        "Play from start to finish on short and tall screens. Check peripheral entrances, pauses and exits."
+      ]
+    },
+    {
+      "id": "AV-100",
+      "topic": "delivery",
+      "method": "device",
+      "zh": [
+        "录屏设备和要求不同",
+        "核对指定设备、入口、画幅和起止点，实际观看是否覆盖首屏到页脚及主要交互。"
+      ],
+      "en": [
+        "Recording uses the wrong viewport",
+        "Match requested device, URL, dimensions and endpoints. Watch the recording from first view to footer and check key actions."
+      ]
+    },
+    {
+      "id": "AV-101",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "灯箱回焦却跳半页",
+        "从中间一行开图再关闭，同时比对原行、焦点和页面坐标，慢图再试。"
+      ],
+      "en": [
+        "Lightbox returns focus but scrolls",
+        "Open a middle-row photo and close it. Compare the same row, focus and page offsets, then repeat on a slow load."
+      ],
+      "recipe": 2,
+      "hints": "关弹窗跳动 lightbox jumps"
+    },
+    {
+      "id": "AV-102",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "收尾表情改变语义",
+        "正常速度观察手势后的目光、肩部和嘴角，核对最后一帧与批准的情绪一致。"
+      ],
+      "en": [
+        "Final expression reverses the intent",
+        "Watch eyes, shoulders and mouth after the gesture at normal speed. Compare the last expression with the intended mood."
+      ]
+    },
+    {
+      "id": "AV-103",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "小动作幅度难以察觉",
+        "同尺寸比较开场和收尾，核对停手后的落点，并测试减动态与未加载时的替代画面。"
+      ],
+      "en": [
+        "Subtle motion is imperceptible",
+        "Compare both ends at the same size. Check the resting pose, reduced motion and unloaded fallback."
+      ]
+    },
+    {
+      "id": "AV-104",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "动态主体突然断开",
+        "慢放检查轮廓、落脚、遮挡和入场，再以正常速度看环境与旁人的反应。"
+      ],
+      "en": [
+        "Cutout splits in motion",
+        "Scrub the silhouette, contact points, occlusions and entrance. Replay to inspect reactions and weight."
+      ]
+    },
+    {
+      "id": "AV-105",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "网页归档仍依赖远端",
+        "在无原工程的隔离目录逐页打开，检查动画、弹层和资源。把有意保留的外链单独标明。"
+      ],
+      "en": [
+        "Site archive still needs the original host",
+        "Open each archived page away from the project. Exercise animation, dialogs and media. Identify intentional outbound links."
+      ]
+    },
+    {
+      "id": "AV-106",
+      "topic": "content",
+      "method": "delivery",
+      "zh": [
+        "国际化域名邮箱失效",
+        "用获准测试邮箱核对展示名与编码域名的投递和回复。不能用网页可访问代替收信证明。"
+      ],
+      "en": [
+        "Internationalized mail address fails",
+        "With approved test mailboxes, verify delivery and replies for display and encoded domain forms. Record actual arrivals."
+      ]
+    },
+    {
+      "id": "AV-107",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "预检结束后仍占用文件",
+        "等待测试进程正常退出，检查工作副本仍有无打开的句柄，确保下一轮能重新使用测试目录。"
+      ],
+      "en": [
+        "Preview keeps temporary files open",
+        "Let test processes exit and inspect remaining file handles. Confirm the test workspace can be reused."
+      ]
+    },
+    {
+      "id": "AV-108",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "本地可达线上缺入口",
+        "从正式首页按用户顺序走到目标区域，比较入口、资源版本和实际交互。"
+      ],
+      "en": [
+        "Feature exists only in preview",
+        "Follow the visitor path from the production homepage. Compare entry links, asset version and actual behavior with preview."
+      ]
+    },
+    {
+      "id": "AV-109",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "服务类型被模板误判",
+        "逐条区分出租、销售、维修和专业评估，排除模板带入的越界承诺。"
+      ],
+      "en": [
+        "Wrong service category",
+        "Distinguish rental, sales, repair and professional assessment. Remove promises inherited from the wrong template."
+      ]
+    },
+    {
+      "id": "AV-110",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "离线版本声明缺少依据",
+        "核对提交、工作区差异与最终文件，检查编码声明位置，再断网冷读多语文字。"
+      ],
+      "en": [
+        "Offline version label lacks evidence",
+        "Match commit, local changes and final bytes. Check early encoding declaration and cold multilingual rendering offline."
+      ],
+      "signal": "charset-position",
+      "hints": "离线乱码 乱码 encoding"
+    },
+    {
+      "id": "AV-111",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "复制后反馈空白",
+        "用示例文字测试复制和失败回退，分别核对输出、按钮提示及图片失败时的可用性。"
+      ],
+      "en": [
+        "Copy completes without feedback",
+        "Copy synthetic text and exercise the fallback. Check actual output, feedback and independence from image errors."
+      ]
+    },
+    {
+      "id": "AV-112",
+      "topic": "evidence",
+      "method": "flow",
+      "zh": [
+        "键盘事件发给上个按钮",
+        "等待目标可操作并核对焦点，再按首尾键，分别对照鼠标与触摸路径。"
+      ],
+      "en": [
+        "Keyboard shortcut hits the previous control",
+        "Wait for the intended control and inspect focus before Home or End. Compare mouse and touch paths."
+      ]
+    },
+    {
+      "id": "AV-113",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "截图过早把加载当作缺陷",
+        "保留点击到落定的完整记录，分别观察解码、入场中途与最终布局。"
+      ],
+      "en": [
+        "Early capture mistakes loading for a defect",
+        "Keep a trace from click to rest. Evaluate decoding, intermediate motion and the settled layout separately."
+      ]
+    },
+    {
+      "id": "AV-114",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "把招牌推成独立标志",
+        "查证文字、字体和独立图形各自的来源。未获采用的设计始终标为提案。"
+      ],
+      "en": [
+        "Unverified standalone logo",
+        "Verify the lettering and independent symbol separately. Label proposed artwork until it is adopted."
+      ]
+    },
+    {
+      "id": "AV-115",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "接手方读不到素材",
+        "从接收端打开素材、依据和操作说明。仅能在原机解析的路径需要替换。"
+      ],
+      "en": [
+        "Inaccessible source pack",
+        "Open assets, evidence and instructions from the receiving environment. Replace references that only work on the author’s machine."
+      ]
+    },
+    {
+      "id": "AV-116",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "二维码可解码却未实扫",
+        "区分软件解码、相册识别和实体相机。用实际介质实扫，核对目标页面。"
+      ],
+      "en": [
+        "QR decoded but never scanned",
+        "Separate software decoding, photo recognition and physical camera scanning. Test the final medium and destination."
+      ]
+    },
+    {
+      "id": "AV-117",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "细小轮廓间歇消失",
+        "连续查看远近两种运动方向，追踪细杆、窗沿和灯光边缘，检查漏抠与断帧。"
+      ],
+      "en": [
+        "Fine edges flicker",
+        "Track thin edges and highlights across consecutive frames, both near and far and in both directions."
+      ]
+    },
+    {
+      "id": "AV-118",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "一次复测外推到所有环境",
+        "逐站记录版本、入口、路径、浏览器和设备，检查结论是否越出实际覆盖。"
+      ],
+      "en": [
+        "One pass generalized to every build",
+        "Record build, URL, route, engine and device per site. Scope each conclusion to the observed combination."
+      ]
+    },
+    {
+      "id": "AV-119",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "场景展开后入口难懂",
+        "分别在手机和桌面试普通与简化动效，确认联系入口、开关文字和实际状态吻合。"
+      ],
+      "en": [
+        "Unclear action after a reveal",
+        "Try normal and reduced motion on mobile and desktop. Match contact access and toggle labels to actual state."
+      ]
+    },
+    {
+      "id": "AV-120",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "慢响应被当成永久失败",
+        "对照长延迟成功和真实错误两条路径。前者最终应显示，后者应提示并允许重试。"
+      ],
+      "en": [
+        "Slow success discarded as failure",
+        "Contrast a long delayed success with an explicit error. The first should eventually display and the second offer recovery."
+      ],
+      "hints": "慢图永久失败 timeout"
+    },
+    {
+      "id": "AV-121",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "预载完成冒充可见",
+        "分别记录预载结果、实际显示节点的自然尺寸和可见像素，核对图片与标题一致。"
+      ],
+      "en": [
+        "Preload mistaken for visible readiness",
+        "Compare preload completion, natural size and visible pixels of the displayed node. Check the matching caption."
+      ],
+      "signal": "pending-image",
+      "recipe": 5
+    },
+    {
+      "id": "AV-122",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "迟到图片覆盖新选择",
+        "延迟旧图，切换、关窗重开和返回页面，依次放回旧成功或错误，当前项应保持。"
+      ],
+      "en": [
+        "Slow image replaces a newer selection",
+        "Delay the old image, switch, reopen and revisit. Resolve old success or failure late and preserve the current selection."
+      ],
+      "recipe": 4,
+      "hints": "旧图覆盖新图 慢请求乱序 相册 快速换图 上一张图 gallery earlier photo image wins stale delayed slow response image race 图片显示错了 切换后照片突然变回去 late gallery image"
+    },
+    {
+      "id": "AV-123",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "强制居中把内容送远",
+        "冷开和回访各选首尾项目，检查触点和新正文之间没有无关选项隔断。"
+      ],
+      "en": [
+        "Forced centering separates content",
+        "Select the first and last items on cold and warm visits. Keep the result near its trigger without unrelated items between."
+      ]
+    },
+    {
+      "id": "AV-124",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "上项折叠推走新按钮",
+        "交替展开长短面板，连续追踪新按钮。主动滚动或按键应立即停止旧的定位补偿。"
+      ],
+      "en": [
+        "Collapsing a panel moves the next target",
+        "Alternate long and short panels and track the new trigger. User scroll or keyboard input should cancel old position corrections."
+      ]
+    },
+    {
+      "id": "AV-125",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "把配图当成正文锚点",
+        "分别测量正文、选中控件与配图的位置，切换为窄屏堆叠后仍应跟随实际阅读对象。"
+      ],
+      "en": [
+        "Wrong column used for anchoring",
+        "Measure the text, selected control and photo separately. In a stacked layout preserve the intended reading target."
+      ]
+    },
+    {
+      "id": "AV-126",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "点热点后主图离开视野",
+        "依次点图片四周的热点，检查当前标记、图片主体和说明仍能同时理解。"
+      ],
+      "en": [
+        "Hotspot scrolls its own image away",
+        "Try hotspots near all edges. Check that the active mark, image and explanation remain understandable together."
+      ]
+    },
+    {
+      "id": "AV-127",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "窄屏顶栏和联系卡相互遮挡",
+        "在最窄支持宽度量相交区域，点按钮边缘再开关菜单，核对说明和入口完整。"
+      ],
+      "en": [
+        "Narrow header clips a contact action",
+        "Measure overlaps at the minimum width. Click edge targets, toggle the menu and verify contact and descriptive copy."
+      ]
+    },
+    {
+      "id": "AV-128",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "全关后仍显示上次配图",
+        "收起所有选项，再选新项并延迟旧图，核对空态与当前配图不受迟到响应影响。"
+      ],
+      "en": [
+        "Old image remains after clearing",
+        "Clear all choices, pick a new one and delay the old image. Check both empty and selected states for stale content."
+      ]
+    },
+    {
+      "id": "AV-129",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "快捷项带入旧自动填充值",
+        "连续选择两个快捷项，区分自动填充和手动编辑的字段，核对预览与下载件。"
+      ],
+      "en": [
+        "Shortcut inherits an old suggestion",
+        "Choose two shortcuts in sequence. Separate generated fields from user edits and compare preview with export."
+      ]
+    },
+    {
+      "id": "AV-130",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "底部浮层抢走回顶点击",
+        "在矮屏和大屏点回顶控件的中心与边缘，检查真实命中和最后所在章节。"
+      ],
+      "en": [
+        "Sticky footer steals Back to top",
+        "Click the center and edge of Back to top on short and large screens. Verify the hit target and final section."
+      ]
+    },
+    {
+      "id": "AV-131",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "主图加载挤动文字列",
+        "加载前后量文字列位置，分别验证主图与缩略图解码、图注和热点归属。"
+      ],
+      "en": [
+        "Main image shifts the text column",
+        "Measure the text column before and after load. Check full image, thumbnail, caption and hotspot independently."
+      ]
+    },
+    {
+      "id": "AV-132",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "重试看得见却点不到",
+        "核按钮中心和边缘的命中，实际重试后检查结果与焦点是否回到可继续办理的入口。"
+      ],
+      "en": [
+        "Visible retry does not receive clicks",
+        "Check hit testing at center and edge. Retry and verify the result and focus on the next usable control."
+      ],
+      "recipe": 5
+    },
+    {
+      "id": "AV-133",
+      "topic": "mobile",
+      "method": "measure",
+      "zh": [
+        "展开表单产生双向位移",
+        "旋转设备后展开长表，比较根页面宽度、阅读锚点和图片裁切，确保菜单仍能点。"
+      ],
+      "en": [
+        "Expansion shifts both axes",
+        "Rotate and expand a long form. Compare document width, anchor position and crop, then try the menu."
+      ]
+    },
+    {
+      "id": "AV-134",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "弹窗重开后页面锁死",
+        "打开、关闭、立即重开再关闭。确认背景锁仅在弹窗打开时存在，最后恢复焦点和滚动。"
+      ],
+      "en": [
+        "Rapid modal reopen traps scrolling",
+        "Open, close, reopen immediately and close again. Check scroll lock ownership, focus and actual scrolling."
+      ],
+      "recipe": 2,
+      "hints": "页面不能滚动 页面滚不动 弹窗锁死 重开弹窗 scroll locked 关闭后滚不动 弹窗关闭页面无法滚动 page stuck after closing modal"
+    },
+    {
+      "id": "AV-135",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "上次复制反馈串到新窗口",
+        "模拟复制成功和失败各延迟一次，关闭后立刻重开，确认反馈只属于发起的那一次。"
+      ],
+      "en": [
+        "Late copy feedback enters a new dialog",
+        "Delay both success and failure. Close and reopen the dialog and verify feedback is scoped to its originating session."
+      ],
+      "recipe": 4
+    },
+    {
+      "id": "AV-136",
+      "topic": "evidence",
+      "method": "device",
+      "zh": [
+        "冷开被环境阻断却算页面失败",
+        "换用获准的独立环境，区分策略、证书、设备连接和交付内容问题，保留未测项。"
+      ],
+      "en": [
+        "Environment blocks a cold-load check",
+        "Use a permitted fresh context. Separate policy, certificate and device obstacles from content failures. Preserve untested states."
+      ]
+    },
+    {
+      "id": "AV-137",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "检查绑到了另一个页签",
+        "每次截图前核对实际宽高、页面地址和唯一标题，确认读数与截图来自同一页签。"
+      ],
+      "en": [
+        "Wrong tab used for evidence",
+        "Before capture match live width, height, URL and unique heading. Verify that evidence comes from the same tab."
+      ]
+    },
+    {
+      "id": "AV-138",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "旧控制台错误污染新结果",
+        "核对文件摘要后开全新页面，分入口记录脚本异常和内部跳转，排除历史消息。"
+      ],
+      "en": [
+        "Old console messages contaminate results",
+        "Open the verified file in a new page. Record errors and internal transitions per entry without carrying prior messages forward."
+      ]
+    },
+    {
+      "id": "AV-139",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "截图与屏幕不同步",
+        "同一时刻对照元素位置、实际屏幕和连续截图，定位白图或滞后来自何处。"
+      ],
+      "en": [
+        "Capture disagrees with the display",
+        "Compare DOM positions, the display and adjacent captures at the same moment. Locate blank or stale screenshot output."
+      ]
+    },
+    {
+      "id": "AV-140",
+      "topic": "assets",
+      "method": "brief",
+      "zh": [
+        "已找到却没有可用文件",
+        "拿素材清单逐项核对本地文件、重复项、来源权限、对应图位及未用原因。"
+      ],
+      "en": [
+        "Discovery mistaken for acquisition",
+        "Match the inventory to actual files, duplicates, source permissions, intended slots and reasons for exclusion."
+      ]
+    },
+    {
+      "id": "AV-141",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "漏审内容被放行",
+        "用未审、版本改变和已知错误的合成样本分别测试，核相应门槛都能阻止误报通过。"
+      ],
+      "en": [
+        "Missing review passes the gate",
+        "Try unreviewed, changed and known-bad samples. Verify the corresponding review gate cannot report a pass."
+      ]
+    },
+    {
+      "id": "AV-142",
+      "topic": "evidence",
+      "method": "visual",
+      "zh": [
+        "技术演示不能证明真实流程",
+        "隐藏文案后让熟悉业务的人辨认动作所指的工作，再与可信工序逐项核对。"
+      ],
+      "en": [
+        "Motion does not establish the process",
+        "Hide captions and ask a knowledgeable reviewer to identify the depicted work. Compare with verified steps."
+      ]
+    },
+    {
+      "id": "AV-143",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "只有环境说明没有任务",
+        "让接手方从首条任务说明指出目标、可改范围与交付物，补齐无法判断的部分。"
+      ],
+      "en": [
+        "Missing work request",
+        "Read the first handoff in isolation. Identify the deliverable, target and allowed edits without guessing."
+      ]
+    },
+    {
+      "id": "AV-144",
+      "topic": "evidence",
+      "method": "device",
+      "zh": [
+        "没有真正离线打开",
+        "断网后从实际交付件新开进程，试深层入口、媒体和复制下载，记录被环境限制的步骤。"
+      ],
+      "en": [
+        "Offline opening never exercised",
+        "Disconnect and open the delivered file in a fresh process. Try deep navigation, media, copy and download. Mark blocked steps."
+      ],
+      "hints": "offline handoff download local file 双击 离线交付"
+    },
+    {
+      "id": "AV-145",
+      "topic": "forms",
+      "method": "brief",
+      "zh": [
+        "矛盾输入仍被当作普通请求",
+        "用虚构的冲突、空项和连续修订测试已批准的分流规则，需人工复核的项目不能被静默放行。"
+      ],
+      "en": [
+        "Conflicting fields treated as routine",
+        "Use synthetic contradictions, blanks and repeated edits against approved routing rules. Preserve required human review."
+      ]
+    },
+    {
+      "id": "AV-146",
+      "topic": "content",
+      "method": "flow",
+      "zh": [
+        "费用和决定权不清",
+        "按不同服务从询问走到交付，核对每个费用节点、确认人和保障说明。"
+      ],
+      "en": [
+        "Unclear cost and approval flow",
+        "Trace each service from inquiry to collection. Check when costs arise, who approves changes and what is covered."
+      ]
+    },
+    {
+      "id": "AV-147",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "三维空间越调越偏",
+        "先固定成品画幅和相机，逐层比对尺度、透视与遮挡，再看网页中的光照和材质。"
+      ],
+      "en": [
+        "3D perspective drift",
+        "Lock camera and output dimensions. Check scale, perspective and occlusion before comparing browser lighting."
+      ]
+    },
+    {
+      "id": "AV-148",
+      "topic": "evidence",
+      "method": "flow",
+      "zh": [
+        "视觉暗示功能却未接通",
+        "从普通入口逐一操作暗示可动的部位，核实状态变化是否传到后续清单。"
+      ],
+      "en": [
+        "Visual cue promises an absent function",
+        "Use the normal entry and try each apparently interactive part. Check that its state propagates to the next summary."
+      ]
+    },
+    {
+      "id": "AV-149",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "快速反向后出现残影",
+        "切换、反向、滚动后停手，检查前一个动作是否退出且没有旧帧重叠。"
+      ],
+      "en": [
+        "Fast reversal leaves a ghost",
+        "Switch, reverse and stop scrolling. Verify the prior motion releases its layers and leaves no duplicated frame."
+      ]
+    },
+    {
+      "id": "AV-150",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "长表单把关闭键挤走",
+        "在矮屏填入最长样例，核对保存反馈露出，关闭和返回可达且焦点恢复。"
+      ],
+      "en": [
+        "Long modal hides its exit",
+        "Fill the longest sample in a short window. Verify visible feedback, reachable exits and restored focus."
+      ]
+    },
+    {
+      "id": "AV-151",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "矮屏截断内容或叠加光标",
+        "用短中高三种桌面视口滚到底，移动指针经过控件和角落，确认末尾可达且光标不重叠。"
+      ],
+      "en": [
+        "Short desktop loses content",
+        "Reach the end in short, medium and tall windows. Move across controls and corners to catch double cursors."
+      ]
+    },
+    {
+      "id": "AV-152",
+      "topic": "loading",
+      "method": "delivery",
+      "zh": [
+        "构建依赖只在旧环境可用",
+        "在隔离工作目录按项目入口重建，记录实际使用的原生或替代组件并比较输出。"
+      ],
+      "en": [
+        "Build depends on a stale environment",
+        "Rebuild in an isolated checkout using the documented command. Identify the loaded native or fallback dependency and compare output."
+      ]
+    },
+    {
+      "id": "AV-153",
+      "topic": "assets",
+      "method": "measure",
+      "zh": [
+        "放大导出冒充原生分辨率",
+        "核源文件真实像素与输出尺寸，检查关键细节，区分原生、放大和压缩版本。"
+      ],
+      "en": [
+        "Upscale mistaken for native detail",
+        "Compare native dimensions and output size. Inspect fine detail and identify upscaled or compressed copies."
+      ]
+    },
+    {
+      "id": "AV-154",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "服务菜单只有大类",
+        "用经核准的服务清单对照详情页和报价表，客户应能选到具体需求。"
+      ],
+      "en": [
+        "Service categories lack detail",
+        "Compare detail pages and quote options with the verified service list. Check that a concrete request can be expressed."
+      ]
+    },
+    {
+      "id": "AV-155",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "旧模板冒充经营事实",
+        "逐条追查年限、地点与服务陈述，删除无法从独立资料确认的模板残留。"
+      ],
+      "en": [
+        "Template copy becomes a claim",
+        "Trace dates, locations and services back to independent evidence. Remove inherited sample claims."
+      ]
+    },
+    {
+      "id": "AV-156",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "大动作压住控制区",
+        "冷开后快速滚动、缩放并连续点按，持续观察导航、标题和反馈是否互相覆盖。"
+      ],
+      "en": [
+        "Animated scene obscures controls",
+        "Scroll, zoom and click rapidly after a cold start. Inspect navigation, headings and feedback throughout."
+      ]
+    },
+    {
+      "id": "AV-157",
+      "topic": "navigation",
+      "method": "device",
+      "zh": [
+        "原生拖图抢走交互",
+        "从图片像素上开始长拖再松开，核对局部效果，并试触屏或键盘替代操作。"
+      ],
+      "en": [
+        "Native image dragging wins",
+        "Start a long drag on the image itself and release. Check the intended response and a touch or keyboard alternative."
+      ]
+    },
+    {
+      "id": "AV-158",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "继续编辑却还显示复制成功",
+        "复制后立即改字或切页，模拟旧请求晚完成，确认提示和输出对应当前版本。"
+      ],
+      "en": [
+        "Edit leaves a stale success message",
+        "Edit or switch immediately after copying. Resolve the old request late and compare feedback with the current revision."
+      ],
+      "recipe": 4,
+      "hints": "复制错了 下载旧内容 导出不一致 stale download 下载错文件 下载的还是上一条"
+    },
+    {
+      "id": "AV-159",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "静止指针被滚动误触发",
+        "固定指针上下滚过图片，再主动移入，比较两者触发条件是否符合设计。"
+      ],
+      "en": [
+        "Scroll activates an idle pointer",
+        "Scroll both ways beneath a stationary pointer, then move it deliberately. Compare which action changes the image."
+      ]
+    },
+    {
+      "id": "AV-160",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "结尾切到联系区时跳位",
+        "滚入末段后停手再反向，记录阅读锚点和整页滚动，确认进入联系区没有额外位移。"
+      ],
+      "en": [
+        "Jump before contact details",
+        "Enter the ending, pause and reverse. Trace the reading anchor and page scroll through the contact transition."
+      ]
+    },
+    {
+      "id": "AV-161",
+      "topic": "content",
+      "method": "flow",
+      "zh": [
+        "地图与门店资料过期",
+        "从首页实际点进地图，核对当前门店、地址、坐标与图像标注。"
+      ],
+      "en": [
+        "Stale directions",
+        "Open directions from the homepage. Check the active location, address, map pin and image labels together."
+      ]
+    },
+    {
+      "id": "AV-162",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "服务入口对应的选项缺失",
+        "逐个从服务介绍进入表单，核对相应选项存在、可选且能带到复核页。"
+      ],
+      "en": [
+        "Linked service missing in the form",
+        "Start from every service page. Check that its option exists, can be selected and reaches review."
+      ]
+    },
+    {
+      "id": "AV-163",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "角色像贴在背景上",
+        "按实际速度查看入场、转向、遮挡和离场，在手机上复查边缘与接触阴影。"
+      ],
+      "en": [
+        "Character floats above the scene",
+        "Review entrance, turn, occlusion and exit at speed. Inspect edge integration and contact shadows on mobile."
+      ]
+    },
+    {
+      "id": "AV-164",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "必须离开页面才可重试",
+        "在慢载和失败两种情况下从原条目直接恢复，再检查阅读位置和前后切换。"
+      ],
+      "en": [
+        "Recovery requires leaving the page",
+        "Recover in place from both slow and failed loads. Check reading position, previous and next controls."
+      ]
+    },
+    {
+      "id": "AV-165",
+      "topic": "layout",
+      "method": "device",
+      "zh": [
+        "新增板块贴住屏边",
+        "在各语言窄屏上打开新增区，检查边距、标题换行和操作区域。"
+      ],
+      "en": [
+        "New section touches screen edges",
+        "Open the new section on narrow screens in every language. Check gutters, wrapped headings and tap areas."
+      ]
+    },
+    {
+      "id": "AV-166",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "折叠区媒体抢首屏带宽",
+        "固定网络和首屏时间窗，比较进入前的媒体流量与真正点开后的请求。"
+      ],
+      "en": [
+        "Deferred video competes with the hero",
+        "Under one network profile, compare media transfer during the opening with requests triggered by an actual visit."
+      ]
+    },
+    {
+      "id": "AV-167",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "从源码重建丢失线上修复",
+        "用维护源构建对照副本，对比交付件的关键内容、事件和对应设备复测。"
+      ],
+      "en": [
+        "Build loses a live-only fix",
+        "Rebuild from maintained source. Compare delivered behavior, critical content and the original device regression."
+      ]
+    },
+    {
+      "id": "AV-168",
+      "topic": "evidence",
+      "method": "device",
+      "zh": [
+        "能解码不代表实际能听见",
+        "分开记录音频环境创建、解码、播放进度和实际扬声器输出，在目标设备听一遍。"
+      ],
+      "en": [
+        "Decoding mistaken for playback",
+        "Check audio setup, decoding, playhead and speaker output independently. Listen on the target device."
+      ]
+    },
+    {
+      "id": "AV-169",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "固定底栏盖住焦点",
+        "用 Tab、方向键和首尾键穿过整块面板，核对焦点轮廓不落到底栏后面。"
+      ],
+      "en": [
+        "Sticky bar covers focus",
+        "Traverse the panel with Tab, arrows, Home and End. Keep focus rings clear of the fixed bottom bar."
+      ],
+      "signal": "focus-covered",
+      "hints": "键盘焦点被挡 focus covered"
+    },
+    {
+      "id": "AV-170",
+      "topic": "mobile",
+      "method": "measure",
+      "zh": [
+        "极窄屏横向溢出",
+        "在主要内核的窄屏和桌面开启动效，比较文档宽度与可视宽度，检查实际横移。"
+      ],
+      "en": [
+        "Horizontal overflow on narrow screens",
+        "Compare document and viewport widths during animation on desktop and narrow layouts in each engine. Try horizontal scrolling."
+      ],
+      "signal": "page-overflow",
+      "hints": "手机横向溢出 横向滚动 页面左右晃 horizontal scroll 整页左右晃 手机网站可以左右滑动"
+    },
+    {
+      "id": "AV-171",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "切换时误报坏图",
+        "对已成功响应的图延迟解码，再快速切项，核对错误只属于最终失败的当前节点。"
+      ],
+      "en": [
+        "Fast switching reports a false image error",
+        "Delay decoding after a successful response and switch rapidly. Only a failed active image should show an error."
+      ]
+    },
+    {
+      "id": "AV-172",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "媒体重试沿用上次状态",
+        "制造延迟和失败，来回切回原项，确认无需离开即可重试且新结果不会被覆盖。"
+      ],
+      "en": [
+        "Retry inherits stale media state",
+        "Inject delay and failure, switch away and return. Retry in place without an old response replacing the result."
+      ]
+    },
+    {
+      "id": "AV-173",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "加载失败后重试被挡",
+        "模拟慢图或失败，快速横滑后从露出的按钮边缘点一次，核对当前目标开始重试。"
+      ],
+      "en": [
+        "Retry is obstructed after a failed load",
+        "Delay or fail the image, swipe rapidly and tap the exposed edge of Retry. Verify the correct item starts loading."
+      ]
+    },
+    {
+      "id": "AV-174",
+      "topic": "navigation",
+      "method": "device",
+      "zh": [
+        "切回案例需要点两次",
+        "先打开辅助面板，再从中间条目横滑到另一项并轻点一次，确认正确面板立即出现。"
+      ],
+      "en": [
+        "Returning to a case takes two taps",
+        "Open an auxiliary panel, swipe from a middle item and tap once. Check that the intended panel opens immediately."
+      ]
+    },
+    {
+      "id": "AV-175",
+      "topic": "forms",
+      "method": "device",
+      "zh": [
+        "休息日仍能出凭条",
+        "在不同浏览器和本地时区测试有效日、休息日和空值，核对凭条只接受符合规则的日期。"
+      ],
+      "en": [
+        "Closed dates produce confirmations",
+        "Across browsers and time zones, try open dates, closed dates and blanks. Issue sample receipts only for valid dates."
+      ]
+    },
+    {
+      "id": "AV-176",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "改联系方式后仍输出旧值",
+        "从复核页关闭重开，切换联系偏好后检查字段、初始步骤和导出文本。"
+      ],
+      "en": [
+        "Contact preference leaks old values",
+        "Close from review, reopen and change contact preference. Inspect the starting step, fields and exported text."
+      ]
+    },
+    {
+      "id": "AV-177",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "展开标题钻进固定顶栏",
+        "展开并切换问答，检查完整标题，按退出键后验证收起与回焦。"
+      ],
+      "en": [
+        "Disclosure heading slides under header",
+        "Open and switch disclosures. Check the whole heading, then dismiss with Escape and verify focus."
+      ]
+    },
+    {
+      "id": "AV-178",
+      "topic": "forms",
+      "method": "device",
+      "zh": [
+        "两类请求串用草稿",
+        "在窄屏分别从两条业务入口填写虚构信息，核对草稿互不污染，图片和返回位置正常。"
+      ],
+      "en": [
+        "Two request types share a draft",
+        "Fill two workflows independently on a narrow screen. Compare draft isolation, crop and return position."
+      ]
+    },
+    {
+      "id": "AV-179",
+      "topic": "mobile",
+      "method": "visual",
+      "zh": [
+        "窄屏标签遮景且段落断开",
+        "在目标宽度滚过相邻段落，核对背景主体可见、标签能点、留白不打断阅读。"
+      ],
+      "en": [
+        "Labels obscure the mobile scene",
+        "Scroll through neighboring sections at the target width. Check the focal image, label taps and gaps in the reading flow."
+      ]
+    },
+    {
+      "id": "AV-180",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "首屏视频挂起连带隐藏标题",
+        "分别测阻断、挂起、重试后旧请求完成和用户暂停，确认核心文字始终有可读路径。"
+      ],
+      "en": [
+        "Hanging video hides the title",
+        "Test a failed request, pending request, late old success and user pause. Keep core copy reachable in each state."
+      ],
+      "hints": "首屏白屏 视频加载不出来 blank video"
+    },
+    {
+      "id": "AV-181",
+      "topic": "content",
+      "method": "device",
+      "zh": [
+        "导出文字未随语言变化",
+        "用不同语言及书写方向生成同一份示例单据，比较页面和下载件里的日期、单位与标签。"
+      ],
+      "en": [
+        "Export ignores locale",
+        "Generate the same sample in different languages and writing directions. Compare dates, units and labels in the page and export."
+      ]
+    },
+    {
+      "id": "AV-182",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "用旧地址复测新候选",
+        "进入反馈中的原地址，读取页面特征和版本，再同待测候选逐一对照。"
+      ],
+      "en": [
+        "Old URL used to test a candidate",
+        "Open the reported URL. Match visible identifiers and version with the actual candidate under review."
+      ]
+    },
+    {
+      "id": "AV-183",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "触发一处让邻近文字闪动",
+        "录下操作前、中、后，检查只改变目标区域，旁边文字没有重排或明暗闪烁。"
+      ],
+      "en": [
+        "Neighboring text flashes",
+        "Capture before, during and after the action. Verify adjacent text neither reflows nor flashes."
+      ]
+    },
+    {
+      "id": "AV-184",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "局部大改后漏查小入口",
+        "改完主场景后，回首页核对联系信息、选中颜色和各个次要入口，再走一次主要流程。"
+      ],
+      "en": [
+        "Secondary actions regress",
+        "After a scene change, revisit contact details, selection colors and secondary links before repeating the primary task."
+      ]
+    },
+    {
+      "id": "AV-185",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "引导内容提前露出",
+        "在慢速冷开录像里标出场景成形和引导首次可见的帧，核对先后顺序。"
+      ],
+      "en": [
+        "Hint appears before the reveal",
+        "On a slow cold load, mark when the scene forms and when its hint first appears. Check their order."
+      ]
+    },
+    {
+      "id": "AV-186",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "浏览器启动等于验收完成",
+        "分别留工具启动、目标页面可达和真人等价交互的结果，缺任一步不算全程通过。"
+      ],
+      "en": [
+        "Browser launch mistaken for a test",
+        "Record launch, target access and realistic interaction separately. Require all three for an end-to-end pass."
+      ]
+    },
+    {
+      "id": "AV-187",
+      "topic": "delivery",
+      "method": "device",
+      "zh": [
+        "交付文件没在预期入口打开",
+        "从实际文件管理器打开成品，记录接管应用和网页能力，不用更改系统默认应用来代替测试。"
+      ],
+      "en": [
+        "Delivery opens in the wrong viewer",
+        "Open the delivered file from its real file manager. Note the chosen viewer and supported interactions without changing system defaults."
+      ]
+    },
+    {
+      "id": "AV-188",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "场景清理抹去工作痕迹",
+        "在最终画幅检查刻度、读数、操作方向和自然磨损，避免修掉必要信息。"
+      ],
+      "en": [
+        "Retouching removes evidence",
+        "Inspect scale marks, readings, orientation and natural wear in the final crop. Preserve details that explain the task."
+      ]
+    },
+    {
+      "id": "AV-189",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "时间线过渡出现断层",
+        "从头前后滚过相邻画面，观察分界线连续性、色彩变化及回滚时能否复原。"
+      ],
+      "en": [
+        "Timeline transition snaps",
+        "Scroll forward and back through neighboring scenes. Track the divider, color progression and reverse state."
+      ]
+    },
+    {
+      "id": "AV-190",
+      "topic": "forms",
+      "method": "delivery",
+      "zh": [
+        "离线表单被误当成在线服务",
+        "在断网、模拟成功和故障三种条件下核对提示与实际处理路径，确认本地操作不冒充已提交。"
+      ],
+      "en": [
+        "Local form mistaken for a live service",
+        "Test offline, simulated success and failure. Compare messages with the processing path and distinguish local drafts from submissions."
+      ]
+    },
+    {
+      "id": "AV-191",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "背景与场景方向冲突",
+        "按实际遮罩裁切后核对地形、光照时间和观看方向，确认画面仍符合场景。"
+      ],
+      "en": [
+        "Background conflicts with the setting",
+        "Apply the real mask, then compare landscape, lighting and viewing direction with the intended location."
+      ]
+    },
+    {
+      "id": "AV-192",
+      "topic": "delivery",
+      "method": "brief",
+      "zh": [
+        "接手时找错源工程",
+        "将已批准版本、成品摘要和可编辑目录配对，从可重建的实物确认项目。"
+      ],
+      "en": [
+        "Wrong source project recovered",
+        "Match the approved version, delivered digest and editable directory. Confirm the project by reproducing the artifact."
+      ]
+    },
+    {
+      "id": "AV-193",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "缩略图失败连带禁用原图",
+        "延迟或阻断缩略图，仍尝试打开原图、翻页和返回，核对原来的阅读位置。"
+      ],
+      "en": [
+        "Thumbnail failure disables the original",
+        "Delay or fail the thumbnail. Open the full image, page through the viewer and return to the original position."
+      ]
+    },
+    {
+      "id": "AV-194",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "立体转场压住阅读区",
+        "用键盘和触摸越过转场，再走首页和历史返回，确保文案在每个落定状态可读。"
+      ],
+      "en": [
+        "3D transition covers copy",
+        "Cross the scene by keyboard and touch. Return via Home and history and read the text in every settled state."
+      ]
+    },
+    {
+      "id": "AV-195",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "离线替换脚本后按钮全失效",
+        "在干净浏览器打开单文件，依次用鼠标和键盘试按钮，核对脚本异常及结果变化。"
+      ],
+      "en": [
+        "Bundling breaks every button",
+        "Open the isolated file in a fresh browser. Try each button with mouse and keyboard and inspect errors and resulting states."
+      ],
+      "hints": "按钮全失效 离线按钮没反应 broken offline controls"
+    },
+    {
+      "id": "AV-196",
+      "topic": "assets",
+      "method": "brief",
+      "zh": [
+        "型号或标志漂移",
+        "将细部、侧面轮廓和标记与可核验的产品资料对照，排除混用型号。"
+      ],
+      "en": [
+        "Product identity changes",
+        "Compare close details, profile and markings with verified product references. Check for accidental variant mixing."
+      ]
+    },
+    {
+      "id": "AV-197",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "切换入口仍沿用上次请求",
+        "从两个不同热点接连打开相同弹窗，检查类别、初值、焦点和复核内容随入口变化。"
+      ],
+      "en": [
+        "Different trigger reuses a prior request",
+        "Open the same dialog from two hotspots in succession. Check category, defaults, focus and review summary for each."
+      ]
+    },
+    {
+      "id": "AV-198",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "反复切场保留旧位图",
+        "循环进入退出场景并在测试环境恢复图形上下文，对照位图创建与释放计数。"
+      ],
+      "en": [
+        "Scene changes retain old bitmaps",
+        "Cycle scene entry and exit, then restore a test graphics context. Compare bitmap creation and release counts."
+      ]
+    },
+    {
+      "id": "AV-199",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "分镜被误接入正式站",
+        "核对本轮要的是单独分镜还是上线页面。未经选定的试验不得进入发布包。"
+      ],
+      "en": [
+        "Storyboard leaked into production",
+        "Check whether the deliverable is a storyboard or a live page. Keep unselected experiments out of the release."
+      ]
+    },
+    {
+      "id": "AV-200",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "返回首页后第一次点击无效",
+        "首屏先点一次，跨过多个章节后返回，只点一次并确认立即响应。"
+      ],
+      "en": [
+        "First click after return is ignored",
+        "Interact once, leave for several sections and return. Verify the very first click produces the intended response."
+      ]
+    },
+    {
+      "id": "AV-201",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "入口首帧藏在顶栏下",
+        "从首页、章节和返回路径进入同一项，确认首个可交互画面无遮挡且焦点正确。"
+      ],
+      "en": [
+        "Entry target starts behind sticky chrome",
+        "Approach one item from Home, a section link and history. Check focus and hit area on the first interactive frame."
+      ]
+    },
+    {
+      "id": "AV-202",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "误判素材生成状态",
+        "按产物清单实开最新文件，区分已生成、接收方无权读取和仍未生成。"
+      ],
+      "en": [
+        "Artifact status guessed",
+        "Open the latest artifact through the recipient's route. Distinguish absent output from access failure."
+      ]
+    },
+    {
+      "id": "AV-203",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "换机位后场景穿帮",
+        "比较固定镜头与允许的移动范围，检查遮挡背后、比例和离开起始机位后的可信度。"
+      ],
+      "en": [
+        "Alternate view exposes missing geometry",
+        "Compare the fixed frame with the allowed camera range. Inspect revealed surfaces and scale away from the starting view."
+      ]
+    },
+    {
+      "id": "AV-204",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "自然物像机械摆动",
+        "连续播放观察相邻物体和影子节律，检查是否无意同相，末帧是否跳变。"
+      ],
+      "en": [
+        "Organic motion repeats mechanically",
+        "Compare rhythm across neighboring objects and shadows. Look for accidental lockstep movement and a snapping final frame."
+      ]
+    },
+    {
+      "id": "AV-205",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "手势中途发生重排",
+        "记录触摸开始、结束时的方向、缩放、视口和选中项，按相同布局重试。"
+      ],
+      "en": [
+        "Viewport changes during a gesture",
+        "Record orientation, scale, viewport and selection before and after touch. Repeat without a breakpoint change."
+      ]
+    },
+    {
+      "id": "AV-206",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "重复打包叠加事件",
+        "连续构建两遍同一输入，比较输出摘要，单击一次应只触发一次音效或动作。"
+      ],
+      "en": [
+        "Rebuild doubles an event",
+        "Build the same input twice and compare digests. One click should still produce one sound or action."
+      ]
+    },
+    {
+      "id": "AV-207",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "初始可访问名称仍旧",
+        "分别在脚本接管前后读取名称与可见标签，核对实际发布版本两次都正确。"
+      ],
+      "en": [
+        "Initial accessible name is stale",
+        "Compare visible labels and accessible names before and after hydration in the delivered build."
+      ],
+      "signal": "label-conflict",
+      "hints": "读屏名称 accessible labels"
+    },
+    {
+      "id": "AV-208",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "参考被简化成关键词",
+        "对准选中的具体镜头和明暗关系复看初稿，不能只凭题材相近判为符合。"
+      ],
+      "en": [
+        "Reference lost in translation",
+        "Compare the chosen shot and its light balance with the draft. Check framing and mood as well as subject."
+      ]
+    },
+    {
+      "id": "AV-209",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "临时素材链接先于复看失效",
+        "在交付副本中逐张重新打开所选图片，确认不依赖原来的限时会话。"
+      ],
+      "en": [
+        "Short-lived asset link expires",
+        "Reopen every selected image from the delivery and check independence from a temporary session."
+      ]
+    },
+    {
+      "id": "AV-210",
+      "topic": "assets",
+      "method": "brief",
+      "zh": [
+        "候选素材不能落位",
+        "逐张在目标图位试放，核实对象、清晰度、构图和可发布范围。"
+      ],
+      "en": [
+        "Asset fails its intended slot",
+        "Place each candidate in its intended slot. Confirm subject, clarity, composition and publishing rights."
+      ]
+    },
+    {
+      "id": "AV-211",
+      "topic": "content",
+      "method": "visual",
+      "zh": [
+        "一张图遮住其他业务",
+        "请首次访问者仅凭首图和标题概括可选服务，核对遗漏的重要业务。"
+      ],
+      "en": [
+        "Hero narrows the business",
+        "Ask what services the opening image and heading imply. Verify that a major offering has not disappeared."
+      ]
+    },
+    {
+      "id": "AV-212",
+      "topic": "motion",
+      "method": "device",
+      "zh": [
+        "冷开只看到入场残影",
+        "清空测试环境状态，录下准备、入场中段、结束与首个可读画面，手机再走一遍。"
+      ],
+      "en": [
+        "Cold load skips the opening",
+        "Use a fresh context. Capture preparation, mid-reveal, ending and first readable frame. Repeat on mobile."
+      ]
+    },
+    {
+      "id": "AV-213",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "相邻宣传图像两套作品",
+        "按实际顺序连续翻阅，比较相邻图的色温、质感、视角和叙事关系。"
+      ],
+      "en": [
+        "Image sequence loses continuity",
+        "Read the sequence in order. Compare color temperature, texture, viewpoint and continuity between adjacent images."
+      ]
+    },
+    {
+      "id": "AV-214",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "计划替代了实物",
+        "沿最新要求实开可用入口，确认本次委托的成果实际存在且可操作。"
+      ],
+      "en": [
+        "Plan delivered instead of a build",
+        "Open the requested result from its handoff link. Verify that the commissioned change is usable."
+      ]
+    },
+    {
+      "id": "AV-215",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "设备范围提前扩大",
+        "比对本轮指定设备和稿件用途，确认额外版本没有挤掉正在验收的体验。"
+      ],
+      "en": [
+        "Unrequested delivery variants",
+        "Match the review device and milestone. Check that extra variants have not displaced the requested work."
+      ]
+    },
+    {
+      "id": "AV-216",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "实物像微缩玩具",
+        "对照同类实物的外形、比例、结构连接和表面反射，检查尺度参照。"
+      ],
+      "en": [
+        "Real object looks miniature",
+        "Compare silhouette, proportions, connections and surface response with a real reference. Look for scale cues."
+      ]
+    },
+    {
+      "id": "AV-217",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "创意来源对应错位",
+        "按提供顺序核对参考内容与选择记录，确认每处借鉴来自对应版本。"
+      ],
+      "en": [
+        "Mixed reference order",
+        "Match references in the supplied order. Verify each adopted detail against the intended version."
+      ]
+    },
+    {
+      "id": "AV-218",
+      "topic": "delivery",
+      "method": "brief",
+      "zh": [
+        "侧栏消失被当成工程丢失",
+        "对照项目标识、归档状态、交付版本和工作目录，确认实际文件是否仍存在。"
+      ],
+      "en": [
+        "Hidden task mistaken for lost work",
+        "Check project identity, archive state, release version and workspace before treating a missing sidebar item as lost work."
+      ]
+    },
+    {
+      "id": "AV-219",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "预览打开了另一个版本",
+        "从交付入口重开，逐项核对冻结文件、摘要和能区分版本的可见细节。"
+      ],
+      "en": [
+        "Preview resolves to the wrong build",
+        "Reopen the exact handoff link. Compare the frozen file, digest and a distinguishing visual detail."
+      ]
+    },
+    {
+      "id": "AV-220",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "换个店名仍完全通用",
+        "暂时遮住名称，结合原始资料指出能辨认这家店的具体场景、产品或服务。"
+      ],
+      "en": [
+        "Interchangeable storefront",
+        "Hide the name and identify a specific product, place or service that makes this shop recognizable."
+      ]
+    },
+    {
+      "id": "AV-221",
+      "topic": "layout",
+      "method": "device",
+      "zh": [
+        "滚动条难辨或难拖",
+        "找准实际滚动的容器，在系统滚动条可见时检查轨道、滑块反差和抓取操作。"
+      ],
+      "en": [
+        "Scrollbar lacks contrast",
+        "Find the real scroll container. With scrollbars shown, inspect track contrast and drag the thumb."
+      ]
+    },
+    {
+      "id": "AV-222",
+      "topic": "brief",
+      "method": "flow",
+      "zh": [
+        "完整首页只做了首屏",
+        "从顶部依次走到最后一项顾客操作，核对承诺的内容和入口都存在。"
+      ],
+      "en": [
+        "Homepage stops at the hero",
+        "Navigate from the opening to the last customer action. Verify every promised section and destination."
+      ]
+    },
+    {
+      "id": "AV-223",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "动作画面偏离故事意图",
+        "逐个检查关键帧中手势方向、主体位置、光线和文字安全区，确认动作与叙事一致。"
+      ],
+      "en": [
+        "Motion loses the intended relationship",
+        "Inspect gesture direction, subject placement, lighting and text clearance at each narrative beat."
+      ]
+    },
+    {
+      "id": "AV-224",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "回环处标记跳动",
+        "先正常连播两遍，再逐帧追踪同一标记与细纹从末尾到开头的位置。"
+      ],
+      "en": [
+        "Landmark jumps at loop seam",
+        "Play twice at full speed. Track a fixed mark and fine texture across the loop boundary frame by frame."
+      ]
+    },
+    {
+      "id": "AV-225",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "关键动作一闪而过",
+        "按正常浏览速度触发，记录动作开始到下一章进入的时间，确认能看清变化。"
+      ],
+      "en": [
+        "Action vanishes before it can be read",
+        "Trigger at a natural browsing pace. Measure time before the next section and check that the action is legible."
+      ]
+    },
+    {
+      "id": "AV-226",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "滚动反馈僵硬",
+        "连续滚动、松手再小幅回推，比较起步、中途和落定时的速度与位置。"
+      ],
+      "en": [
+        "Scroll response feels abrupt",
+        "Scroll continuously, release and reverse slightly. Compare speed and position during start, travel and settling."
+      ]
+    },
+    {
+      "id": "AV-227",
+      "topic": "motion",
+      "method": "device",
+      "zh": [
+        "系统光标和自定义光标重叠",
+        "用桌面鼠标经过正文、按钮与输入框，确认只保留需要的指针并可辨认输入状态。"
+      ],
+      "en": [
+        "Two cursors appear",
+        "Move a real pointer over copy, controls and inputs. Check cursor duplication and text-editing feedback."
+      ]
+    },
+    {
+      "id": "AV-228",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "目标网络冷开失败",
+        "固定同一真机和目标网络，比较几个获准入口的响应、首屏和首次可操作时间。"
+      ],
+      "en": [
+        "Site fails on the target network",
+        "On one device and the intended network, compare approved entry URLs for response, first paint and usable interaction."
+      ]
+    },
+    {
+      "id": "AV-229",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "静照与影像交接穿帮",
+        "在网页实际尺寸连看进出场，跟踪人物细节和前景轮廓是否连续。"
+      ],
+      "en": [
+        "Photo-to-video mismatch",
+        "Play both transitions at page size. Follow facial landmarks and foreground outlines across the cut."
+      ]
+    },
+    {
+      "id": "AV-230",
+      "topic": "content",
+      "method": "flow",
+      "zh": [
+        "看完首页无法选服务",
+        "从主视觉进入一项具体服务，走到可用的联系或到店入口。"
+      ],
+      "en": [
+        "No path from interest to action",
+        "Start at the hero, choose a specific service and reach a usable contact or directions action."
+      ]
+    },
+    {
+      "id": "AV-231",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "调节控件看似没有作用",
+        "对每个通道单独测试开关和两个极值，比较桌面与手机上实际可见的差异。"
+      ],
+      "en": [
+        "Adjustment range feels inert",
+        "Toggle each channel in isolation and compare both extremes on desktop and mobile."
+      ]
+    },
+    {
+      "id": "AV-232",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "只变高亮没有换正文",
+        "从中间项向两边各点一次，核对选中标记、说明和图片在同一操作内更新。"
+      ],
+      "en": [
+        "Highlight changes without the content",
+        "From a middle item click either neighbor once. Verify that selection, copy and image update together."
+      ],
+      "hints": "点了只变色 标签没反应 wrong selection"
+    },
+    {
+      "id": "AV-233",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "按住图片拖动立即中断",
+        "从图案实处按住并越过拖动阈值，往返后松手，确认轻点和纵划仍能单独识别。"
+      ],
+      "en": [
+        "Touch drag ends on contact",
+        "Hold a painted part, drag past the threshold and reverse before release. Verify tap and vertical scrolling separately."
+      ]
+    },
+    {
+      "id": "AV-234",
+      "topic": "delivery",
+      "method": "measure",
+      "zh": [
+        "验收中途磁盘用尽",
+        "估算素材、浏览器缓存、解包与录像同时存在时的峰值，核对目标盘实际余量。"
+      ],
+      "en": [
+        "Recording runs out of disk space",
+        "Estimate concurrent source, browser cache, extraction and recording sizes. Compare with free space on the target volume."
+      ]
+    },
+    {
+      "id": "AV-235",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "人物年代混在同一场景",
+        "给历史人物和当代人物逐一核对时间和地点，清楚标明重构画面。"
+      ],
+      "en": [
+        "People from incompatible periods",
+        "Check dates and places for historical and present-day figures. Identify reconstructed scenes clearly."
+      ]
+    },
+    {
+      "id": "AV-236",
+      "topic": "loading",
+      "method": "visual",
+      "zh": [
+        "图片解码后仍藏在渐显层下",
+        "翻页、后退和加载更多后，核对图片及祖先层透明度、裁切和实见画面。"
+      ],
+      "en": [
+        "Reveal layer conceals decoded images",
+        "After paging, Back and Load more, inspect image and ancestor opacity, clipping and painted output."
+      ],
+      "signal": "transparent-image"
+    },
+    {
+      "id": "AV-237",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "放大后没有单层退出",
+        "分别放大图像与视频，试关闭键、退出键和后退，确认每次只退一层并返回原卡。"
+      ],
+      "en": [
+        "Viewer cannot dismiss one level",
+        "Open an image and video. Try Close, Escape and Back separately. Each should dismiss one layer and restore the source card."
+      ],
+      "hints": "关闭图片 后退退出 back button"
+    },
+    {
+      "id": "AV-238",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "详情成功响应却是空白",
+        "从列表和深链接打开同一项，检查可读正文和实际解码的主图，不能只看响应码。"
+      ],
+      "en": [
+        "Successful response, empty detail",
+        "Open an item from the list and from a deep link. Confirm readable body content and a decoded main image."
+      ],
+      "signal": "empty-main"
+    },
+    {
+      "id": "AV-239",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "总览卡片落在屏外",
+        "用滚动和键盘逐项到达总览末卡，核对可见区域与实际焦点位置。"
+      ],
+      "en": [
+        "Overview item is unreachable",
+        "Reach the last overview item by scrolling and keyboard. Compare visible area with actual focus."
+      ]
+    },
+    {
+      "id": "AV-240",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "键盘无法逐项浏览",
+        "逐张聚焦、打开、关闭并回原卡。筛选或滚动后重复完整路径。"
+      ],
+      "en": [
+        "Gallery lacks keyboard traversal",
+        "Focus, open and dismiss each card by keyboard. Confirm return focus and repeat after filtering or scrolling."
+      ]
+    },
+    {
+      "id": "AV-241",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "遮挡时文字穿透图像",
+        "逐帧看交叠边缘，再快速反向滚动，确认字形只在预期层级出现。"
+      ],
+      "en": [
+        "Text bleeds through an image",
+        "Inspect the overlap edge frame by frame. Reverse quickly and check that glyphs stay on the intended layer."
+      ]
+    },
+    {
+      "id": "AV-242",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "轮播让页面无法滚动",
+        "在自动换片和渐显过程中持续滚轮或触摸，确认输入没有被组件截走。"
+      ],
+      "en": [
+        "Carousel traps scrolling",
+        "Scroll with a wheel or touch through an automatic slide transition and reveal. Check that page input still works."
+      ]
+    },
+    {
+      "id": "AV-243",
+      "topic": "loading",
+      "method": "visual",
+      "zh": [
+        "浏览路径出现意外重复图",
+        "沿实际路径记录显示顺序，区分按设计回环和一轮之内意外重复。"
+      ],
+      "en": [
+        "Gallery repeats an image too early",
+        "Record image order through a real visit. Separate deliberate looping from a duplicate within one cycle."
+      ],
+      "signal": "repeated-photo"
+    },
+    {
+      "id": "AV-244",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "大图失败只剩空框",
+        "令当前图失败，检查反馈、下一张、关闭、返回和前进仍能使用。"
+      ],
+      "en": [
+        "Viewer goes blank on error",
+        "Fail the active image. Check feedback and continue through Next, Close, Back and Forward."
+      ]
+    },
+    {
+      "id": "AV-245",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "第二次失败后重试卡死",
+        "依次模拟两次失败和成功，确认提示、按钮状态、原图与退出后焦点一起恢复。"
+      ],
+      "en": [
+        "Second failure leaves retry disabled",
+        "Simulate two failures and a success. Check feedback, enabled state, image and focus after closing."
+      ]
+    },
+    {
+      "id": "AV-246",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "备用图永久替代正确图片",
+        "打乱相邻图片的完成顺序，检查真实图片可安全回填，悬停期间不会突然换错图。"
+      ],
+      "en": [
+        "Fallback outlives the slow asset",
+        "Reorder image completion. Check that the intended image eventually replaces the fallback without swapping under the pointer."
+      ]
+    },
+    {
+      "id": "AV-247",
+      "topic": "motion",
+      "method": "delivery",
+      "zh": [
+        "页脚动画突然退回旧版",
+        "从正文滚入结尾并返回，核对整个路径取到同一版本资源，转场连续。"
+      ],
+      "en": [
+        "Footer falls back to old media",
+        "Scroll into the ending and back. Match loaded assets to one release and inspect the join with the content above."
+      ]
+    },
+    {
+      "id": "AV-248",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "渐显掩盖字体差异",
+        "暂停渐显比较字体、字重、换行与图幅，再正常播放检查读完时间。"
+      ],
+      "en": [
+        "Reveal masks typography errors",
+        "Pause the reveal to compare font, weight, breaks and image scale. Replay at speed to check reading time."
+      ]
+    },
+    {
+      "id": "AV-249",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "字标太小且不易点",
+        "在真实显示比例核对标记、周边留白和可点击区域，点边缘也应回到首页。"
+      ],
+      "en": [
+        "Wordmark target too small",
+        "At native scale inspect the wordmark, spacing and target area. Click near its edge to return home."
+      ]
+    },
+    {
+      "id": "AV-250",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "页脚文字层级失衡",
+        "从结尾滚到页脚再回顶部，比较字号、对比度和断行，确认首屏没有连带改变。"
+      ],
+      "en": [
+        "Footer hierarchy breaks down",
+        "Compare footer size, contrast and wrapping with the ending. Return to the top to check for unintended changes."
+      ]
+    },
+    {
+      "id": "AV-251",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "入场速度挤掉细节",
+        "分开观察初段、中段和收尾的速度与边缘高光，验证重进和减动态状态。"
+      ],
+      "en": [
+        "Fast reveal loses edge detail",
+        "Inspect pace and edge highlights at start, middle and end. Repeat on reentry and with reduced motion."
+      ]
+    },
+    {
+      "id": "AV-252",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "停手后书写动作未完成",
+        "进入触发区后停止滚动，确认起笔、展开、收笔和余波按约定自行完成。"
+      ],
+      "en": [
+        "Triggered writing stops halfway",
+        "Enter the trigger area and stop scrolling. Verify the stroke, lift and afterglow complete on their own."
+      ]
+    },
+    {
+      "id": "AV-253",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "掠过效果变成常驻光晕",
+        "比较静止底色、快速掠过和离开后的局部痕迹，确认预览仍可打开且残影消退。"
+      ],
+      "en": [
+        "Hover trail never fades",
+        "Compare idle, sweep and exit states. Check that local traces fade and the original preview still opens."
+      ]
+    },
+    {
+      "id": "AV-254",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "指针反馈没有明确对象",
+        "跨过触发区边缘再移开，检查受影响区域、触发范围与消退时机能否让人理解。"
+      ],
+      "en": [
+        "Pointer feedback lacks a target",
+        "Cross each trigger boundary and leave. Match the affected element and fade timing to the pointer position."
+      ]
+    },
+    {
+      "id": "AV-255",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "标记悬停与首页链接冲突",
+        "按导航实际大小悬停和点按标记边缘，检查视觉反馈与返回首页两条行为。"
+      ],
+      "en": [
+        "Logo hover interferes with Home",
+        "Hover and click near the edges of the navigation mark at final size. Verify both feedback and Home navigation."
+      ]
+    },
+    {
+      "id": "AV-256",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "首屏需要滚动才出现",
+        "新开后不操作，确认首段自行完成，后续段按约定触发，回滚不会重抢首屏。"
+      ],
+      "en": [
+        "Opening requires unintended scrolling",
+        "Open cold without input. Check automatic completion, later triggers and a return that does not replay the opening unexpectedly."
+      ]
+    },
+    {
+      "id": "AV-257",
+      "topic": "delivery",
+      "method": "device",
+      "zh": [
+        "预览器故障被算作网页故障",
+        "在指定预览器和独立浏览器打开同版文件，比较网络、首屏出现和可操作时间。"
+      ],
+      "en": [
+        "Viewer failure confused with site failure",
+        "Open one build in the intended viewer and a standalone browser. Compare loading stages and time to interaction."
+      ]
+    },
+    {
+      "id": "AV-258",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "媒体上传显示完成却不能播",
+        "逐件核远端大小和映射，实际播放、拖至末尾，记录未完成批次与失败文件。"
+      ],
+      "en": [
+        "Uploaded media cannot play",
+        "Check remote sizes and mapping. Play and seek near the end. Record incomplete batches and individual failures."
+      ]
+    },
+    {
+      "id": "AV-259",
+      "topic": "layout",
+      "method": "measure",
+      "zh": [
+        "字体失败引发断行",
+        "分别在字体成功和加载失败时记录标题行数与字形宽度，对照实际请求和渲染字体。"
+      ],
+      "en": [
+        "Font fallback changes wrapping",
+        "Compare heading breaks and glyph widths with the web font loaded and unavailable. Inspect the request and actual font."
+      ],
+      "signal": "font-loading",
+      "hints": "字体没加载 标题换行 font fallback"
+    },
+    {
+      "id": "AV-260",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "到达目标后面板仍半透明",
+        "记录到达帧和落定后的实际透明度与截图，区分采样过早和最终样式错误。"
+      ],
+      "en": [
+        "Panel stays translucent at rest",
+        "Capture computed opacity and screenshots at arrival and after settling. Distinguish early sampling from a bad final style."
+      ]
+    },
+    {
+      "id": "AV-261",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "结构线变成杂乱网格",
+        "按目标尺寸逐区辨认线条的方向、间距和粗细，确认文字没有被切割。"
+      ],
+      "en": [
+        "Grid overpowers the text",
+        "Check line direction, spacing and thickness at delivery size. Make sure structural marks do not split the copy."
+      ]
+    },
+    {
+      "id": "AV-262",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "隐形卡片仍能点到",
+        "快切后在旧卡位置点击并按 Tab，确认只有当前可见卡片能接收操作。"
+      ],
+      "en": [
+        "Invisible card remains interactive",
+        "Switch quickly, click the old card area and press Tab. Only the visible card should respond or receive focus."
+      ],
+      "signal": "transparent-control",
+      "hints": "按钮点不到 被透明层挡住 hit test"
+    },
+    {
+      "id": "AV-263",
+      "topic": "mobile",
+      "method": "measure",
+      "zh": [
+        "联系区撑宽整页",
+        "在最窄宽度滚到底，比对根宽度和联系控件边界，检查能否意外横向滚动。"
+      ],
+      "en": [
+        "Contact area widens the document",
+        "Reach the footer at minimum width. Compare root width with control bounds and test unintended lateral scroll."
+      ],
+      "signal": "control-overflow"
+    },
+    {
+      "id": "AV-264",
+      "topic": "layout",
+      "method": "measure",
+      "zh": [
+        "长词笔画越界",
+        "换入最长标签和带重音字形，两侧检查实际绘制边缘和横向滚动，不能只量外框。"
+      ],
+      "en": [
+        "Ink overflows its box",
+        "Try the longest label and accented glyphs. Inspect painted edges and horizontal scroll beyond box measurements."
+      ]
+    },
+    {
+      "id": "AV-265",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "内联脚本损坏动画运行时",
+        "断网检查脚本解析、每个画布的实际像素和播放，减动态时核对停机与替代状态。"
+      ],
+      "en": [
+        "Inlining damages the animation runtime",
+        "Check parsing offline, rendered pixels and playback in every canvas. Verify stopping and fallbacks under reduced motion."
+      ]
+    },
+    {
+      "id": "AV-266",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "材质和排列失真",
+        "固定光照比较高光与间距，排查机械重复，另在手机上打开和收起菜单。"
+      ],
+      "en": [
+        "Materials look artificial",
+        "Hold lighting constant, compare highlights and spacing, look for mechanical repetition and retest the mobile menu."
+      ]
+    },
+    {
+      "id": "AV-267",
+      "topic": "assets",
+      "method": "measure",
+      "zh": [
+        "多个物体共用错贴图",
+        "导入导出件后逐个检查节点、纹理坐标和材质绑定，用近景确认局部贴图。"
+      ],
+      "en": [
+        "Texture atlas assigned incorrectly",
+        "Reimport the export. Check each node, UV layout and material assignment against close-up views."
+      ]
+    },
+    {
+      "id": "AV-268",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "跨断点后画布为零",
+        "从窄屏切回桌面，检查画布缓冲与显示尺寸、物体运动和亮度均恢复。"
+      ],
+      "en": [
+        "Canvas stays zero-sized after resize",
+        "Resize from narrow to desktop. Check canvas buffer and display sizes, visible objects, relative motion and exposure."
+      ],
+      "signal": "canvas-size"
+    },
+    {
+      "id": "AV-269",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "懒加载未完成就下结论",
+        "依据真实解码和动画完成信号检查稳定状态，再单独测中途打断的恢复路径。"
+      ],
+      "en": [
+        "Lazy asset assessed too early",
+        "Wait for actual decoding and animation completion to inspect the stable state. Separately test recovery from interruption."
+      ]
+    },
+    {
+      "id": "AV-270",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "换正式图片后标记失真",
+        "使用正式图片重载首屏，同视口比较标志色、焦点、画幅和布局位移。"
+      ],
+      "en": [
+        "Final image changes the header",
+        "Reload with final assets. Compare logo color, focal point, aspect ratio and layout shift at the same viewport."
+      ]
+    },
+    {
+      "id": "AV-271",
+      "topic": "loading",
+      "method": "delivery",
+      "zh": [
+        "引擎升级后节点失配",
+        "在目标浏览器加载实际入口，核对模型节点映射、边缘、底板和渲染材质。"
+      ],
+      "en": [
+        "Engine update breaks scene mapping",
+        "Load the real entry in the target browser. Compare node mapping, edges, base and materials with the expected render."
+      ]
+    },
+    {
+      "id": "AV-272",
+      "topic": "forms",
+      "method": "measure",
+      "zh": [
+        "估算公式偏离原行为",
+        "用一组已知输入逐个改变变量，比对中间值、边界和最终结果，标出未经证实的区间。"
+      ],
+      "en": [
+        "Calculator diverges after edits",
+        "Replay known inputs and change one value at a time. Compare intermediate values, boundaries and outputs. Mark unknown ranges."
+      ]
+    },
+    {
+      "id": "AV-273",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "子菜单与背景一起滚动",
+        "在长菜单内滚到两端，记录原页不动；关闭后核对焦点与阅读位置。"
+      ],
+      "en": [
+        "Submenu and page scroll together",
+        "Scroll to both ends of the menu. Measure background stability and check focus and reading position after closing."
+      ]
+    },
+    {
+      "id": "AV-274",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "不同联系路径都落到通用表单",
+        "逐一走专属入口，核对目的地和办理上下文，试后退及离线模拟提交，不发送真实消息。"
+      ],
+      "en": [
+        "Distinct contact routes collapse",
+        "Follow each dedicated entry and check its destination and context. Test Back and mock submission without sending a message."
+      ]
+    },
+    {
+      "id": "AV-275",
+      "topic": "delivery",
+      "method": "device",
+      "zh": [
+        "在线可播但内嵌视频失败",
+        "同一设备比较在线与内嵌版本的媒体类型、编码和首帧，检查替代画面。"
+      ],
+      "en": [
+        "Embedded video fails offline",
+        "On the same device, compare media type, codec and first frame online and embedded. Test the fallback."
+      ]
+    },
+    {
+      "id": "AV-276",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "反向滚动后形态不同",
+        "首次进入、回滚和重进同一位置，对比几何形状和残留图层，再回首页。"
+      ],
+      "en": [
+        "Reverse scroll leaves stale geometry",
+        "Compare geometry and remaining layers at the same point on entry, reverse and reentry. Return home."
+      ]
+    },
+    {
+      "id": "AV-277",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "共享图标多类名导致挂载失败",
+        "用单类名和多类名分别实例化组件，检查真实节点、异常和原有调用点。"
+      ],
+      "en": [
+        "Shared icon breaks component mount",
+        "Mount the component with single and multiple classes. Inspect the resulting DOM, errors and existing consumers."
+      ]
+    },
+    {
+      "id": "AV-278",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "展开属性为真但内容不可见",
+        "展开后量容器与嵌入框高度、透明度和可见区域，再核对正文能实际阅读。"
+      ],
+      "en": [
+        "Expanded state without visible content",
+        "After expansion inspect host and frame heights, opacity and clipping. Confirm readable content beyond the expanded flag."
+      ],
+      "signal": "expanded-hidden",
+      "hints": "点开没内容 invisible panel hidden result opacity 透明结果 看不见内容"
+    },
+    {
+      "id": "AV-279",
+      "topic": "layout",
+      "method": "flow",
+      "zh": [
+        "折叠卡片节奏错位",
+        "分别用悬停、滚动和点击进入同一状态，检查每条线的启动、速度、变色和终点。"
+      ],
+      "en": [
+        "Foldout timing drifts",
+        "Reach the same panel by hover, scroll and click. Compare line starts, speeds, color changes and endpoints."
+      ]
+    },
+    {
+      "id": "AV-280",
+      "topic": "mobile",
+      "method": "visual",
+      "zh": [
+        "字号改变挤高整段",
+        "记录实际编号、字重、字号、边距和段高，在图片加载和折叠展开后再量一次。"
+      ],
+      "en": [
+        "Type change inflates a section",
+        "Measure numbering, weight, size, gaps and height. Repeat after images load and disclosures open."
+      ]
+    },
+    {
+      "id": "AV-281",
+      "topic": "brief",
+      "method": "measure",
+      "zh": [
+        "只凭截图通过复建",
+        "对照桌面与移动端的关键状态、动作和字体，另查实现与素材来源。"
+      ],
+      "en": [
+        "Still image as sole evidence",
+        "Compare motion, states and fonts on desktop and mobile. Verify the origin of code and assets separately."
+      ]
+    },
+    {
+      "id": "AV-282",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "预览通道装不下单文件",
+        "核对实际大小与依赖，再通过最终约定的打开方式实测，单列预览平台限制。"
+      ],
+      "en": [
+        "Single-file delivery exceeds viewer capacity",
+        "Check size and dependencies. Try the intended opening route and record viewer limits separately."
+      ]
+    },
+    {
+      "id": "AV-283",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "拖拽软物变成平移硬块",
+        "在不同位置拉动再松手，检查接触点局部形变、表面细节及恢复节奏。"
+      ],
+      "en": [
+        "Soft interaction moves a rigid block",
+        "Drag from different points and release. Inspect local deformation, texture and recovery around the contact point."
+      ]
+    },
+    {
+      "id": "AV-284",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "支撑脚在地上滑动",
+        "正常播放检查步态，再逐帧对照支撑脚、身体位移与摆动阶段。"
+      ],
+      "en": [
+        "Planted feet slide",
+        "Watch the gait at speed. Compare planted foot position, body displacement and swing phase across consecutive frames."
+      ]
+    },
+    {
+      "id": "AV-285",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "角色动机看不明白",
+        "遮掉解说回看相邻镜头，确认动作起因、结果和人物目的能从画面读出。"
+      ],
+      "en": [
+        "Character action has no visible cause",
+        "Replay adjacent shots without narration. Check that the cause, effect and character goal are visible."
+      ]
+    },
+    {
+      "id": "AV-286",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "技术合格但画面退步",
+        "固定同一段素材并排播放，分开评估氛围、细节和叙事连续性。"
+      ],
+      "en": [
+        "Visual regression after rebuild",
+        "Play the same material side by side. Assess atmosphere, finish and narrative continuity separately."
+      ]
+    },
+    {
+      "id": "AV-287",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "固定导航在浅图上消失",
+        "用两种宽屏滚过最亮和最暗画面，检查详情焦点和导航前景的对比。"
+      ],
+      "en": [
+        "Sticky nav disappears on light images",
+        "Scroll past the brightest and darkest frames at two wide sizes. Check focal crop and navigation contrast."
+      ]
+    },
+    {
+      "id": "AV-288",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "回到顶部停在导航本身",
+        "从页尾回顶，检查主标题、实际滚动坐标和键盘继续阅读的起点。"
+      ],
+      "en": [
+        "Home jump targets the navigation",
+        "Return from the footer. Check the main heading, scroll coordinates and next keyboard reading position."
+      ],
+      "signal": "self-fragment"
+    },
+    {
+      "id": "AV-289",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "内嵌背景被浏览器丢弃",
+        "在目标浏览器核对最终背景样式、资源解码和实际画面，不以源码含图为准。"
+      ],
+      "en": [
+        "Embedded background is dropped",
+        "Inspect the computed background, decoded asset and actual pixels in the target browser. Source presence alone is insufficient."
+      ]
+    },
+    {
+      "id": "AV-290",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "从详情返回时位置偏移",
+        "从非首项打开详情再返回，分别核对原控件焦点、阅读行和滚动距离。"
+      ],
+      "en": [
+        "Back from details shifts the reader",
+        "Open a noninitial item and return. Compare the originating focus, visible row and actual scroll offsets."
+      ],
+      "hints": "返回跳动 返回错位 back jumps"
+    },
+    {
+      "id": "AV-291",
+      "topic": "delivery",
+      "method": "device",
+      "zh": [
+        "仅验证了本地服务入口",
+        "从文件管理器直接打开副本，试详情、保存、重开和下载，比较本地文件权限影响。"
+      ],
+      "en": [
+        "Local server test misses file behavior",
+        "Open a copy directly from the file manager. Try details, save, reopen and download. Compare file-origin restrictions."
+      ]
+    },
+    {
+      "id": "AV-292",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "前景道具挡住动线",
+        "从两个视点播放开场，核对角色行进路线和第一个可交互对象都没有被挡。"
+      ],
+      "en": [
+        "Foreground blocks the path",
+        "Play the opening from two views. Inspect the subject's path and first interactive object for obstruction."
+      ]
+    },
+    {
+      "id": "AV-293",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "反光和投影抢走焦点",
+        "停在同一时间点核对反射面、分层和影子落点，确认光影跟随对应物体。"
+      ],
+      "en": [
+        "Reflection draws focus away",
+        "Freeze the scene. Match reflections, layers and cast shadows with their objects and intended focus."
+      ]
+    },
+    {
+      "id": "AV-294",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "清单列出的视频没有入包",
+        "解包后对照文档逐件查找媒体，读取时长和尺寸，试首尾播放与任意拖动。"
+      ],
+      "en": [
+        "Documented video missing from archive",
+        "Match each documented video to an archive member. Verify duration, dimensions, endpoints and arbitrary seeking."
+      ]
+    },
+    {
+      "id": "AV-295",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "播放器颜色和渲染不同",
+        "核视频色彩标记和实际播放像素，用相同画面对比源帧、编码件和播放器。"
+      ],
+      "en": [
+        "Player colors diverge from render",
+        "Inspect color metadata and displayed pixels. Compare the same frame before encoding, after encoding and in the player."
+      ]
+    },
+    {
+      "id": "AV-296",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "小样能播但节奏断裂",
+        "逐栏播放比较镜头结构、接缝和节拍，检查起止画面是否仍有连续关系。"
+      ],
+      "en": [
+        "Playable sample loses the structure",
+        "Play every panel and compare composition, seams and timing. Inspect the relationship of the last and first frames."
+      ]
+    },
+    {
+      "id": "AV-297",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "截图尺寸冒充视口尺寸",
+        "分别记录浏览器视口、设备倍率与图像实际尺寸，禁止拉伸截图充当目标视口证据。"
+      ],
+      "en": [
+        "Screenshot pixels confused with CSS size",
+        "Record CSS viewport, device scale and actual bitmap dimensions separately. Never resize evidence to imply another viewport."
+      ]
+    },
+    {
+      "id": "AV-298",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "模型和材质难以找回",
+        "从资产目录按模型类型找原件，检查材质与贴图仍能追到同一份导出。"
+      ],
+      "en": [
+        "Model assets misclassified",
+        "Locate the original by asset type. Verify that materials and textures resolve to the same export."
+      ]
+    },
+    {
+      "id": "AV-299",
+      "topic": "brief",
+      "method": "measure",
+      "zh": [
+        "网址无法找回参考",
+        "用首页、合法子路径和不存在的路径查询。前两者应回到同一对象，后者应明确无匹配。"
+      ],
+      "en": [
+        "Reference URL lookup fails",
+        "Try a home URL, valid child path and unknown path. Resolve supported variants without inventing a match."
+      ]
+    },
+    {
+      "id": "AV-300",
+      "topic": "forms",
+      "method": "device",
+      "zh": [
+        "跨步骤选择在下载时丢失",
+        "切换屏幕方向并完成多步选择，检查手势提示可见，逐项读取下载文件核对。"
+      ],
+      "en": [
+        "Multi-step export loses selections",
+        "Rotate the screen and finish a multi-step selection. Check visible gesture cues and read the downloaded file item by item."
+      ]
+    },
+    {
+      "id": "AV-301",
+      "topic": "content",
+      "method": "flow",
+      "zh": [
+        "选中项在下一步被替换",
+        "从两个入口选同一项，对照后续图片、名称、编号和最终单据是否始终一致。"
+      ],
+      "en": [
+        "Selected item changes downstream",
+        "Select the same item by two paths. Match its picture, name and identifier through the final document."
+      ]
+    },
+    {
+      "id": "AV-302",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "视觉选择与对象脱节",
+        "从首图到收尾，核对主体、阅读顺序和动作是否持续支撑这项业务。"
+      ],
+      "en": [
+        "Art direction drifts from subject",
+        "Follow the subject from opening image to closing action. Check that each design choice still serves the business."
+      ]
+    },
+    {
+      "id": "AV-303",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "页头遮住键盘返回入口",
+        "窄屏键盘回退并实际点返回，核对焦点和按钮都没有进入固定页头下方。"
+      ],
+      "en": [
+        "Header hides keyboard return path",
+        "Navigate back by keyboard on a narrow screen, then tap Back. Check both focus and target against the fixed header."
+      ]
+    },
+    {
+      "id": "AV-304",
+      "topic": "content",
+      "method": "visual",
+      "zh": [
+        "历史故事盖过现有能力",
+        "对照今日规模、设备与操作资料，看照片顺序是否也能展示当下能力。"
+      ],
+      "en": [
+        "Heritage obscures current work",
+        "Check the image sequence against current scale, tools and workflow. Make present-day capabilities recognizable."
+      ]
+    },
+    {
+      "id": "AV-305",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "场景暗示错误行业",
+        "核对画面中的设备、对象和工序是否属于真实业务，排除重复或虚构的生产环节。"
+      ],
+      "en": [
+        "Scene implies the wrong industry",
+        "Match equipment, products and visible work to actual operations. Flag invented or repeated production stages."
+      ]
+    },
+    {
+      "id": "AV-306",
+      "topic": "content",
+      "method": "visual",
+      "zh": [
+        "不同服务重复同一张图",
+        "逐项比对源文件和显示裁切，确认不同服务可以凭场景区分，光线变化自然。"
+      ],
+      "en": [
+        "Repeated imagery across services",
+        "Compare assets and crops across services. Check that each scene distinguishes the offer and lighting remains coherent."
+      ]
+    },
+    {
+      "id": "AV-307",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "旧照与新图拼合生硬",
+        "检查转场前中后三帧的灰阶、形变和拼合位置，跨年代素材要有明确标注。"
+      ],
+      "en": [
+        "Historical composite has a hard seam",
+        "Check tonal range, distortion and seams before, during and after the transition. Label mixed periods."
+      ]
+    },
+    {
+      "id": "AV-308",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "承诺动作退化为淡入",
+        "真实触发后核中间帧是否呈现约定的部件关系，另看减动态时能否直接到达终态。"
+      ],
+      "en": [
+        "Intended mechanism becomes a fade",
+        "Trigger the mechanism and inspect component relationships mid-motion. Check the reduced-motion endpoint separately."
+      ]
+    },
+    {
+      "id": "AV-309",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "历史建筑和年代不符",
+        "核对建筑、物件年代和照片出处。放宽画面后再看合成接缝及说明位置。"
+      ],
+      "en": [
+        "Inconsistent period details",
+        "Check building details, objects and source dates. Inspect joins and captions at the widest crop."
+      ]
+    },
+    {
+      "id": "AV-310",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "源图标志出现重影",
+        "同倍率比较源图、压缩图和页面呈现，定位重影发生在哪一层，改后复看周围区域。"
+      ],
+      "en": [
+        "Ghosting in embedded marks",
+        "Compare source, compressed file and browser rendering at equal scale. Locate the ghosting and recheck surrounding detail."
+      ]
+    },
+    {
+      "id": "AV-311",
+      "topic": "layout",
+      "method": "measure",
+      "zh": [
+        "时间轴压住年份",
+        "等待字体加载后测量年份、标题和轴线边界，在主要断点检查交叠。"
+      ],
+      "en": [
+        "Timeline crosses year labels",
+        "After fonts settle, measure the year, heading and timeline bounds. Check overlaps at key breakpoints."
+      ]
+    },
+    {
+      "id": "AV-312",
+      "topic": "content",
+      "method": "visual",
+      "zh": [
+        "示例说明挤掉核心信息",
+        "五秒后询问名称和服务价值。示例说明应清晰且贴近对应素材，避免遮挡主信息。"
+      ],
+      "en": [
+        "Disclosure overwhelms the offer",
+        "After five seconds, ask for the name and offer. Keep disclosures legible beside the relevant examples."
+      ]
+    },
+    {
+      "id": "AV-313",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "占位图被当成实拍",
+        "示意素材须有清楚标记，预览能完整操作，正式发布前重新核实实拍需求。"
+      ],
+      "en": [
+        "Concept mistaken for evidence",
+        "Label illustrative assets, try the complete preview and recheck photography requirements before publication."
+      ]
+    },
+    {
+      "id": "AV-314",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "服务区留白失去作用",
+        "从全页走进折叠状态，确认留白有明确作用，标题、主信息和下一步操作仍可找到。"
+      ],
+      "en": [
+        "Empty service panels",
+        "Review the whole page and collapse the panel. Verify the purpose of its spacing and locate the heading and next action."
+      ]
+    },
+    {
+      "id": "AV-315",
+      "topic": "evidence",
+      "method": "visual",
+      "zh": [
+        "自动测试代替审美验收",
+        "分别记录技术运行、代表段观感、整站体验和明确确认的范围。"
+      ],
+      "en": [
+        "Automated pass mistaken for design approval",
+        "Separate technical results, representative scene quality, whole-site experience and explicit approval."
+      ]
+    },
+    {
+      "id": "AV-316",
+      "topic": "mobile",
+      "method": "visual",
+      "zh": [
+        "单据下沿被截断",
+        "窄屏滚过整份单据，确认最末行可看全，细线在最弱对比时仍可读。"
+      ],
+      "en": [
+        "Document bottom is cut off",
+        "Scroll through the full document at narrow width. Check the last line and thin marks at their lowest contrast."
+      ]
+    },
+    {
+      "id": "AV-317",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "中断后旧动画再次写入",
+        "快速打断并重开，计数事件与回调，确认旧任务不再改页面，焦点和滚动已恢复。"
+      ],
+      "en": [
+        "Stale animation writes after interruption",
+        "Interrupt and reopen rapidly. Count effects and callbacks. Check that old work stops and focus and scroll recover."
+      ]
+    },
+    {
+      "id": "AV-318",
+      "topic": "delivery",
+      "method": "brief",
+      "zh": [
+        "校验器沿用过期基线",
+        "对照当前授权版本、校验配置和证据摘要，用旧版与新版各跑一遍。"
+      ],
+      "en": [
+        "Validator rejects an approved update",
+        "Compare the current approved baseline, validator configuration and evidence hash. Test both old and new artifacts."
+      ]
+    },
+    {
+      "id": "AV-319",
+      "topic": "brief",
+      "method": "measure",
+      "zh": [
+        "版本指纹漏掉模板",
+        "只改一份模板再构建，版本标识应变化，未改动项目的版本应保持不动。"
+      ],
+      "en": [
+        "Build identity misses a template",
+        "Edit one template and rebuild. Its version must change while an unrelated project retains its identity."
+      ]
+    },
+    {
+      "id": "AV-320",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "叠帧后画面变亮",
+        "用已知纯色输入对比不同渲染后端，静止和移动时都核对输出亮度。"
+      ],
+      "en": [
+        "Motion accumulation changes brightness",
+        "Feed a known solid color to each rendering backend. Compare luminance while still and in motion."
+      ]
+    },
+    {
+      "id": "AV-321",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "滑块与对比对象分离",
+        "从最小值拖到最大值，检查手指、控件和变化区域是否能在同一视野内比较。"
+      ],
+      "en": [
+        "Slider leaves its subject offscreen",
+        "Drag the full range. Keep the control and changing subject in view and usable around the finger."
+      ]
+    },
+    {
+      "id": "AV-322",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "重新进入仍卡在加载中",
+        "卸载再打开异步模块，分别让旧请求取消、成功和失败，确认新模块能独立显示结果。"
+      ],
+      "en": [
+        "Reentry stays in a loading state",
+        "Unmount and reopen an async module. Cancel, resolve and reject earlier work separately. Verify current progress can complete."
+      ]
+    },
+    {
+      "id": "AV-323",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "画布空白却没有报错",
+        "在已知有内容的区域采集像素，检查遮罩、底图解码、切换和裁切，不只查控制台。"
+      ],
+      "en": [
+        "Blank canvas with a quiet console",
+        "Sample pixels where content is expected. Inspect mask, source decoding, changes and cropping alongside console output."
+      ]
+    },
+    {
+      "id": "AV-324",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "换图后缩放状态没清空",
+        "放大后切换图片，检查缩放提示与画面一致，关闭后回到原焦点和位置。"
+      ],
+      "en": [
+        "Zoom state survives item change",
+        "Zoom, change images and compare the zoom label with the view. Close and verify original focus and position."
+      ]
+    },
+    {
+      "id": "AV-325",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "中文标题断词与裁切异常",
+        "检查中文标题的字形边缘、辅助朗读词界和配图焦点，排除内部说明混入。"
+      ],
+      "en": [
+        "Chinese heading and reading breaks",
+        "Check Chinese glyph edges, spoken word boundaries and image focus. Watch for internal notes escaping into the page."
+      ]
+    },
+    {
+      "id": "AV-326",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "预览漂亮但原尺寸难读",
+        "关闭缩略预览，用目标屏幕原比例检查正文像素、反差和主次。"
+      ],
+      "en": [
+        "Unreadable at native size",
+        "Leave the thumbnail view. Inspect actual text size, contrast and hierarchy on the target display."
+      ]
+    },
+    {
+      "id": "AV-327",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "三维对照版本混用",
+        "固定同一版场景、相机和光源，再评估尺度、反射和行进路线。"
+      ],
+      "en": [
+        "Mixed 3D scene references",
+        "Freeze one scene revision, camera and light setup before comparing scale, reflections and movement."
+      ]
+    },
+    {
+      "id": "AV-328",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "漫游角色从起点就无法移动",
+        "实际从起点走到交互目标，核对高度、碰撞、落地和成品运行环境中的一致性。"
+      ],
+      "en": [
+        "Walkthrough starts in invalid geometry",
+        "Travel from spawn to an interactive destination. Compare ground contact, height and collision in the delivered runtime."
+      ]
+    },
+    {
+      "id": "AV-329",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "时间轴切到错误相机",
+        "逐个输出检查活动相机与首末帧，把室内外状态和对应交付文件核准。"
+      ],
+      "en": [
+        "Timeline overrides the selected camera",
+        "For each export, match the active camera, first frame and final frame to the intended scene and file."
+      ]
+    },
+    {
+      "id": "AV-330",
+      "topic": "assets",
+      "method": "measure",
+      "zh": [
+        "跨引擎材质变成平色",
+        "锁定镜头和光照，逐项核对方向、单位、贴图、玻璃与反射，每次只改一个因素。"
+      ],
+      "en": [
+        "Surface detail disappears in transit",
+        "Hold camera and lighting fixed. Compare axes, units, maps, glass and reflections one variable at a time."
+      ]
+    },
+    {
+      "id": "AV-331",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "斑点消失原因无法确认",
+        "固定亮度与机位，每次仅切换一个材质、阴影或采样因素，比对告警和画面。"
+      ],
+      "en": [
+        "Unexplained surface speckles",
+        "Lock light and camera, vary one material, shadow or sampling factor at a time, and compare the image as well as warnings."
+      ]
+    },
+    {
+      "id": "AV-332",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "往返路由增加全局监听",
+        "多次往返后只触发一次事件，核对响应次数、计时器和动画循环是否回到稳定数量。"
+      ],
+      "en": [
+        "Route changes multiply listeners",
+        "Navigate out and back repeatedly, then trigger one event. Check response count, active timers and animation loops."
+      ]
+    },
+    {
+      "id": "AV-333",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "动效边缘在源文件已丢失",
+        "比较原图和导出件四边，再旋转、缩放，检查缺失像素是否在导出前已被裁掉。"
+      ],
+      "en": [
+        "Crop baked into motion asset",
+        "Compare all four edges before export and after rotation and scaling. Locate any crop baked into the source."
+      ]
+    },
+    {
+      "id": "AV-334",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "照片和标题没有共同空间",
+        "在目标宽度之间再取一档，播放换片，检查文字可读性、构图和横向溢出。"
+      ],
+      "en": [
+        "Photo collides with the headline",
+        "Use an intermediate width and switch images. Check headline legibility, composition and horizontal overflow."
+      ]
+    },
+    {
+      "id": "AV-335",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "离线目录落后于源数据",
+        "用一致快照比对条目和正反向关联，源数据更新后复核导出版本和数量。"
+      ],
+      "en": [
+        "Offline catalog lags its source",
+        "Compare records and both directions of references against a consistent snapshot. Recheck counts after source updates."
+      ]
+    },
+    {
+      "id": "AV-336",
+      "topic": "brief",
+      "method": "visual",
+      "zh": [
+        "栏目齐全却看不出主题",
+        "请首次访问者概括页面主题与对比关系。若依赖口头说明，复查标题和阅读顺序。"
+      ],
+      "en": [
+        "Complete sections, unclear point",
+        "Ask a first-time reader to describe the main point and contrast. Recheck headings and sequence if prompting is needed."
+      ]
+    },
+    {
+      "id": "AV-337",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "放大标志挤掉情境",
+        "同入口对照放大前后首屏，核对标志出现时机与周边场景是否仍有关联。"
+      ],
+      "en": [
+        "Oversized mark erases context",
+        "Compare the opening before and after resizing. Check timing and the visible relationship between mark and scene."
+      ]
+    },
+    {
+      "id": "AV-338",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "分享地址过期",
+        "从接收方入口重新打开同一地址，确认有效期与页面身份；长期交付另试独立副本。"
+      ],
+      "en": [
+        "Preview URL expires",
+        "Reopen the shared URL as a recipient. Check lifetime and page identity. Verify a durable copy for long-term delivery."
+      ],
+      "hints": "链接失效 expired link"
+    },
+    {
+      "id": "AV-339",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "素材检索范围被高估",
+        "按页面需求列已查的获准渠道，打开实际文件并核对出处。将未查和查无分开。"
+      ],
+      "en": [
+        "Incomplete asset search",
+        "List authorized sources checked for each asset need. Open the files and distinguish missing material from unexplored sources."
+      ]
+    },
+    {
+      "id": "AV-340",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "只有聊天入口没有办理路径",
+        "用模拟需求走完补问、修改、复核和去向确认，检查顾客能否完成下一步。"
+      ],
+      "en": [
+        "Chat opens but the task stalls",
+        "Use a fictional request to try clarification, correction, review and routing. Confirm the customer has a real next step."
+      ]
+    },
+    {
+      "id": "AV-341",
+      "topic": "assets",
+      "method": "measure",
+      "zh": [
+        "缩略图存在但原件缺失",
+        "按选择清单逐个完整解码，核对尺寸、格式和重复文件，区分未取与损坏。"
+      ],
+      "en": [
+        "Thumbnail without an original",
+        "Decode every selected original. Check dimensions, format and duplicates. Distinguish missing files from corrupt ones."
+      ]
+    },
+    {
+      "id": "AV-342",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "读取成功掩盖保存失败",
+        "分别记录打包、保存、发布和访客读回的结果，失败时指出最后成功的一步。"
+      ],
+      "en": [
+        "Read success hides a failed save",
+        "Record packaging, saving, publishing and visitor readback independently. Identify the last completed step on failure."
+      ]
+    },
+    {
+      "id": "AV-343",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "账号可用被当成全站可用",
+        "逐项目核对预期域名、版本和实际响应，未读到的对象保留未核状态。"
+      ],
+      "en": [
+        "Login mistaken for a fleet check",
+        "Match each target domain and release to its actual response. Keep targets without evidence unverified."
+      ]
+    },
+    {
+      "id": "AV-344",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "连续切换才出现回跳",
+        "对照直接点第二项和先点第一项再点第二项。记录过程峰值、最终位置和真正显示的内容。"
+      ],
+      "en": [
+        "Jump only after a previous selection",
+        "Compare a direct second selection with first-then-second. Record peak displacement, final position and the actual result."
+      ],
+      "recipe": 1,
+      "hints": "连续点击跳动 页面乱跳 切换跳动 jump on second click 切换服务往上跳 点完又弹回去 切换标签跳动 scroll jumps second click jump and return"
+    },
+    {
+      "id": "AV-345",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "揭幕后标题仍被挡",
+        "在初始、半开、落定和反向返回时检查标题和边角文字是否被遮住或陷入暗色。"
+      ],
+      "en": [
+        "Reveal leaves a covered heading",
+        "Inspect the title and small edge text at start, halfway, at rest and after reversing. Check clipping and dark patches."
+      ]
+    },
+    {
+      "id": "AV-346",
+      "topic": "content",
+      "method": "visual",
+      "zh": [
+        "内部代码露给访客",
+        "请读者用卡片找出对象和入选原因，检查筛选项、空状态及详情是否仍显示机器枚举。"
+      ],
+      "en": [
+        "Internal codes in public copy",
+        "Use the cards to identify an item and its purpose. Check filters, empty states and details for internal enum names."
+      ]
+    },
+    {
+      "id": "AV-347",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "教程只有步骤没有理由",
+        "请读者说明每个关键选择的原因。效果主张另查可靠依据，避免暗示超出证据的结论。"
+      ],
+      "en": [
+        "Instructions omit the rationale",
+        "Ask the reader why each key choice is made. Check supporting evidence separately before presenting outcome claims."
+      ]
+    },
+    {
+      "id": "AV-348",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "服务到案例的路径断开",
+        "从服务详情进入作品案例，查看实际图片并返回原处，分别记录断在入口、内容还是返回。"
+      ],
+      "en": [
+        "Service-to-example link breaks",
+        "Open an example from a service, inspect its images and return. Identify whether the entry, content or return path failed."
+      ]
+    },
+    {
+      "id": "AV-349",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "试播片留在主视觉",
+        "打开发布候选页，将实际首个镜头与批准的成片对照，排除播放器测试素材。"
+      ],
+      "en": [
+        "Playback test shipped as hero",
+        "Compare the first visible shot with the approved cut. Exclude media used only to test playback."
+      ]
+    },
+    {
+      "id": "AV-350",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "第一次播放停顿两次",
+        "冷开记录各层就绪与首个有效进度，触发等尺寸重排，确认不会重新开始。"
+      ],
+      "en": [
+        "First play stalls during setup",
+        "Record layer readiness and first real progress on a cold visit. A same-size layout event should not restart playback."
+      ]
+    },
+    {
+      "id": "AV-351",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "深层路径被重定向回旧布局",
+        "比较深层直访、刷新和从首页进入的最终网址、页面结构与关键区尺寸。"
+      ],
+      "en": [
+        "Deep link redirects to an old layout",
+        "Compare direct navigation, reload and entry from Home. Verify final URL, layout and key section dimensions."
+      ],
+      "hints": "打开链接回首页 deep link redirect"
+    },
+    {
+      "id": "AV-352",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "整页像缩略图",
+        "用正常缩放从首屏连续滚过下一章，检查人物、字标、动作面积和阅读距离。"
+      ],
+      "en": [
+        "Page reads like a miniature",
+        "At normal zoom, scroll into the next chapter. Judge subject size, lettering, movement and reading distance."
+      ]
+    },
+    {
+      "id": "AV-353",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "最后一张刚选好就被换走",
+        "分别自动和手动到末图，从缩略图移到主图再放大，核对放大层仍是该图。"
+      ],
+      "en": [
+        "Last slide changes before zoom",
+        "Reach the final slide manually and automatically. Move from thumbnail to main image and verify its identity in the viewer."
+      ]
+    },
+    {
+      "id": "AV-354",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "首次点击卡住但回访正常",
+        "用新环境立刻触发入口，量到目标真正可见的时间，再试暖开、半途反向和慢资源。"
+      ],
+      "en": [
+        "First interaction blocks on cold assets",
+        "Trigger immediately in a fresh context. Time actual destination visibility, then repeat warm, reversed and with delayed assets."
+      ],
+      "recipe": 6
+    },
+    {
+      "id": "AV-355",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "交付遗漏全程录屏",
+        "逐项核对委托清单和交付件，打开对应录屏，确认设备、首尾和代表性交互一致。"
+      ],
+      "en": [
+        "Walkthrough omitted from delivery",
+        "Compare requested and delivered items. Open the walkthrough and match device, start, end and signature interactions."
+      ]
+    },
+    {
+      "id": "AV-356",
+      "topic": "mobile",
+      "method": "measure",
+      "zh": [
+        "跨行照片在长文时压字",
+        "换入最长正文后等字体和图片稳定，逐行对照图片边界和首字，在断点两边重测。"
+      ],
+      "en": [
+        "Row-spanning image grows over text",
+        "Use the longest copy and wait for fonts and photos. Check each line start against the image edge across the breakpoint."
+      ]
+    },
+    {
+      "id": "AV-357",
+      "topic": "mobile",
+      "method": "visual",
+      "zh": [
+        "隐藏硬换行使英文粘连",
+        "在换行规则切换前后逐段阅读，确认英文词间仍有空格，桌面断行也保持。"
+      ],
+      "en": [
+        "Hidden line break joins English words",
+        "Read both sides of the responsive break. Verify English word spacing and preserve the intended desktop breaks."
+      ],
+      "signal": "joined-words",
+      "hints": "单词粘连 word spacing"
+    },
+    {
+      "id": "AV-358",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "机位同步仍有异常边界",
+        "冷开立即切镜，对照海报、视频首帧、接段、循环与返回时的遮罩边。"
+      ],
+      "en": [
+        "Synchronized views still show seams",
+        "Switch cameras immediately after a cold open. Inspect mask boundaries on the poster, first frame, join, loop and return."
+      ]
+    },
+    {
+      "id": "AV-359",
+      "topic": "motion",
+      "method": "visual",
+      "zh": [
+        "移动轮廓后留下一层暗边",
+        "固定时间和曝光，分别看源画面、移动层与合成结果，查找原位和新位置的双重边缘。"
+      ],
+      "en": [
+        "Moving silhouette leaves an echo",
+        "Hold time and exposure fixed. Compare source, moving layer and composite for a second edge at the old position."
+      ]
+    },
+    {
+      "id": "AV-360",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "旋转角度正确但过程顿挫",
+        "按时间展开连续角度，另在不录屏时记录帧间隔。比较转数、掉帧与最终朝向。"
+      ],
+      "en": [
+        "Rotation lands correctly but stutters",
+        "Unwrap angles over time. Measure intervals separately without screen recording. Compare turn count, skipped frames and final direction."
+      ]
+    },
+    {
+      "id": "AV-361",
+      "topic": "mobile",
+      "method": "measure",
+      "zh": [
+        "响应式媒体卡高度归零",
+        "冷开后滚到媒体区，核对卡片和父网格行的实际尺寸，再和正常同类卡片比较。"
+      ],
+      "en": [
+        "Responsive media collapses to zero",
+        "Scroll to media on a cold start. Measure card and grid row dimensions and compare with a working peer."
+      ],
+      "signal": "flat-media",
+      "hints": "视频空白 零高度 blank player"
+    },
+    {
+      "id": "AV-362",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "正式页缺少站点图标",
+        "以未登录访客检查根页图标引用、资源响应与文件摘要，实际查看标签页和手机快捷方式。"
+      ],
+      "en": [
+        "Production favicon is missing",
+        "As a signed-out visitor, check homepage icon references, responses and hashes. Inspect the browser tab and mobile shortcut."
+      ],
+      "signal": "icon-reference",
+      "hints": "浏览器小图标 favicon"
+    },
+    {
+      "id": "AV-363",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "按压海报出现大片系统高亮",
+        "同机位、同一按压时长比较实机显示，再逐张检查仍能打开、关闭和返回。"
+      ],
+      "en": [
+        "Native press highlight overwhelms artwork",
+        "Compare physical display output with the same press duration and position. Verify each item still opens and returns."
+      ]
+    },
+    {
+      "id": "AV-364",
+      "topic": "navigation",
+      "method": "measure",
+      "zh": [
+        "悬停让重叠页换了命中",
+        "指针停在原始交界处，连续采集命中对象再点同一点，核对打开页与关闭后的底页。"
+      ],
+      "en": [
+        "Hover changes an overlapping hit target",
+        "Hold the pointer on the original overlap, sample hit targets and click the same point. Check opened and underlying pages."
+      ]
+    },
+    {
+      "id": "AV-365",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "首访部分栏目不轮播",
+        "新环境不移动指针，逐栏记录图片解码、透明度和位移，确认每栏都完成实际换片。"
+      ],
+      "en": [
+        "Some columns stall on first visit",
+        "With a fresh profile and no pointer input, trace decoded images, opacity and movement. Verify that every column visibly advances."
+      ],
+      "recipe": 6,
+      "hints": "轮播不动 carousel stuck"
+    },
+    {
+      "id": "AV-366",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "迟到预览重新盖住文字",
+        "快速换链接并滚离，核对只出现一份对应预览，旧图不能晚到夺回显示。"
+      ],
+      "en": [
+        "Late preview covers the new choice",
+        "Cross several links and scroll away. Check for one correctly positioned preview and prevent stale images from resurfacing."
+      ]
+    },
+    {
+      "id": "AV-367",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "页尾播放启动过慢",
+        "从区域到达触发比例开始计时，到实际播放为止，核对脚本等待、重复下载和失败请求。"
+      ],
+      "en": [
+        "Footer playback starts late",
+        "Measure from the chosen visibility threshold to real playback. Inspect script waits, duplicate downloads and failed requests."
+      ]
+    },
+    {
+      "id": "AV-368",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "菜单被挤进桌面网格的一列",
+        "窄屏实际展开菜单，比对视口、页面宽度和导航矩形，核所有条目可点。"
+      ],
+      "en": [
+        "Mobile menu trapped in desktop grid",
+        "Open the menu on a narrow screen. Compare viewport, page width and navigation bounds. Try every item."
+      ],
+      "signal": "menu-overflow",
+      "hints": "菜单太窄 mobile menu width"
+    },
+    {
+      "id": "AV-369",
+      "topic": "loading",
+      "method": "device",
+      "zh": [
+        "慢网时开场动作被超时跳过",
+        "在同一真机冷开，分别用正常和慢速网络，核对素材就绪、首帧及开场动作是否完整。"
+      ],
+      "en": [
+        "Slow mobile load skips the opening",
+        "Open cold on the same phone with normal and throttled networking. Check asset readiness, first frame and the entire opening."
+      ]
+    },
+    {
+      "id": "AV-370",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "功能图标变成彩色表情",
+        "检查按钮、动态菜单和伪元素，再在目标手机看实际字形。区分功能符号、正文数学符号和有意表情。"
+      ],
+      "en": [
+        "Interface glyph becomes a color emoji",
+        "Inspect buttons, dynamic menus and pseudo-elements on target phones. Separate functional glyphs from math and intentional emoji."
+      ],
+      "signal": "symbol-glyph",
+      "hints": "手机图标变彩色 箭头变成表情 图标变方块 手机箭头 emoji icon 手机上的箭头变成小方块 蓝色箭头 变成emoji 变成彩色"
+    },
+    {
+      "id": "AV-371",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "人物和背景不像同一场景",
+        "保留已选主体，分开检查背景的空间、品牌线索与光位，再合看边缘和材质是否协调。"
+      ],
+      "en": [
+        "Subject and background disagree",
+        "Keep the approved subject fixed. Review backdrop, depth and lighting separately, then compare edges and materials together."
+      ]
+    },
+    {
+      "id": "AV-372",
+      "topic": "mobile",
+      "method": "measure",
+      "zh": [
+        "选择器文字被截断",
+        "等待字体就绪后用实际字重测最长选项，比对扣掉内边距和箭头后的空间，真机打开核对。"
+      ],
+      "en": [
+        "Select cuts off option labels",
+        "Measure the longest option in the loaded font against usable width after padding and arrow space. Open it on a device."
+      ],
+      "signal": "select-width",
+      "hints": "选项看不全 下拉框 select clipped 文字被切掉 select truncated"
+    },
+    {
+      "id": "AV-373",
+      "topic": "navigation",
+      "method": "device",
+      "zh": [
+        "点击图标被当成外点",
+        "分别轻点图标路径和内边距，菜单应同样打开。再查外点、退出键、重开及章节跳转。"
+      ],
+      "en": [
+        "SVG click treated as outside",
+        "Tap the SVG path and button padding separately. Both should open the menu. Check outside dismissal, Escape, reopening and navigation."
+      ],
+      "recipe": 3,
+      "hints": "箭头 小箭头 点菜单 自动关闭 自动收起 弹出来 展开 菜单点了没反应 关闭 菜单里 图标点击 菜单一闪 icon tap closes immediately menu button 点菜单没反应 菜单点不开 手机菜单点不开 点图标没反应 菜单一闪就关 svg menu tap 菜单一点就关 菜单点了马上关闭 菜单打不开"
+    },
+    {
+      "id": "AV-374",
+      "topic": "motion",
+      "method": "flow",
+      "zh": [
+        "进度在走画面却没动",
+        "对照首秒、作用中和结束画面，用触摸、鼠标和键盘试局部效果，再试暂停、重播和离屏恢复。"
+      ],
+      "en": [
+        "Progress advances over a still image",
+        "Compare the first second, active effect and ending. Try touch, mouse and keys, then pause, replay and viewport return."
+      ]
+    },
+    {
+      "id": "AV-375",
+      "topic": "forms",
+      "method": "measure",
+      "zh": [
+        "保存弹窗关闭不等于落盘",
+        "在测试副本保存一段含换行的完整文字，重新打开并逐字比对，确认是否真的需要重试。"
+      ],
+      "en": [
+        "Dialog closure does not prove persistence",
+        "Save multiline text in a test copy. Reopen the view and compare the entire persisted value before deciding to retry."
+      ],
+      "hints": "保存后没生效 save lost"
+    },
+    {
+      "id": "AV-376",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "独立矢量图被缩放",
+        "同机对照独立 SVG 与网页内嵌方式，记录视觉视口、缩放倍率和实际显示尺寸。"
+      ],
+      "en": [
+        "Standalone SVG uses a different scale",
+        "Compare standalone and embedded SVG on the same device. Record visual viewport, scale and effective dimensions."
+      ]
+    },
+    {
+      "id": "AV-377",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "预检脚本运行环境不一致",
+        "核对实际运行的解释器、包版本和可用浏览器，先用无外部依赖的小页试运行。"
+      ],
+      "en": [
+        "Checker runs in a different environment",
+        "Verify the active interpreter, dependencies and browser binary. Try an isolated fixture before diagnosing the application."
+      ]
+    },
+    {
+      "id": "AV-378",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "预览一直读取旧快照",
+        "修改一个可辨认细节后重新载入，核请求返回的文件摘要和实际呈现都对应新构建。"
+      ],
+      "en": [
+        "Preview serves an old snapshot",
+        "Change a visible detail in a test build. Reload and compare the served digest and rendered detail with the new file."
+      ]
+    },
+    {
+      "id": "AV-379",
+      "topic": "assets",
+      "method": "brief",
+      "zh": [
+        "生成失败仍留下可选缩略图",
+        "核生成任务终态，下载获准的原件并完整解码，比对内容和尺寸后再纳入交付。"
+      ],
+      "en": [
+        "Failed job leaves a selectable thumbnail",
+        "Check job completion, open the permitted original and verify decoding, contents and dimensions before inclusion."
+      ]
+    },
+    {
+      "id": "AV-380",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "按术语找不到已有检查",
+        "分别用技术词、用户说法和实际动作搜索，核对已知正例和没有依据的反例。"
+      ],
+      "en": [
+        "Everyday wording misses existing checks",
+        "Search by technical term, everyday symptom and action. Check a known match and a case with no supporting result."
+      ]
+    },
+    {
+      "id": "AV-381",
+      "topic": "assets",
+      "method": "brief",
+      "zh": [
+        "第三方库许可被套给素材",
+        "分别列出代码、字体、标志、照片和音频的可分发范围，确认公开包内每项都有依据。"
+      ],
+      "en": [
+        "Library license applied to unrelated assets",
+        "Check distribution rights separately for code, typefaces, marks, photos and audio. Verify every item in the public bundle."
+      ]
+    },
+    {
+      "id": "AV-382",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "音频数值异常却显示播放中",
+        "用已知可听的短样检查声道与音量参数是否有效，再比较输出波形和实际声音。"
+      ],
+      "en": [
+        "Invalid audio parameters yield silence",
+        "Use a known audible sample, validate channel and gain values, then compare the output waveform with audible playback."
+      ]
+    },
+    {
+      "id": "AV-383",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "调速后仍使用旧复测",
+        "调整节拍或时长后重新核对首尾衔接、音画提示、字幕和受影响片段，绑定新版本。"
+      ],
+      "en": [
+        "Retiming invalidates earlier evidence",
+        "After retiming, recheck the seam, sound cues, subtitles and affected shots against the new revision."
+      ]
+    },
+    {
+      "id": "AV-384",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "把单条偏好扩大成通用规则",
+        "对照采用范围和另一个不同题材的页面，核对局部修订没有强加给无关页面。"
+      ],
+      "en": [
+        "One preference becomes a universal rule",
+        "Compare the accepted scope with a dissimilar page. Check that a local preference did not become an unrelated constraint."
+      ]
+    },
+    {
+      "id": "AV-385",
+      "topic": "evidence",
+      "method": "brief",
+      "zh": [
+        "修复后缺少复测记录",
+        "对同一故障核实修前路径、修后证据和实际记录，区分修过、测过和记过。"
+      ],
+      "en": [
+        "Fix absent from regression history",
+        "For one issue, trace the original path, revised evidence and stored result. Distinguish a fix from its test and record."
+      ]
+    },
+    {
+      "id": "AV-386",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "图像测量选错参照线",
+        "在样图标清两个已知端点，对照测量覆盖层与背景线，再把算法用在实际画面。"
+      ],
+      "en": [
+        "Image measurement follows the wrong line",
+        "Use a reference image with known endpoints. Inspect the measurement overlay against background lines before measuring the real scene."
+      ]
+    },
+    {
+      "id": "AV-387",
+      "topic": "brief",
+      "method": "brief",
+      "zh": [
+        "检索的风格分类和作品不符",
+        "将原资料明确标注的风格与仅有相似造型的候选分列，优先复看有来源的原件。"
+      ],
+      "en": [
+        "Style search returns weak matches",
+        "Separate a source's explicit style classification from visual resemblance. Review direct matches against the originals."
+      ]
+    },
+    {
+      "id": "AV-388",
+      "topic": "assets",
+      "method": "visual",
+      "zh": [
+        "整幅图看不到局部缺陷",
+        "在原生比例放大反光、重叠和细小接触处，修订后回到实际展示大小检查整体。"
+      ],
+      "en": [
+        "Full-frame inspection misses a detail",
+        "Inspect highlights, overlaps and contact points at native scale. Return to display size after any local change."
+      ]
+    },
+    {
+      "id": "AV-389",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "滚动吸附把读者弹回去",
+        "在半屏附近松手，分别向两侧轻拖、快速滑动和再次点按，确认最终位置与输入匹配。"
+      ],
+      "en": [
+        "Scroll snapping reverses intent",
+        "Release near a snap boundary. Test short drags both ways, fast swipes and a follow-up tap. Check the settled position."
+      ]
+    },
+    {
+      "id": "AV-390",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "随机效果版本无法公平比较",
+        "固定输入、视口和可用的随机种子，另多跑几轮，区分稳定差异与自然波动。"
+      ],
+      "en": [
+        "Randomness confounds version comparisons",
+        "Hold inputs, viewport and available seed constant. Repeat with varied seeds to separate consistent differences from noise."
+      ]
+    },
+    {
+      "id": "AV-391",
+      "topic": "motion",
+      "method": "measure",
+      "zh": [
+        "取消的旧媒体请求被判失败",
+        "对照当前媒体地址、错误状态和播放帧，区分切换导致的取消与当前媒体确实不可用。"
+      ],
+      "en": [
+        "Superseded media request looks broken",
+        "Match active media, error state and advancing frames. Separate cancellation of obsolete work from failure of the current media."
+      ]
+    },
+    {
+      "id": "AV-392",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "浏览器浮层遮住网站头部",
+        "在同一设备分别保留和关闭翻译等浏览器浮层，记录首屏遮挡是否仍存在。"
+      ],
+      "en": [
+        "Browser overlay obscures the header",
+        "Compare the same page with and without browser overlays such as translation prompts. Recheck the header underneath."
+      ]
+    },
+    {
+      "id": "AV-393",
+      "topic": "delivery",
+      "method": "measure",
+      "zh": [
+        "录屏从空白页开始",
+        "实际打开成片，检查首个有意义画面、全程浏览路径、结尾可读时长和文件体积。"
+      ],
+      "en": [
+        "Capture starts before the page appears",
+        "Watch the exported capture. Check the first meaningful frame, full route, readable ending and actual file size."
+      ]
+    },
+    {
+      "id": "AV-394",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "发布基线漏掉线上补丁",
+        "分别对照历史快照、当前补丁和正式地址，说明哪些差异来自合法覆盖。"
+      ],
+      "en": [
+        "Release baseline omits a live overlay",
+        "Compare historical snapshot, current overrides and delivered bytes separately. Account for intended patch layers."
+      ]
+    },
+    {
+      "id": "AV-395",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "批量超时后重复成功项",
+        "在测试副本模拟部分完成后超时，按稳定请求编号读回，重试后每项只应生效一次。"
+      ],
+      "en": [
+        "Batch retry duplicates successes",
+        "Simulate a timeout after partial completion. Check stable request IDs and verify each item takes effect only once after retry."
+      ]
+    },
+    {
+      "id": "AV-396",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "本地预览关闭后仍可访问",
+        "记录本次预览的准确地址，正常关闭后复核监听已结束，避免影响其他项目。"
+      ],
+      "en": [
+        "Preview listener stays active",
+        "Record the exact temporary preview address. Verify its listener is gone after normal shutdown without disturbing other projects."
+      ]
+    },
+    {
+      "id": "AV-397",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "发布记录的本地时间错误",
+        "保存统一时间和来源时区，用两个跨季节样例验证显示日期与事件先后顺序。"
+      ],
+      "en": [
+        "Release time shifts at a time-zone boundary",
+        "Keep a common timestamp and source time zone. Test dates in different seasons and compare event order."
+      ]
+    },
+    {
+      "id": "AV-398",
+      "topic": "loading",
+      "method": "measure",
+      "zh": [
+        "首图被不同路径重复请求",
+        "冷开对照预载、响应式候选源与最终选中地址，核对同一资产是否发生多次实传。"
+      ],
+      "en": [
+        "Duplicate hero fetch",
+        "Compare preloads, responsive choices and the selected image on a cold load. Check actual transferred bytes for redundant fetches."
+      ],
+      "signal": "duplicate-image-fetch"
+    },
+    {
+      "id": "AV-399",
+      "topic": "navigation",
+      "method": "flow",
+      "zh": [
+        "点到卡片外壳却没进入详情",
+        "点标题、缩略图和卡片边缘，再用键盘进入，核对有交互暗示的区域都指向正确对象。"
+      ],
+      "en": [
+        "Card shell and real link differ",
+        "Try the title, thumbnail and edges, then use the keyboard. Verify all apparent targets lead to the intended item."
+      ]
+    },
+    {
+      "id": "AV-400",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "同名门店被合并",
+        "选取同名不同地址的测试记录，核对地点、联系方式、站点和历史不会互相覆盖。"
+      ],
+      "en": [
+        "Namesake locations get merged",
+        "Use two sample locations with the same name. Compare addresses, contacts, domains and retained history for cross-contamination."
+      ]
+    },
+    {
+      "id": "AV-401",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "首个事件发生在监测之前",
+        "在新浏览环境首次导航前布置观察，记录首个事件和就绪顺序，避免只测到后续重放。"
+      ],
+      "en": [
+        "First event predates instrumentation",
+        "Start observation before first navigation in a fresh context. Capture the initial event and readiness order, not just replay."
+      ]
+    },
+    {
+      "id": "AV-402",
+      "topic": "mobile",
+      "method": "device",
+      "zh": [
+        "地址栏收起误重置布局",
+        "只改变可见高度，再真正旋转屏幕，对照两次的宽度、进度和当前选择是否合理保留。"
+      ],
+      "en": [
+        "Mobile browser chrome resets the scene",
+        "Change only visible height by scrolling, then rotate the device. Compare width, progress and selection across the two changes."
+      ]
+    },
+    {
+      "id": "AV-403",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "人工发布和定时同步互相覆盖",
+        "核对最近一次发布身份与同步基线，用测试副本模拟冲突，确保旧任务不会覆盖新版本。"
+      ],
+      "en": [
+        "Manual and scheduled publishes conflict",
+        "Check the latest deployment against the synchronizer's baseline. Simulate a conflicting update on a copy and preserve the newer revision."
+      ]
+    },
+    {
+      "id": "AV-404",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "检查脚本依赖不存在的接口",
+        "先检查测试所需接口，再分别验证普通页面功能，不能把检测器报错归为被测功能故障。"
+      ],
+      "en": [
+        "Probe assumes an unavailable API",
+        "Check for the APIs required by the probe. Exercise the ordinary feature separately before attributing a probe error to the site."
+      ]
+    },
+    {
+      "id": "AV-405",
+      "topic": "loading",
+      "method": "flow",
+      "zh": [
+        "等待就绪的按钮被判坏掉",
+        "确认按钮等待的真实条件，等资源就绪后再点，另测资源失败时能否恢复。"
+      ],
+      "en": [
+        "Disabled-until-ready mistaken for broken",
+        "Identify why the control is disabled. Click after real readiness, then check recovery when the dependency fails."
+      ],
+      "hints": "刚打开点不动 loading button"
+    },
+    {
+      "id": "AV-406",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "平台地址可用而正式域异常",
+        "对照公开域与平台地址的解析、证书、访客响应和版本，区分网络错误与页面差异。"
+      ],
+      "en": [
+        "Provider URL works but public domain fails",
+        "Compare resolution, certificate, visitor response and version on the public and provider URLs. Separate transport and content issues."
+      ],
+      "hints": "网址打不开 正式域打不开 custom domain"
+    },
+    {
+      "id": "AV-407",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "内部审稿说明留在对客页面",
+        "在发布副本逐区复读文字并操作控件，排除内部任务说明、候选对比器和调试按钮。"
+      ],
+      "en": [
+        "Review instructions leak into customer copy",
+        "Read and use the release as a visitor. Remove review instructions, candidate comparisons and debugging controls unless intentionally public."
+      ]
+    },
+    {
+      "id": "AV-408",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "检查后又改了源文件",
+        "对照检查前后源文件摘要。源件若改变，应重建同一交付包再复测受影响项目。"
+      ],
+      "en": [
+        "Changes after packaging invalidate evidence",
+        "Compare source digests before and after verification. If the input changed, rebuild and retest the affected artifacts."
+      ]
+    },
+    {
+      "id": "AV-409",
+      "topic": "layout",
+      "method": "visual",
+      "zh": [
+        "矢量高光盖掉轨道底色",
+        "分别检查填充、描边和绘制顺序，再核对路径与正文在不同宽度下的间隔。"
+      ],
+      "en": [
+        "SVG highlight fills the track",
+        "Inspect fill, stroke and paint order separately. Check path clearance from text across widths."
+      ]
+    },
+    {
+      "id": "AV-410",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "提交异常没有稳定反馈",
+        "用测试端点分别模拟正常、空值和超过约定大小的样例，核对反馈清晰且草稿不丢。"
+      ],
+      "en": [
+        "Request failure leaves form state unclear",
+        "Use a mock endpoint for valid, empty and over-limit samples. Confirm clear feedback and preservation of draft data."
+      ]
+    },
+    {
+      "id": "AV-411",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "能播放不等于支持分段加载",
+        "用获准测试媒体分别检查普通播放、跳转定位和部分响应记录，单列各自结论。"
+      ],
+      "en": [
+        "Playback does not establish partial delivery",
+        "For an approved test clip, verify ordinary playback, seeking and recorded partial responses independently."
+      ]
+    },
+    {
+      "id": "AV-412",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "整帧散列误判自然动效",
+        "分别核对形状覆盖、运动和颜色，在合成对照里只改变其中一项，检查判断是否对应。"
+      ],
+      "en": [
+        "Whole-frame hash rejects intended motion",
+        "Measure shape occupancy, movement and color independently. Change one factor per control and verify the intended signal."
+      ]
+    },
+    {
+      "id": "AV-413",
+      "topic": "content",
+      "method": "brief",
+      "zh": [
+        "公开资料互相矛盾",
+        "将营业时间、容量等冲突逐项列出日期和来源，未确认前不要挑一个数字直接发布。"
+      ],
+      "en": [
+        "Published sources disagree",
+        "Record source and date for conflicting opening hours or capacity. Leave the claim unsettled until reconciled."
+      ]
+    },
+    {
+      "id": "AV-414",
+      "topic": "delivery",
+      "method": "measure",
+      "zh": [
+        "换行变化导致构建对比失准",
+        "用相同内容的两种换行样例验证文本匹配与字节比较，注明差异产生的阶段。"
+      ],
+      "en": [
+        "Line ending drift changes the package",
+        "Try equivalent text with different line endings. Verify text matching and byte comparison separately and identify the conversion step."
+      ]
+    }
+  ],
+  "playbooks": {
+    "launch": {
+      "name": [
+        "First release",
+        "首次上线"
+      ],
+      "ids": [
+        "AV-001",
+        "AV-059",
+        "AV-054",
+        "AV-115",
+        "AV-381",
+        "AV-081",
+        "AV-012",
+        "AV-030",
+        "AV-170",
+        "AV-207",
+        "AV-232",
+        "AV-238",
+        "AV-372",
+        "AV-362",
+        "AV-406",
+        "AV-007",
+        "AV-351",
+        "AV-342",
+        "AV-118",
+        "AV-095"
+      ]
+    },
+    "store": {
+      "name": [
+        "Store and services",
+        "门店与服务"
+      ],
+      "ids": [
+        "AV-054",
+        "AV-154",
+        "AV-155",
+        "AV-161",
+        "AV-181",
+        "AV-230",
+        "AV-211",
+        "AV-146",
+        "AV-162",
+        "AV-176",
+        "AV-197",
+        "AV-238",
+        "AV-340",
+        "AV-348",
+        "AV-400",
+        "AV-413"
+      ]
+    },
+    "forms": {
+      "name": [
+        "Form to download",
+        "填表到下载"
+      ],
+      "ids": [
+        "AV-010",
+        "AV-032",
+        "AV-037",
+        "AV-065",
+        "AV-111",
+        "AV-129",
+        "AV-135",
+        "AV-145",
+        "AV-158",
+        "AV-162",
+        "AV-169",
+        "AV-175",
+        "AV-176",
+        "AV-178",
+        "AV-190",
+        "AV-197",
+        "AV-300",
+        "AV-372",
+        "AV-395",
+        "AV-410"
+      ]
+    },
+    "gallery": {
+      "name": [
+        "Gallery and viewer",
+        "相册与查看器"
+      ],
+      "ids": [
+        "AV-076",
+        "AV-077",
+        "AV-078",
+        "AV-101",
+        "AV-120",
+        "AV-121",
+        "AV-122",
+        "AV-131",
+        "AV-132",
+        "AV-134",
+        "AV-164",
+        "AV-193",
+        "AV-236",
+        "AV-237",
+        "AV-240",
+        "AV-243",
+        "AV-244",
+        "AV-245",
+        "AV-324",
+        "AV-353"
+      ]
+    },
+    "motion": {
+      "name": [
+        "Motion and audio",
+        "动效与音频"
+      ],
+      "ids": [
+        "AV-046",
+        "AV-082",
+        "AV-083",
+        "AV-086",
+        "AV-091",
+        "AV-099",
+        "AV-160",
+        "AV-168",
+        "AV-180",
+        "AV-212",
+        "AV-224",
+        "AV-252",
+        "AV-260",
+        "AV-295",
+        "AV-317",
+        "AV-350",
+        "AV-360",
+        "AV-365",
+        "AV-374",
+        "AV-383",
+        "AV-391"
+      ]
+    },
+    "mobile": {
+      "name": [
+        "Mobile and keyboard",
+        "手机与键盘"
+      ],
+      "ids": [
+        "AV-015",
+        "AV-016",
+        "AV-017",
+        "AV-024",
+        "AV-025",
+        "AV-030",
+        "AV-043",
+        "AV-044",
+        "AV-045",
+        "AV-050",
+        "AV-080",
+        "AV-127",
+        "AV-169",
+        "AV-170",
+        "AV-207",
+        "AV-233",
+        "AV-240",
+        "AV-263",
+        "AV-303",
+        "AV-356",
+        "AV-357",
+        "AV-361",
+        "AV-368",
+        "AV-370",
+        "AV-372",
+        "AV-373",
+        "AV-402"
+      ]
+    },
+    "offline": {
+      "name": [
+        "Offline handoff",
+        "离线交付"
+      ],
+      "ids": [
+        "AV-019",
+        "AV-022",
+        "AV-094",
+        "AV-105",
+        "AV-110",
+        "AV-144",
+        "AV-187",
+        "AV-195",
+        "AV-219",
+        "AV-265",
+        "AV-275",
+        "AV-282",
+        "AV-291",
+        "AV-294",
+        "AV-335",
+        "AV-338",
+        "AV-378",
+        "AV-408"
+      ]
+    },
+    "release": {
+      "name": [
+        "Change an existing site",
+        "现有站点改版"
+      ],
+      "ids": [
+        "AV-001",
+        "AV-007",
+        "AV-013",
+        "AV-014",
+        "AV-021",
+        "AV-027",
+        "AV-053",
+        "AV-058",
+        "AV-074",
+        "AV-167",
+        "AV-182",
+        "AV-202",
+        "AV-290",
+        "AV-318",
+        "AV-342",
+        "AV-344",
+        "AV-351",
+        "AV-355",
+        "AV-362",
+        "AV-385",
+        "AV-394",
+        "AV-403",
+        "AV-408",
+        "AV-414"
+      ]
+    }
+  },
+  "related": {
+    "jump": [
+      "jump",
+      "jitter",
+      "shift",
+      "scroll",
+      "bounce",
+      "回跳",
+      "乱跳",
+      "跳动",
+      "跳位",
+      "弹回",
+      "位移",
+      "晃动",
+      "滚动",
+      "抖动",
+      "跳了一下"
+    ],
+    "menu": [
+      "menu",
+      "navigation",
+      "drawer",
+      "菜单",
+      "导航",
+      "汉堡",
+      "抽屉"
+    ],
+    "overlay": [
+      "modal",
+      "dialog",
+      "popup",
+      "lightbox",
+      "弹窗",
+      "弹层",
+      "灯箱",
+      "浮层",
+      "放大",
+      "查看器"
+    ],
+    "phone": [
+      "phone",
+      "mobile",
+      "手机",
+      "移动端",
+      "窄屏",
+      "触屏",
+      "真机"
+    ],
+    "load": [
+      "cold",
+      "first visit",
+      "loading",
+      "cold start",
+      "启动",
+      "冷开",
+      "首访",
+      "首次",
+      "慢载",
+      "白屏",
+      "空白"
+    ],
+    "image": [
+      "image",
+      "picture",
+      "photo",
+      "照片",
+      "图片",
+      "配图",
+      "主图",
+      "图像",
+      "坏图"
+    ],
+    "form": [
+      "form",
+      "input",
+      "草稿",
+      "表单",
+      "填写",
+      "预约",
+      "输入",
+      "单据"
+    ],
+    "file": [
+      "export",
+      "download",
+      "file",
+      "文件",
+      "导出",
+      "下载",
+      "打包"
+    ],
+    "publish": [
+      "release",
+      "deployment",
+      "deploy",
+      "delivery",
+      "上线",
+      "正式域",
+      "发布",
+      "交付",
+      "部署"
+    ],
+    "icon": [
+      "emoji",
+      "glyph",
+      "symbol",
+      "icon",
+      "表情",
+      "符号",
+      "字形",
+      "图标",
+      "箭头",
+      "彩色方块"
+    ],
+    "media": [
+      "video",
+      "playback",
+      "motion",
+      "animation",
+      "动效",
+      "动画",
+      "视频",
+      "影片",
+      "影像",
+      "播放"
+    ],
+    "focus": [
+      "focus",
+      "keyboard",
+      "tab",
+      "焦点",
+      "键盘",
+      "回焦",
+      "无障碍"
+    ],
+    "sound": [
+      "sound",
+      "audio",
+      "声音",
+      "音乐",
+      "音频",
+      "音效",
+      "无声",
+      "听不见"
+    ],
+    "offline": [
+      "offline",
+      "single-file",
+      "离线",
+      "单文件",
+      "断网",
+      "双击"
+    ],
+    "late": [
+      "late",
+      "stale",
+      "race",
+      "delayed",
+      "乱序",
+      "迟到",
+      "延迟",
+      "旧请求",
+      "旧结果",
+      "过期"
+    ],
+    "click": [
+      "tap",
+      "click",
+      "interaction",
+      "点按",
+      "轻点",
+      "点击",
+      "点不动",
+      "按了没反应",
+      "点不到",
+      "没反应",
+      "点一下",
+      "点两次",
+      "点了没反应"
+    ]
+  },
+  "stopWords": [
+    "a",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "but",
+    "by",
+    "can",
+    "could",
+    "do",
+    "does",
+    "for",
+    "from",
+    "how",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "mark",
+    "my",
+    "of",
+    "on",
+    "or",
+    "should",
+    "that",
+    "the",
+    "this",
+    "to",
+    "what",
+    "which",
+    "while",
+    "with",
+    "would",
+    "when",
+    "why",
+    "whole",
+    "your",
+    "we",
+    "our"
+  ],
+  "recipes": [
+    [
+      "Previous choice",
+      "连续选择"
+    ],
+    [
+      "Dialog reopen",
+      "弹窗重开"
+    ],
+    [
+      "SVG hit target",
+      "图标点按"
+    ],
+    [
+      "Late response",
+      "响应乱序"
+    ],
+    [
+      "Image retry",
+      "坏图重试"
+    ],
+    [
+      "Cold start",
+      "首次访问"
+    ]
+  ],
+  "signals": {
+    "empty-contact": [
+      "A phone or email link has no address.",
+      "电话或邮件链接没有目标。"
+    ],
+    "progress-name": [
+      "No obvious name was found on a progress control.",
+      "未找到进度控件的明显名称。"
+    ],
+    "control-name": [
+      "A visible action lacks text or a common name source.",
+      "可见操作缺少文字或常见的名称来源。"
+    ],
+    "offline-dependency": [
+      "The isolated page attempted an extra resource request.",
+      "离线页面尝试请求其他资源。"
+    ],
+    "covered-target": [
+      "The center point hits an unrelated element in this viewport.",
+      "此视口内控件中心命中了无关元素。"
+    ],
+    "broken-image": [
+      "A completed image has zero natural width.",
+      "图片已结束加载但自然宽度为零。"
+    ],
+    "reduced-loop": [
+      "An infinite animation is running with reduced motion requested.",
+      "请求减动态时仍有无限动画运行。"
+    ],
+    "fragment-target": [
+      "A same-page fragment is malformed or its target was not found.",
+      "同页锚点格式异常或没有找到目标。"
+    ],
+    "soft-image": [
+      "The rendered width is over 120% of the natural width. Inspect the actual pixels.",
+      "显示宽度超过自然宽度的 120%，需要观察实际像素。"
+    ],
+    "charset-position": [
+      "No charset declaration was found in the head or a style or script precedes it.",
+      "页面头部缺少编码声明，或脚本和样式出现在声明之前。"
+    ],
+    "pending-image": [
+      "The displayed image has not finished loading at the sampling time.",
+      "取样时图片尚未加载完成。"
+    ],
+    "focus-covered": [
+      "The focused control's center hits an unrelated element.",
+      "当前焦点控件的中心被另一元素占据。"
+    ],
+    "page-overflow": [
+      "The document is wider than its layout viewport by more than one CSS pixel.",
+      "文档比布局视口宽出超过一个 CSS 像素。"
+    ],
+    "label-conflict": [
+      "The obvious accessible name omits the visible action text.",
+      "推测的可访问名称未包含可见操作文字。"
+    ],
+    "transparent-image": [
+      "An image with a layout box has an opacity of zero on itself or an ancestor.",
+      "图片具有布局尺寸，但自身或祖先完全透明。"
+    ],
+    "empty-main": [
+      "No readable text or common media or input was found inside the main region.",
+      "在主区域内没有发现可读文字、常见媒体或输入框。"
+    ],
+    "repeated-photo": [
+      "Two large images share the same resolved source. Reuse may be deliberate.",
+      "两张较大的图片来源相同，可能是有意复用。"
+    ],
+    "font-loading": [
+      "The font set is still loading at inspection time.",
+      "检查时字体集合仍在加载。"
+    ],
+    "transparent-control": [
+      "A keyboard-reachable control or an ancestor has zero opacity.",
+      "可聚焦控件自身或祖先完全透明。"
+    ],
+    "control-overflow": [
+      "A form or contact control extends outside the viewport horizontally.",
+      "表单或联系控件横向超出可视范围。"
+    ],
+    "canvas-size": [
+      "A canvas has no backing width or height.",
+      "画布缓冲区的宽度或高度为零。"
+    ],
+    "expanded-hidden": [
+      "An expanded controller names a missing, transparent or collapsed panel.",
+      "已展开的控件所指面板缺失、透明或折叠。"
+    ],
+    "self-fragment": [
+      "A fragment targets the link itself or an ancestor. Check the intended landing.",
+      "锚点指向链接自身或祖先，需核对实际落点。"
+    ],
+    "joined-words": [
+      "A hidden line break has Latin letters immediately on both sides.",
+      "被隐藏的换行两边紧邻英文字母。"
+    ],
+    "flat-media": [
+      "A styled video, canvas or frame has zero layout width or height.",
+      "视频、画布或嵌入框的布局宽度或高度为零。"
+    ],
+    "icon-reference": [
+      "No icon link with an href was found. The server may still provide a default icon.",
+      "没找到带地址的图标引用，服务器仍可能提供默认图标。"
+    ],
+    "menu-overflow": [
+      "An apparent menu exceeds the viewport or has horizontal content overflow.",
+      "菜单超出视口，或内部内容横向溢出。"
+    ],
+    "symbol-glyph": [
+      "An action contains a symbol or emoji in text or generated content. Check its intended role.",
+      "操作区文字或伪元素包含符号或表情，需核用途。"
+    ],
+    "select-width": [
+      "One option's measured text exceeds the width left after padding.",
+      "某个选项的文字宽度超过扣除内边距后的空间。"
+    ],
+    "duplicate-image-fetch": [
+      "More than one resource timing record for the chosen image reports transferred bytes.",
+      "同一选中图片有多条实传字节记录。"
+    ]
+  },
+  "featured": [
+    "AV-344",
+    "AV-373",
+    "AV-122",
+    "AV-158",
+    "AV-170",
+    "AV-370",
+    "AV-134",
+    "AV-022",
+    "AV-357",
+    "AV-405",
+    "AV-362",
+    "AV-411"
+  ]
+}

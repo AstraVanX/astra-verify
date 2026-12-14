@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<!-- LICENSE -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%231d3531%22%2F%3E%3Cpath%20d%3D%22M5%2032H15V14H32V32H43%22%20stroke%3D%22%23b9efad%22%20fill%3D%22none%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2214%22%20r%3D%225.5%22%20fill%3D%22%23f98c62%22%2F%3E%3C%2Fsvg%3E">
+<title>Astra Verify · Website checks</title>
+<style>
+/* STYLE */
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 44 32" fill="none"><path d="M2 25H13V7H28V25H42" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="28" cy="7" r="5" fill="#bf4428"/></svg>Astra Verify</div>
+<nav><a id="lab" href="./" data-zh="翠鸟实验">Motion lab</a><button type="button" id="language">中文</button></nav>
+</header>
+<div class="hero">
+<div><div class="edition"><span class="leaf"></span><span id="countline"></span></div>
+<h1 data-zh="网站哪里出问题了？">What went wrong?</h1></div>
+<p data-zh="用自己的话描述现象，或按任务选一组检查。每一条都能展开看复测方法。">Describe what you saw or start with a review plan. Open a check to see how to reproduce it.</p>
+</div>
+<section class="finder" id="finder" aria-label="Find checks">
+<div class="searchbar">
+<label class="query">
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.2" cy="10.2" r="7" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input type="search" autocomplete="off" spellcheck="false" maxlength="400" id="q" aria-label="Search checks" placeholder="Symptom or ID">
+</label>
+<select id="plan" aria-label="Review plan"></select>
+</div>
+<div class="examples"><span data-zh="试试搜">Try</span>
+<button data-example="0"></button><button data-example="1"></button><button data-example="2"></button>
+</div>
+</section>
+<div class="workspace">
+<aside>
+<div class="eyeline"><h2 data-zh="分类">Topics</h2><button id="reset" data-zh="重置筛选">Reset filters</button></div>
+<div id="topics"></div>
+<select id="topic" aria-label="Topic"></select>
+<div class="facet">
+<label for="method" data-zh="复测方式">How to check</label>
+<select id="method"></select>
+<label class="toggle"><input type="checkbox" id="auto"><span data-zh="有浏览器检测信号">Has a browser signal</span></label>
+</div>
+</aside>
+<section class="results" id="results" aria-label="Results">
+<div class="toolbar">
+<div><h2 id="summary" aria-live="polite"></h2><div class="hint"><span id="scope"></span> <button type="button" id="trySample" data-zh="试用样例报告">Try a sample report</button></div></div>
+<div class="tools">
+<button id="import" data-zh="导入文件">Load file</button>
+<button id="paste" aria-controls="pasteBox" aria-expanded="false" data-zh="粘贴报告">Paste JSON</button>
+<input type="file" id="upload" hidden accept=".json,application/json">
+<button class="primary" id="save" data-zh="导出清单">Export list</button>
+</div>
+</div>
+<section id="pasteBox" hidden>
+<label for="json" data-zh="粘贴 Astra Verify 检查报告。内容仅在本地读取。">Paste an Astra Verify report. Processing stays in this tab.</label>
+<textarea rows="5" maxlength="8388608" spellcheck="false" autocomplete="off" id="json"></textarea>
+<button type="button" id="read" data-zh="读取报告">Read report</button>
+<button type="button" id="cancel" data-zh="取消">Cancel</button>
+</section>
+<div id="notice" role="status" hidden></div>
+<div id="active" hidden><span id="picked"></span><button id="clearReport" data-zh="退出报告">Clear report</button></div>
+<div class="review"><div id="progress"></div><select id="status" aria-label="Filter outcomes"></select></div>
+<div id="items"></div>
+<div class="pages">
+<button id="previous" data-zh="上一页">Previous</button><span id="where"></span><button id="next" data-zh="下一页">Next</button>
+</div>
+</section>
+</div>
+<footer>
+<p data-zh="导入 Astra Verify 的检查 JSON 可筛出相关项目。结果只留在本页，刷新前请导出。导出的 Markdown 包含当前筛选的所有页。">Load an Astra Verify inspection JSON to filter by signals. Results stay in this tab. Export before reloading. The Markdown list includes every page of the current selection.</p>
+<a href="https://github.com/AstraVanX/astra-verify" target="_blank" rel="noreferrer">GitHub</a>
+</footer>
+</main>
+<script>
+'use strict'
+/* CONTROLS */
+</script>
+</body>
+</html>

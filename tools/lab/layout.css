@@ -13,6 +13,9 @@ header{height:76px;border-bottom:1px solid var(--line)}
 .brand svg{width:39px;height:30px}
 #locale{padding:7px 13px;border:1px solid #98a99e;border-radius:30px;font-size:14px;background:transparent}
 #locale:hover{background:white}
+.links{display:flex;align-items:center;gap:18px}
+.links a{color:var(--ink);text-underline-offset:4px;font-size:14px;font-weight:600}
+@media(max-width:420px){.links{gap:9px}.links a{font-size:13px}header .brand{font-size:16px;gap:6px}header .brand svg{width:30px}header #locale{padding:6px 9px;font-size:13px}}
 .hero{display:grid;grid-template-columns:1.38fr 1fr;align-items:center;gap:4.6%;padding:42px 0 38px}
 h1{font:500 clamp(46px,5.6vw,79px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0}
 em{color:var(--warm);font-weight:normal}

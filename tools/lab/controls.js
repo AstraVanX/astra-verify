@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id)
 const langButton = byId('locale')
+if (location.protocol === 'file:') byId('guideLink').href = 'https://astravanx.github.io/astra-verify/checks.html'
 const choice = byId('mode')
 const run = byId('run')
 const fix = byId('fix')

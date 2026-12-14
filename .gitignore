@@ -8,3 +8,6 @@ playwright-report/
 .DS_Store
 Thumbs.db
 /demo.html
+__pycache__/
+*.py[cod]
+/inspection.json

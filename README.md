@@ -1,12 +1,48 @@
 # Astra Verify
 
-**Catch a 210 px jump that ends at 0 px.**
+**Turn a website symptom into a reproducible check.**
+
+[Browse 414 checks](https://astravanx.github.io/astra-verify/checks.html) · [中文](README.zh-CN.md) · [Download the guide](https://github.com/AstraVanX/astra-verify/releases/latest/download/checks.html) · [Install the skill](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip)
+
+A menu closes the moment you tap its icon. A late photo replaces the one you
+just selected. The preview is correct, but a download contains the previous
+order. Find the right starting state and the action that exposes the bug.
+
+| What you have | Where to start |
+| --- | --- |
+| A visitor's description | Search the [English and Chinese guide](https://astravanx.github.io/astra-verify/checks.html) by symptom. No setup. |
+| A new build | Choose a plan for launch, redesign, storefront, forms, galleries, motion, mobile or offline handoff. |
+| A trusted HTML file | Inspect two viewport sizes locally and open the resulting JSON in the guide. |
+| A Playwright test | Assert the outcome and the movement during an action, or inspect a state you reached yourself. |
+| A coding assistant | Give it the standalone [website-regression skill](skills/website-regression/SKILL.md) and the visitor's route. |
+
+[Try a sample report](https://astravanx.github.io/astra-verify/checks.html#sample)
+from a fictional checkout. Mark one of the three results, export a list
+and exit the sample. Its practice marks stay separate from your own review.
+
+[![The bilingual guide showing the starting state, action and measurement for a jump after an earlier selection.](media/checks.png)](https://astravanx.github.io/astra-verify/checks.html)
+
+### Example · The menu blinks shut
+
+Open [AV-373](https://astravanx.github.io/astra-verify/checks.html#AV-373).
+Tap the icon itself, then the padding around it. Some menus replace the SVG
+inside a click handler. A document listener checking the old target against
+the new DOM can interpret that same click as an outside click.
+[Compare both versions](test/recipes.test.js), then exercise dismissal,
+reopening and navigation on the target device.
+
+The catalog has **414 review prompts across 11 topics**. **30 browser signals**
+point to related checks. The other checks include real interactions, device
+tests, review of the source and design, and verification of the delivered
+version. There is no overall score. A quiet measurement does not certify a site.
+
+## Catch a 210 px jump that ends at 0 px
 
 A switch can show the right text and finish at exactly the right position.
 Your reader still lost their place. Measure the line they were reading
 throughout the click, alongside the page and its scroll container.
 
-[Try the live demo](https://astravanx.github.io/astra-verify/) · [中文](README.zh-CN.md) · [Offline HTML](https://github.com/AstraVanX/astra-verify/releases/latest/download/demo.html) · [Report a case](https://github.com/AstraVanX/astra-verify/issues/new/choose)
+[Try the motion lab](https://astravanx.github.io/astra-verify/) · [Offline HTML](https://github.com/AstraVanX/astra-verify/releases/latest/download/demo.html) · [Report a case](https://github.com/AstraVanX/astra-verify/issues/new/choose)
 
 [![An actual sample trace from the kingfisher demo. Peak movement 210 pixels and final movement zero.](media/kingfisher.png)](https://astravanx.github.io/astra-verify/)
 
@@ -31,13 +67,87 @@ Frame counts depend on your browser.
 | Jump during the update | 210 px | 0 px | Fail |
 | Fixed | 0 px | 0 px | Pass |
 
+## Inspect a page and build a review list
+
+Try the [fixture with three intentional issues](examples/checkout.html)
+after the setup above. Run the following command on its own. It should exit
+with **1** because the fixture needs review.
+
+```sh
+node bin/verify.js inspect examples/checkout.html --json > inspection.json
+```
+
+In the [guide](https://astravanx.github.io/astra-verify/checks.html), select
+**Load file** or **Paste JSON**. The results should narrow to AV-012, AV-079 and
+AV-372. The telephone or email destination, fragment target and option width
+are reported at both viewport sizes. Only three rows need review. Open a row
+to see the affected widths and DOM positions. Mark the outcome yourself and
+export a Markdown checklist. The export covers all pages of the active filter.
+Marks are temporary. Export before reloading. The guide processes the report
+in the tab and accepts up to 8 MiB of JSON.
+
+**Use trusted HTML only.** `inspect` and `offline` run page scripts in a new
+Playwright context. They are not isolation tools for untrusted files. The
+default inspection sizes are 1280 × 800 and 390 × 844 CSS pixels. Add
+`--reduce` for a reduced-motion pass and `--browser webkit` or
+`--browser firefox` to change engines. A nonempty report, a truncated scan
+or an offline issue returns 1. A usage or environment failure returns 2.
+Zero means no signals were found in these sampled states.
+
+```js
+import { inspectPage, inspectHTML } from '@astravanx/astra-verify'
+
+// Use a page you already control. The inspector does not navigate or click.
+await page.getByRole('button', { name: 'Menu' }).click()
+const current = await inspectPage(page)
+console.log(current.findings)
+
+// Or check an in-memory copy of your own trusted document.
+const report = await inspectHTML(browser, html, {
+  viewports: [{ width: 360, height: 760 }],
+  reducedMotion: 'reduce',
+  settleMs: 500,
+})
+```
+
+The initial scan covers the main document, without entering shadow roots
+or other frames. Each finding has a check ID, a signal, a severity, numeric
+or Boolean observations and a one-based DOM ordinal. Element 0 means the
+document. Ordinals can change after a render. Inspect the same state.
+For usability signals such as center-point obstruction, text fit or possible
+icon substitution, verify the actual interaction. Intentional overflow,
+placeholders and repeated imagery can be legitimate. The [catalog](skills/website-regression/assets/catalog.json)
+describes each signal. Normal reports omit page text, URLs and selectors.
+Review any manually added notes and local error logs before sharing.
+
+## Use the guide as a skill or a CLI
+
+Extract [website-regression-0.2.0.zip](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip)
+into a trusted project's `.agents/skills/` folder. The entry should be
+`.agents/skills/website-regression/SKILL.md`. Review the files first and
+preserve existing skills. Ask `$website-regression` to check a specific flow.
+The guide runs independently with Python 3.10+ and its standard library.
+
+```sh
+python skills/website-regression/scripts/guide.py "menu closes on tap" --limit 5
+python skills/website-regression/scripts/guide.py --plan gallery --format markdown
+python skills/website-regression/scripts/guide.py --report inspection.json
+python skills/website-regression/scripts/guide.py --list
+```
+
+Use `--all` for all matches, `--lang zh` for Chinese, `--id AV-344` for a
+stable check or `--signals` to filter to checks with a browser signal.
+The search ranks phrases and related terms, including overlapping Chinese
+character pairs. Try a shorter symptom if a sentence misses your case.
+The guide only prepares a plan. A human or a test runner must execute it.
+
 ## Add one assertion to an existing Playwright test
 
-Install from the [GitHub release](https://github.com/AstraVanX/astra-verify/releases/tag/v0.1.0).
+Install from the [GitHub release](https://github.com/AstraVanX/astra-verify/releases/tag/v0.2.0).
 This package is ESM. Use your project's Playwright installation and page.
 
 ```sh
-npm install --save-dev https://github.com/AstraVanX/astra-verify/releases/download/v0.1.0/astravanx-astra-verify-0.1.0.tgz
+npm install --save-dev https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/astravanx-astra-verify-0.2.0.tgz
 ```
 
 ```js
@@ -147,11 +257,15 @@ uses the browser's actual file stream. No system clipboard access is needed.
 npx playwright install chromium firefox webkit
 npm test
 node tools/build-demo.mjs --check
+node tools/build-checks.mjs --check
+python -m unittest discover -s test -p "test_*.py"
+python tools/package_skill.py
 ```
 
 Set `ENGINE` to `chromium`, `firefox` or `webkit` to test one engine.
 The lab embeds the same [page monitor](src/monitor.js) as the library.
 Rebuild with `node tools/build-demo.mjs` after changing the monitor or template.
+Use `node tools/build-checks.mjs` after changing the guide or catalog.
 
 [Type definitions](src/index.d.ts) · [Contributing](CONTRIBUTING.md) ·
 [Changes](CHANGELOG.md) · [MIT](LICENSE) · [Astra Skills](https://github.com/AstraVanX/astra-skills)
