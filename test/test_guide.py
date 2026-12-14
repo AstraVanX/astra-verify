@@ -34,7 +34,7 @@ def search(*args, path=GUIDE):
 class Catalog(TestCase):
     def test_every_id_is_present_once(self):
         records = CATALOG["checks"]
-        self.assertEqual([r["id"] for r in records], [f"AV-{n:03}" for n in range(1, 415)])
+        self.assertEqual([r["id"] for r in records], [f"AV-{n:03}" for n in range(1, 421)])
         self.assertEqual(len(CATALOG["topics"]), 11)
         self.assertEqual(len(CATALOG["methods"]), 6)
         self.assertEqual({r["topic"] for r in records}, set(CATALOG["topics"]))
@@ -48,16 +48,16 @@ class Catalog(TestCase):
 
     def test_signals_and_recipes_have_valid_references(self):
         signals = [r["signal"] for r in CATALOG["checks"] if "signal" in r]
-        self.assertEqual(len(signals), 30)
+        self.assertEqual(len(signals), 32)
         self.assertEqual(set(signals), set(CATALOG["signals"]))
         self.assertTrue(all(len(pair) == 2 and all(pair) for pair in CATALOG["signals"].values()))
         self.assertEqual(
-            {r["recipe"] for r in CATALOG["checks"] if "recipe" in r}, set(range(1, 7))
+            {r["recipe"] for r in CATALOG["checks"] if "recipe" in r}, set(range(1, 8))
         )
         self.assertEqual(search("--signals", "--all")["shown"], len(signals))
 
     def test_plans_are_valid_and_ordered(self):
-        self.assertEqual(len(CATALOG["playbooks"]), 8)
+        self.assertEqual(len(CATALOG["playbooks"]), 9)
         for name, plan in CATALOG["playbooks"].items():
             self.assertEqual(len(plan["ids"]), len(set(plan["ids"])))
             got = search("--plan", name)
@@ -65,6 +65,16 @@ class Catalog(TestCase):
         self.assertEqual(
             search("--plan", "gallery", "--plan", "gallery"), search("--plan", "gallery")
         )
+
+    def test_release_evidence(self):
+        pre = invoke("--plan", "launch", "--format", "markdown")
+        self.assertIn("Before launch", pre)
+        self.assertIn("AV-415", pre)
+        self.assertNotIn("AV-418", pre)
+        live = invoke("--plan", "live", "--lang", "zh", "--format", "markdown")
+        self.assertIn("上线后复核", live)
+        self.assertIn("AV-418", live)
+        self.assertIn("剩余风险", live)
 
     def test_query_ranking(self):
         for query, ident in [
@@ -85,9 +95,9 @@ class Catalog(TestCase):
 
     def test_basic_search_and_full_list(self):
         self.assertEqual(search()["shown"], 12)
-        self.assertEqual(search("--all")["shown"], 414)
+        self.assertEqual(search("--all")["shown"], 420)
         self.assertEqual(search("--topic", "navigation", "--all")["total"], 42)
-        self.assertEqual(search("--method", "device", "--all")["total"], 58)
+        self.assertEqual(search("--method", "device", "--all")["total"], 59)
         self.assertEqual(search("--id", "043", "--id", "AV-344")["shown"], 2)
         self.assertIn("offline", invoke("--list"))
         self.assertIn("未", invoke("--id", "144", "--lang", "zh", "--format", "markdown"))

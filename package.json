@@ -1,7 +1,7 @@
 {
   "name": "@astravanx/astra-verify",
   "version": "0.2.0",
-  "description": "Bilingual website regression guide with Playwright checks for interaction, motion, layout and offline delivery.",
+  "description": "Catch website bugs before launch with 420 bilingual checks, Playwright inspection and a standalone Codex skill.",
   "license": "MIT",
   "author": "AstraVanX",
   "type": "module",

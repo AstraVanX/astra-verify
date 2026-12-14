@@ -198,6 +198,19 @@ def main(argv=None):
             if zh
             else "Unrun checks. Record the build, environment and observed outcomes."
         )
+        if args.plan:
+            labels = [data["playbooks"][key]["name"][ix] for key in dict.fromkeys(args.plan)]
+            print(" · ".join(labels))
+            if md and set(args.plan).intersection({"launch", "live"}):
+                fields = (
+                    ["访客路径与实际结果", "阻止上线或需要立即处理的问题", "还缺哪些证据", "剩余风险与恢复步骤"]
+                    if zh
+                    else ["Visitor path and actual result", "Release blockers", "Missing evidence",
+                          "Remaining risks and recovery steps"]
+                )
+                print()
+                for field in fields:
+                    print("- " + field + " ______")
         for item in chosen:
             head, body = item[args.lang]
             method = data["methods"][item["method"]][ix]

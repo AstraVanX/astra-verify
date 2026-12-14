@@ -149,6 +149,36 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
       }
     })
 
+    test('launch warnings distinguish intended defaults and never submit a form', async () => {
+      const page = await browser.newPage()
+      try {
+        await page.setContent(`<meta name="Robots" content="follow, NOINDEX">
+          <form id="demo"><input value="private-field"><button>Save</button>
+          <button type="button" formnovalidate>Preview</button>
+          <button disabled formaction="/skip">Later</button></form>
+          <button form="demo" formaction="/private-path" formmethod="post">Finish</button>`)
+        await page.evaluate(() => document.addEventListener('submit', event => {
+          event.preventDefault()
+          window.submitted = true
+        }))
+        const hits = async () => (await inspectPage(page)).findings.filter(f => ['AV-415','AV-418'].includes(f.id))
+        const found = await hits()
+        assert.deepEqual(found.map(f=>f.id).sort(), ['AV-415','AV-418'])
+        assert.equal(found.find(f=>f.id==='AV-415').evidence.method,true)
+        assert.doesNotMatch(JSON.stringify(found),/private-field|private-path/)
+        assert.equal(await page.evaluate(() => Boolean(window.submitted)), false)
+        await page.evaluate(() => {
+          document.querySelector('meta').content = 'index, follow, noimageindex'
+          document.querySelector('button[form]').remove()
+        })
+        assert.deepEqual(await hits(),[])
+        await page.evaluate(() => { document.querySelector('meta').content = 'none' })
+        assert.deepEqual((await hits()).map(f=>f.id),['AV-418'])
+      } finally {
+        await page.close()
+      }
+    })
+
     test('invalid viewports cannot silently yield an empty pass', async () => {
       for (const viewports of [[], [{width: 0,height: 200}], [{width: 250,height: 1.25}]]) {
         await assert.rejects(inspectHTML(browser, valid, { viewports }), TypeError)

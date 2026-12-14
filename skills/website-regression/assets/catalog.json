@@ -5555,35 +5555,144 @@
         "Line ending drift changes the package",
         "Try equivalent text with different line endings. Verify text matching and byte comparison separately and identify the conversion step."
       ]
+    },
+    {
+      "id": "AV-415",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "按回车和点提交走向不同",
+        "在测试环境用同一组虚构输入，分别按回车、保存草稿、点提交。核对每次请求的去向、方法、校验和按钮值，确认草稿没有发出去。"
+      ],
+      "en": [
+        "Enter submits a different action",
+        "With fictional data in a test environment, try Enter, Save draft and Submit separately. Check the destination, method, validation and button value for each. A draft must stay a draft."
+      ],
+      "hints": "回车提交 表单按钮 提交到错误地址 submitter formaction default button",
+      "signal": "submit-override",
+      "recipe": 7
+    },
+    {
+      "id": "AV-416",
+      "topic": "forms",
+      "method": "flow",
+      "zh": [
+        "快速点两下就下了两单",
+        "让测试服务延迟确认，快速点两次，再按回车。按测试记录核对只产生一份订单。模拟拒绝后重试，核对按钮能恢复，成功提示对应真正保存的记录。"
+      ],
+      "en": [
+        "One impatient double tap creates two orders",
+        "Delay confirmation on a test service, tap twice and press Enter. Look for exactly one order in the test records. Simulate rejection and retry. The button should recover and success should match a saved record."
+      ],
+      "hints": "double submit duplicate orders double click 重复下单 重复提交 多次点击"
+    },
+    {
+      "id": "AV-417",
+      "topic": "motion",
+      "method": "device",
+      "zh": [
+        "轮播抢走正在阅读的内容",
+        "在自动轮播快要换页时用键盘进入。读完再移开焦点，检查轮播保持暂停，直到主动恢复。纯手动图集可跳过。"
+      ],
+      "en": [
+        "A carousel advances while someone is reading",
+        "Tab into an autoplaying carousel just before a change. Take time to read and move focus out. Check that rotation remains paused until explicitly restarted. Skip manual galleries."
+      ],
+      "hints": "carousel keyboard autoplay 自动轮播 暂停 焦点"
+    },
+    {
+      "id": "AV-418",
+      "topic": "delivery",
+      "method": "delivery",
+      "zh": [
+        "正式页沿用预览站的禁止收录设置",
+        "先确认哪些页面应该公开收录。比较预览和正式页的 robots 元标签与响应头，检查正式落地页是否仍要求不收录。保留私有页面的限制。"
+      ],
+      "en": [
+        "A public page inherits a preview indexing block",
+        "Identify the pages intended for search. Compare robots meta tags and response headers on preview and live landing pages. Check for an unintended indexing block. Keep private pages excluded."
+      ],
+      "hints": "noindex robots 搜索引擎 搜不到网站 不收录",
+      "signal": "robots-noindex"
+    },
+    {
+      "id": "AV-419",
+      "topic": "delivery",
+      "method": "brief",
+      "zh": [
+        "上线后退不回原版",
+        "在隔离副本中用新版本保存虚构数据，再切回上一个可用版本。重走关键路径，核对旧页面、资源和数据兼容。写明恢复步骤和不可逆的变化。"
+      ],
+      "en": [
+        "The previous version cannot read new data",
+        "In an isolated copy, save fictional data on the new build, then restore the last working build. Repeat the key journey with its assets and saved data. Record recovery steps and any irreversible change."
+      ],
+      "hints": "rollback compatibility migration 回退 回滚 数据迁移"
+    },
+    {
+      "id": "AV-420",
+      "topic": "evidence",
+      "method": "measure",
+      "zh": [
+        "零报错其实是没有样本",
+        "核对观察时段内的有效访问量与错误量。用获准的测试事件验证采集链路。如果没有样本或数据中断，将结论标成证据不足。"
+      ],
+      "en": [
+        "Zero errors with zero observations",
+        "Check eligible visits alongside errors for the same time window. Verify collection with an approved test event. Treat no observations or a broken feed as insufficient evidence."
+      ],
+      "hints": "telemetry denominator empty metrics 监控 埋点 零样本"
     }
   ],
   "playbooks": {
     "launch": {
       "name": [
-        "First release",
-        "首次上线"
+        "Before launch",
+        "上线前检查"
       ],
       "ids": [
         "AV-001",
         "AV-059",
-        "AV-054",
-        "AV-115",
         "AV-381",
-        "AV-081",
+        "AV-054",
         "AV-012",
         "AV-030",
+        "AV-373",
         "AV-170",
+        "AV-370",
         "AV-207",
         "AV-232",
+        "AV-344",
+        "AV-122",
+        "AV-417",
         "AV-238",
         "AV-372",
-        "AV-362",
+        "AV-415",
+        "AV-416",
+        "AV-410",
+        "AV-190",
+        "AV-419",
+        "AV-408",
+        "AV-118",
+        "AV-095"
+      ]
+    },
+    "live": {
+      "name": [
+        "After launch",
+        "上线后复核"
+      ],
+      "ids": [
         "AV-406",
         "AV-007",
         "AV-351",
+        "AV-108",
+        "AV-418",
+        "AV-362",
+        "AV-006",
         "AV-342",
-        "AV-118",
-        "AV-095"
+        "AV-420",
+        "AV-118"
       ]
     },
     "store": {
@@ -5635,7 +5744,9 @@
         "AV-300",
         "AV-372",
         "AV-395",
-        "AV-410"
+        "AV-410",
+        "AV-415",
+        "AV-416"
       ]
     },
     "gallery": {
@@ -5663,7 +5774,8 @@
         "AV-244",
         "AV-245",
         "AV-324",
-        "AV-353"
+        "AV-353",
+        "AV-417"
       ]
     },
     "motion": {
@@ -5692,7 +5804,8 @@
         "AV-365",
         "AV-374",
         "AV-383",
-        "AV-391"
+        "AV-391",
+        "AV-417"
       ]
     },
     "mobile": {
@@ -5785,7 +5898,8 @@
         "AV-394",
         "AV-403",
         "AV-408",
-        "AV-414"
+        "AV-414",
+        "AV-419"
       ]
     }
   },
@@ -6039,6 +6153,10 @@
     [
       "Cold start",
       "首次访问"
+    ],
+    [
+      "Which button submitted?",
+      "哪个按钮触发了提交"
     ]
   ],
   "signals": {
@@ -6161,6 +6279,14 @@
     "duplicate-image-fetch": [
       "More than one resource timing record for the chosen image reports transferred bytes.",
       "同一选中图片有多条实传字节记录。"
+    ],
+    "submit-override": [
+      "A submit control overrides a form setting. Compare click and Enter on a test copy. An intentional override is valid.",
+      "提交按钮单独设置了提交参数。请在测试副本比对点击与回车，有意区分的动作可以保留。"
+    ],
+    "robots-noindex": [
+      "A general robots meta tag requests no indexing. Check the intended audience and the live response headers separately.",
+      "页面中的通用 robots 元标签要求不收录。另核目标受众和正式响应头。"
     ]
   },
   "featured": [

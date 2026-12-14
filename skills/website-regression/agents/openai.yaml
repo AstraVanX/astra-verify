@@ -1,4 +1,4 @@
 interface:
-  display_name: "Website Regression"
-  short_description: "Turn a website symptom into practical regression checks"
-  default_prompt: "Use $website-regression to find the most relevant checks and review this page using the actual visitor path."
+  display_name: "Website Launch Checks"
+  short_description: "Catch website bugs before launch and verify the live build"
+  default_prompt: "Use $website-regression to check this build before launch. Follow the visitor path and separate release blockers from missing evidence."

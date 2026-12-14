@@ -65,6 +65,23 @@ function collect() {
     ['SCRIPT', 'STYLE'].includes(el.tagName) && (el.compareDocumentPosition(charset) & Node.DOCUMENT_POSITION_FOLLOWING))) {
     add('charset-position', document.head, { missing: !charset })
   }
+  for (const meta of document.querySelectorAll('meta[name="robots" i]')) {
+    if (meta.content.toLowerCase().split(/[,\s]+/).some(v => v === 'noindex' || v === 'none')) {
+      add('robots-noindex', meta)
+    }
+  }
+  // Inspect declarations only. No activation, submission or field values.
+  for (const el of document.querySelectorAll('button,input')) {
+    if (!el.form || el.matches(':disabled') || !['submit','image'].includes(el.type)) continue
+    const keys = ['formaction','formmethod','formenctype','formnovalidate','formtarget']
+    if (keys.some(k => el.hasAttribute(k))) {
+      add('submit-override', el, {
+        action: el.hasAttribute('formaction'), method: el.hasAttribute('formmethod'),
+        encoding: el.hasAttribute('formenctype'), target: el.hasAttribute('formtarget'),
+        skipValidation: el.hasAttribute('formnovalidate'),
+      })
+    }
+  }
   for (const main of document.querySelectorAll('main,[role="main"]')) {
     if (!normalize(main.innerText) && !main.querySelector('img,svg,canvas,video,iframe,input')) add('empty-main', main)
   }

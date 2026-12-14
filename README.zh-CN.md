@@ -1,20 +1,24 @@
-# Astra Verify
+# Astra Verify · 网站上线前，别让访客先发现问题
 
-**网站哪里出问题了？用自己的话搜索，看怎样才能复现。**
+**先查 24 项，把点不开的菜单、发错的表单、下载到的旧文件拦在上线前。**
+
+[开始上线前检查](https://astravanx.github.io/astra-verify/checks.html#launch) · [上线后复核 10 项](https://astravanx.github.io/astra-verify/checks.html#live)
 
 [打开网站检查库](https://astravanx.github.io/astra-verify/checks.html) · [下载离线检查库](https://github.com/AstraVanX/astra-verify/releases/latest/download/checks.html) · [下载独立 Skill](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip) · [English](README.md)
 
-有些菜单点边缘能打开，点中间的小图标却一闪就关。有些相册单独点一张完全正常，连续换两张才会把旧图显示出来。检查库把每一种情况写成可以重走的操作，告诉你要看什么。
+页面写着「已保存」，草稿真的没发出去吗？在[这个表单示例](https://astravanx.github.io/astra-verify/checks.html#AV-415)里，按回车可能把草稿直接提交。两种结果在屏幕上看起来一样。[运行故障和修复对照](test/recipes.test.js)，就能看到实际请求去了哪里。示例使用虚构数据，所有请求都由测试程序接住。
+
+上线前在测试副本上走一遍访客路径，导出发现的问题、缺少的证据和恢复步骤。上线后再用未登录的浏览器打开正式网址，核对实际版本、深层链接和收录设置。
 
 | 手边有什么 | 从哪里开始 |
 | --- | --- |
 | 一句用户反馈 | 搜「点菜单没反应」「旧图覆盖新图」或「页面乱跳」 |
-| 准备交付的网站 | 选择首次上线、现有站改版、门店、表单、相册、动效、手机或离线交付清单 |
+| 准备交付的网站 | 选择上线前检查、上线后复核、现有站改版、门店、表单、相册、动效、手机或离线交付清单 |
 | 自己制作的单文件网页 | 在本机检查两种宽度，把报告导进检查库 |
 | Playwright 测试 | 测量动作过程，或把已打开的菜单、表单交给检查器查看 |
 | Codex 项目 | 安装 [website-regression](skills/website-regression/SKILL.md)，描述真实访问路径 |
 
-**11 类共 414 条检查，30 种浏览器信号。** 检查项还包括动手操作、真机验证、视觉判断、事实核对和交付取证。没有发现自动信号时，这些环节仍需按实际范围验证。
+**11 类共 420 条检查，32 种浏览器信号。** 检查项还包括动手操作、真机验证、视觉判断、事实核对和交付取证。没有发现自动信号时，这些环节仍需按实际范围验证。
 
 想先体验一次，可以打开[虚构订单页的样例报告](https://astravanx.github.io/astra-verify/checks.html#sample)。找到三处问题，试着标记、导出清单。退出样例时会清除练习标记。
 
@@ -84,6 +88,8 @@ console.log(current.findings)
 从源码运行清单只需 Python 3.10 以上和标准库。
 
 ```sh
+python skills/website-regression/scripts/guide.py --plan launch --lang zh --format markdown
+python skills/website-regression/scripts/guide.py --plan live --lang zh --format markdown
 python skills/website-regression/scripts/guide.py "点菜单没反应" --lang zh --limit 5
 python skills/website-regression/scripts/guide.py --plan gallery --lang zh --format markdown
 python skills/website-regression/scripts/guide.py --report inspection.json --lang zh
@@ -135,9 +141,9 @@ console.log(report.tracks.anchor.y)
 - `node bin/verify.js compare original.html received.html` 比较本地构建和已经取回的文件。`compareDelivery` 还可核对状态码和内容类型。函数自身不访问远端。即使只改变换行符也会报告字节差异。
 - 浏览器命令依赖 `playwright`，可加 `--browser firefox` 或 `--browser webkit`。退出码 0 表示符合预期，1 表示结果不符，2 表示输入或环境问题。
 
-## 六组可以搬进自己项目的对照
+## 七组可以搬进自己项目的对照
 
-[故障和修复用例](test/recipes.test.js) 覆盖连续选择、弹窗重开、点击按钮内的 SVG、请求乱序、图片重试、首次进入和回访。
+[故障和修复用例](test/recipes.test.js) 覆盖连续选择、弹窗重开、点击按钮内的 SVG、请求乱序、图片重试、首次进入和回访，以及回车与点击提交的差异。
 下载环节读取实际文件数据。复制环节只检查传给模拟复制函数的内容，不读取系统剪贴板。
 
 ```sh

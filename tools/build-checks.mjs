@@ -10,7 +10,7 @@ const output = (await read('./guide/template.html'))
   .replace('<!-- LICENSE -->', () => '<!--\n' + license + '\n-->')
   .replace('/* STYLE */', () => style)
   .replace('/* CONTROLS */', () => controls.replace('/* CATALOG */', () => payload))
-if (!output.includes('AV-414') || output.includes('/* CATALOG */')) throw new Error('Incomplete guide')
+if (!output.includes('AV-420') || output.includes('/* CATALOG */')) throw new Error('Incomplete guide')
 const file = '../docs/checks.html'
 if (process.argv.includes('--check')) {
   if (output !== await read(file)) throw new Error('Rebuild with node tools/build-checks.mjs')

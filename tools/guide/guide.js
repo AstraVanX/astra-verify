@@ -265,13 +265,13 @@ function clearFilters() {
 }
 function translate() {
   document.documentElement.lang = zh ? 'zh-CN' : 'en'
-  document.title = say('Astra Verify · Website checks','Astra Verify · 网站检查库')
+  document.title = say('Catch website bugs before launch · Astra Verify','网站上线前，别让访客先发现问题 · Astra Verify')
   $('language').textContent = say('中文','English')
   for (const el of document.querySelectorAll('[data-zh]')) {
     if (!el.dataset.en) el.dataset.en = el.textContent
     el.textContent = zh ? el.dataset.zh : el.dataset.en
   }
-  $('countline').textContent = catalog.checks.length+say(' checks · ',' 条检查 · ')+Object.keys(catalog.topics).length+say(' topics',' 类')
+  $('countline').textContent = say('Website QA · ','网站上线前检查 · ')+catalog.checks.length+say(' checks · ',' 条检查 · ')+Object.keys(catalog.topics).length+say(' topics',' 类')
   const hint = say('Describe a symptom or enter an ID','描述现象，或输入检查编号')
   $('q').placeholder = say('Symptom or ID','描述现象或输入编号')
   $('q').setAttribute('aria-label',hint)
@@ -288,8 +288,22 @@ function translate() {
   message('')
   render()
 }
+function openPlan(key) {
+  clearFilters()
+  $('plan').value = key
+  restart()
+  $('finder').scrollIntoView({block:'start'})
+  $('plan').focus({preventScroll:true})
+}
+for (const button of document.querySelectorAll('[data-plan]')) {
+  button.onclick = () => openPlan(button.dataset.plan)
+}
 function direct() {
   const key = location.hash.slice(1).toUpperCase()
+  if (Object.hasOwn(catalog.playbooks,key.toLowerCase())) {
+    openPlan(key.toLowerCase())
+    return
+  }
   if (key === 'SAMPLE') {
     trySample()
     return
@@ -307,6 +321,17 @@ function exportList() {
   const title = sampling ? say('Sample checkout · Practice only','虚构订单页 · 仅供练习') : say('Website checks','网站检查清单')
   const lines = ['# '+title+' · '+catalog.version,'',say('Build and test environment','版本与环境')+' ______','',
     say('Each outcome is a manual entry. No independent verification is implied.','以下状态由使用者手动选择，不表示已经过独立核验。'),'']
+  const plan = catalog.playbooks[$('plan').value]
+  if (plan && !sampling) {
+    const counts = Object.keys(outcomes).map(k => text(outcomes[k])+' '+chosen.filter(i=>state(i.id)===k).length)
+    lines.push('**'+text(plan.name)+'** · '+chosen.length+'/'+plan.ids.length,'',counts.join(' · '),'')
+    if (['live','launch'].includes($('plan').value)) {
+      lines.push('- '+say('Visitor path and actual result','访客路径与实际结果')+' ______',
+        '- '+say('Release blockers','阻止上线或需要立即处理的问题')+' ______',
+        '- '+say('Missing evidence','还缺哪些证据')+' ______',
+        '- '+say('Remaining risks and recovery steps','剩余风险与恢复步骤')+' ______','')
+    }
+  }
   for (const item of chosen) {
     const [heading,description] = zh ? item.zh : item.en
     lines.push('## '+item.id+' · '+heading,'',description,'',

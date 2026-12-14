@@ -1,6 +1,6 @@
 ---
 name: website-regression
-description: Find and run relevant website regression checks for a specific symptom, page, redesign, delivery or release. Covers navigation, visual review, mobile, motion, forms and offline files. Supports English and Chinese queries and local Astra Verify inspection reports.
+description: Check a website before launch, verify the live build after deployment or reproduce a reported bug. Covers navigation, visual review, mobile, motion, forms and offline files. Supports English and Chinese queries and local Astra Verify inspection reports.
 license: MIT
 ---
 
@@ -9,6 +9,23 @@ license: MIT
 Use the user's actual route, starting state and device. A page that works on
 a direct visit can fail after an earlier selection. When possible, compare
 the shortest successful path and the failing path on the same build.
+
+## Reviewing a release
+
+Choose the phase that can be tested now. A pre-launch review ends with
+a recommendation. Do not deploy or roll back to complete a checklist.
+
+- **Before launch** run `python scripts/guide.py --plan launch --format markdown`.
+  Verify the candidate build, then follow one visitor from the entry page
+  to a real outcome in a test environment. Compare clicks with Enter and
+  inspect where each submission went. Try interruption and recovery.
+- **After launch** use `python scripts/guide.py --plan live --format markdown`
+  for an already public target. Start signed out at the intended URL.
+  Match a changed detail and delivered assets to the candidate. Check a
+  deep link on refresh. Leave unobserved metrics explicitly unknown.
+- Record blockers, evidence gaps and acceptable risks separately. Distinguish
+  a draft, an attempted handoff and a confirmed receipt. Give recovery steps
+  for the exact build. A checklist count alone cannot decide readiness.
 
 ## Find a manageable set
 

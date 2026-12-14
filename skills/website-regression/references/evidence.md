@@ -19,7 +19,7 @@ functional test.
 
 Each check contains parallel Chinese and English text, a stable ID, topic
 and primary method. A `signal` names a narrow measurement available in
-Astra Verify. A `recipe` links to one of six synthetic regression patterns.
+Astra Verify. A `recipe` links to one of seven synthetic regression patterns.
 Neither is a result for your site. The catalog version identifies a revision
 of the guide, not the build you are testing.
 
@@ -30,6 +30,20 @@ The full Astra Verify repository includes a Node.js CLI. If available, run
 to a local UTF-8 file, then use the guide's `--report` option. Use only
 trusted HTML. It executes browser scripts. The standalone skill needs no
 Node installation to read the guide or an existing JSON report.
+
+## Example release decision
+
+For a fictional appointment site, the interface says “Saved” for both actions.
+In a test copy, capture the method, intended route and action type for each
+button and for Enter. Use a stub and fictional data. A draft sent as a
+booking blocks launch even when the success screen looks correct. If the
+real recipient is outside the test environment, leave receipt unverified.
+
+A reversible styling issue with a working alternative can be recorded as a
+remaining risk. State who is affected and how to recover. If restoring an
+older build would make newly saved data unreadable, flag that separately.
+After a fix, repeat the failing path and the working alternative on the same
+build. Preserve observations from the previous run.
 
 ## Minimal result
 

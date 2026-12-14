@@ -1,4 +1,4 @@
-// Deliberately broken and repaired controls for six everyday interaction bugs.
+// Deliberately broken and repaired controls for seven everyday interaction bugs.
 // Each case checks an observable outcome. A timeout or crash must never count
 // as an expected failure.
 import { test, describe, before, after, beforeEach, afterEach } from 'node:test'
@@ -172,6 +172,35 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
           }, broken)
           await page.click('button')
           assert.equal(await page.locator('p').innerText(), broken && !warm ? 'Closed' : 'Open')
+        }
+      })
+
+      test(state + ' / 7. Enter and both submit buttons reach the intended test endpoint', async () => {
+        // A draft is the safe default. Both targets return the same visible
+        // confirmation, so inspect the intercepted request as well.
+        const draft = '<button name="choice" value="draft">Save draft</button>'
+        const send = '<button name="choice" value="send" formaction="/send" formmethod="post">Send</button>'
+        await page.route('https://fixture.invalid/**', route => {
+          const start = new URL(route.request().url()).pathname === '/form'
+          return route.fulfill({contentType:'text/html', body: start
+            ? `<form action="/draft"><input name="item" required>${broken ? send+draft : draft+send}</form>`
+            : '<p>Saved</p>'})
+        })
+        for (const action of ['Save draft','Send','Enter']) {
+          await page.goto('https://fixture.invalid/form')
+          await page.fill('input','tea')
+          const [request] = await Promise.all([
+            page.waitForRequest(r => r.isNavigationRequest()),
+            action === 'Enter' ? page.press('input','Enter') : page.getByRole('button',{name:action}).click(),
+          ])
+          assert.equal(await page.innerText('p'),'Saved')
+          const url = new URL(request.url())
+          const data = new URLSearchParams(request.postData() || url.search)
+          const sends = action === 'Send' || (broken && action === 'Enter')
+          assert.equal(url.pathname,sends ? '/send' : '/draft')
+          assert.equal(request.method(),sends ? 'POST' : 'GET')
+          assert.equal(data.get('choice'),sends ? 'send' : 'draft')
+          assert.equal(data.get('item'),'tea')
         }
       })
     }

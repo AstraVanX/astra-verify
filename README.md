@@ -1,17 +1,24 @@
-# Astra Verify
+# Astra Verify · Catch website bugs before launch
 
-**Turn a website symptom into a reproducible check.**
+**Find the broken menu, misdirected form or stale download before your visitors do.**
 
-[Browse 414 checks](https://astravanx.github.io/astra-verify/checks.html) · [中文](README.zh-CN.md) · [Download the guide](https://github.com/AstraVanX/astra-verify/releases/latest/download/checks.html) · [Install the skill](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip)
+[Run 24 pre-launch checks](https://astravanx.github.io/astra-verify/checks.html#launch) · [Check the live site in 10 steps](https://astravanx.github.io/astra-verify/checks.html#live)
 
-A menu closes the moment you tap its icon. A late photo replaces the one you
-just selected. The preview is correct, but a download contains the previous
-order. Find the right starting state and the action that exposes the bug.
+[Browse 420 checks](https://astravanx.github.io/astra-verify/checks.html) · [中文](README.zh-CN.md) · [Download the guide](https://github.com/AstraVanX/astra-verify/releases/latest/download/checks.html) · [Install the skill](https://github.com/AstraVanX/astra-verify/releases/download/v0.2.0/website-regression-0.2.0.zip)
+
+Would you trust a page that said “Saved”? In [the form example](https://astravanx.github.io/astra-verify/checks.html#AV-415),
+pressing Enter can send a draft to the wrong endpoint. The confirmation looks
+identical. Our [Playwright recipe](test/recipes.test.js) checks the request
+behind the message with fictional data and intercepted destinations.
+
+Start on a test copy. Export your observations, release blockers, missing
+evidence and recovery steps. After deployment, open the public URL as a
+signed-out visitor and check the actual build, deep links and indexing rules.
 
 | What you have | Where to start |
 | --- | --- |
 | A visitor's description | Search the [English and Chinese guide](https://astravanx.github.io/astra-verify/checks.html) by symptom. No setup. |
-| A new build | Choose a plan for launch, redesign, storefront, forms, galleries, motion, mobile or offline handoff. |
+| A new build | Choose a plan for pre-launch, live verification, redesign, storefront, forms, galleries, motion, mobile or offline handoff. |
 | A trusted HTML file | Inspect two viewport sizes locally and open the resulting JSON in the guide. |
 | A Playwright test | Assert the outcome and the movement during an action, or inspect a state you reached yourself. |
 | A coding assistant | Give it the standalone [website-regression skill](skills/website-regression/SKILL.md) and the visitor's route. |
@@ -31,7 +38,7 @@ the new DOM can interpret that same click as an outside click.
 [Compare both versions](test/recipes.test.js), then exercise dismissal,
 reopening and navigation on the target device.
 
-The catalog has **414 review prompts across 11 topics**. **30 browser signals**
+The catalog has **420 review prompts across 11 topics**. **32 browser signals**
 point to related checks. The other checks include real interactions, device
 tests, review of the source and design, and verification of the delivered
 version. There is no overall score. A quiet measurement does not certify a site.
@@ -129,6 +136,8 @@ preserve existing skills. Ask `$website-regression` to check a specific flow.
 The guide runs independently with Python 3.10+ and its standard library.
 
 ```sh
+python skills/website-regression/scripts/guide.py --plan launch --format markdown
+python skills/website-regression/scripts/guide.py --plan live --format markdown
 python skills/website-regression/scripts/guide.py "menu closes on tap" --limit 5
 python skills/website-regression/scripts/guide.py --plan gallery --format markdown
 python skills/website-regression/scripts/guide.py --report inspection.json
@@ -245,11 +254,11 @@ CLI exit 0 means the check met expectations, 1 indicates a mismatch and 2
 means a setup or usage problem. The CLI needs the `playwright` package for
 browser commands. The byte comparison has no browser dependency.
 
-## Six broken/fixed recipes
+## Seven broken/fixed recipes
 
 [Run or adapt the controls](test/recipes.test.js) for prior selection order,
 rapid dialog reopening, clicks on replaced SVG children, late responses and
-downloads, visible image retry, and cold versus warm initialization. The copy
+downloads, visible image retry, cold versus warm initialization and form submission with Enter. The copy
 case checks the payload passed to a simulated copy handler. The download
 uses the browser's actual file stream. No system clipboard access is needed.
 

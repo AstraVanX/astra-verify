@@ -45,7 +45,7 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
       }
     }
 
-    test('all 414 records are reachable across pages and in an export', async () => {
+    test('all 420 records are reachable across pages and in an export', async () => {
       await visit(1280, async page => {
         const details = page.locator('details')
         assert.equal(await details.first().getAttribute('id'), 'AV-344')
@@ -62,6 +62,29 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
         assert.ok(await page.locator('#next').isDisabled())
         await page.locator('#previous').click()
         assert.ok(await page.locator('#next').isEnabled())
+      })
+    })
+
+    test('keep launch and live checks separate, including filtered exports', async () => {
+      await visit(390, async page => {
+        await page.click('[data-plan="launch"]')
+        assert.equal(await page.innerText('#summary'),'24 checks')
+        await page.selectOption('#state-AV-001','unclear')
+        let report = await readExport(page)
+        assert.match(report,/Before launch.*24\/24/)
+        assert.match(report,/Needs evidence 1/)
+        assert.match(report,/Not checked 23/)
+        assert.match(report,/Release blockers/)
+        assert.ok(!report.includes('AV-418'))
+        await page.selectOption('#status','unclear')
+        assert.match(await readExport(page),/Before launch.*1\/24/)
+        await page.click('[data-plan="live"]')
+        assert.equal(await page.innerText('#summary'),'10 checks')
+        await page.click('#language')
+        report = await readExport(page)
+        assert.ok(report.includes('AV-418') && !report.includes('AV-001'))
+        assert.match(report,/上线后复核.*10\/10/)
+        assert.match(report,/未检查 10/)
       })
     })
 
@@ -89,7 +112,7 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
         assert.equal(await page.locator('#summary').innerText(),'40 checks')
         await page.click('#reset')
         await page.check('#auto')
-        assert.equal(await page.locator('#summary').innerText(),'30 checks')
+        assert.equal(await page.locator('#summary').innerText(),'32 checks')
         await page.fill('#q','AV-370')
         await page.selectOption('#state-AV-370','problem')
         await page.click('#language')
@@ -123,7 +146,7 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
         assert.ok(!output.includes('Tea for two'))
         assert.equal((output.match(/Not checked/g) || []).length,3)
         await page.click('#clearReport')
-        assert.equal(await page.locator('#summary').innerText(),'414 checks')
+        assert.equal(await page.locator('#summary').innerText(),'420 checks')
       })
     })
 
@@ -208,7 +231,7 @@ for (const name of process.env.ENGINE ? [process.env.ENGINE] : Object.keys(engin
         await page.click('#read')
         await page.waitForSelector('#notice.invalid')
         await page.click('#cancel')
-        assert.equal(await page.locator('#summary').innerText(),'414 checks')
+        assert.equal(await page.locator('#summary').innerText(),'420 checks')
         await page.selectOption('#state-AV-344','pass')
         await page.setInputFiles('#upload',jsonFile({ ...report,views:[{findings:[]}]}))
         await page.getByText(/Export your marked list/).waitFor()

@@ -25,6 +25,12 @@ nav{gap:22px;font-size:14px;font-weight:600}
 h1{margin:8px 0 0;font:500 clamp(46px,5.3vw,72px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.055em}
 :lang(zh-CN) h1{font:650 clamp(37px,4vw,54px)/1.23 "Microsoft YaHei",system-ui,sans-serif;letter-spacing:-.04em}
 .hero p{max-width:420px;font-size:17px;line-height:1.5;margin:0 0 2px;color:var(--muted)}
+.routes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.routes button{font-weight:600;padding:7px 12px;background:#fffdf7}
+.routes button:first-child{background:var(--ink);color:white}
+.routes button:hover{box-shadow:0 0 0 2px #8da38c}
+h1{font-size:clamp(40px,4.7vw,64px);text-wrap:balance}
+@media(max-width:540px){.routes{gap:6px}.routes button{font-size:13px;padding:6px 9px}}
 .finder{padding:17px 20px 12px;background:var(--deep);border-radius:16px}
 .searchbar{gap:14px}
 .query{width:100%;gap:13px;padding:0 18px;border-radius:9px;background:white}
@@ -130,4 +136,4 @@ footer p{margin:0;max-width:790px}
  .body{margin:0;padding:0 12px 18px}.body p{font-size:15px}
  footer{align-items:flex-start;gap:12px}
 }
-@media(max-width:350px){nav{gap:7px;font-size:12px}.brand{font-size:15px}.brand svg{width:25px}#language{padding:4px 7px}.edition{font-size:11px}}
+@media(max-width:350px){.routes button{font-size:12px;padding:5px 7px}nav{gap:7px;font-size:12px}.brand{font-size:15px}.brand svg{width:25px}#language{padding:4px 7px}.edition{font-size:11px}}

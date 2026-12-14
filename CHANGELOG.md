@@ -2,10 +2,13 @@
 
 ## 0.2.0 · 2026-12-14
 
-- Search 414 English and Chinese website checks by symptom. Start with one
-  of eight review plans, mark outcomes and export a Markdown checklist.
+- Search 420 English and Chinese website checks by symptom. Start with one
+  of nine review plans, mark outcomes and export a Markdown checklist.
 - Inspect a trusted document at two viewport sizes, or call `inspectPage`
-  from a Playwright test. Follow 30 signals to specific manual checks.
+  from a Playwright test. Follow 32 signals to specific manual checks.
+- Separate 24 pre-launch checks from 10 live-site checks. Add a seventh
+  Playwright recipe comparing Enter with two form actions, plus review
+  signals for submit overrides and unintended indexing blocks.
 - Open a report from a local file or paste it into the offline guide.
   Neither action records a pass. Try the synthetic checkout example.
 - Add a standalone `website-regression` skill and a Python guide with the
